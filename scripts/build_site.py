@@ -111,15 +111,26 @@ def build_index(decks):
     return changed
 
 
-def lastmod(rel, decks_key=None, decks=None):
-    if decks_key and decks and decks.get(decks_key, {}).get("updated"):
-        return decks[decks_key]["updated"]
+def git_date(*args):
     # 2026-11-18：一律換成臺灣時間的日期（雲端／GitHub 自動提交用 UTC，臺灣早上 8 點前改的會差一天）
-    d = git("log", "-1", "--format=%cI", "--", rel).strip()
+    d = git("log", "-1", "--format=%cI", *args).strip()
     if not d:
         return None
     from datetime import datetime, timedelta, timezone
     return datetime.fromisoformat(d).astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+
+
+# 2026-11-26 林津陞「好，修正」：社區頁、物件頁原本只看 decks.json 的 updated（簡報發布日），
+# 只改標題或文章時日期不會變，每天的 Google 收錄排程就抓不到。改成取「簡報發布日」和
+# 「最後一次改到標題、說明或章節標題的提交日」較新的那個；只動 JSON-LD 的提交不算（不然每次重跑全站都變新）。
+CONTENT_LINES = r'<title>|<meta name="description"|<h1|<h2|<h3'
+
+
+def lastmod(rel, decks_key=None, decks=None):
+    if decks_key and decks and decks.get(decks_key, {}).get("updated"):
+        dates = [decks[decks_key]["updated"], git_date("-G", CONTENT_LINES, "--", rel + "/index.html")]
+        return max(d for d in dates if d)
+    return git_date("--", rel)
 
 
 def build_sitemap(decks, index_changed=False):
