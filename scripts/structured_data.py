@@ -1852,6 +1852,11 @@ def guide_html(key, g, ctx):
         out.append('<div class="sa-contact"><p>☆預約看屋請聯絡：林津陞 <a href="tel:0925635678">0925-635-678</a><br>'
                    '加官方 LINE：<a href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">@banqiao.asheng</a>，'
                    '聊天室輸入「攻略」，系統自動傳送《買房避坑攻略》電子檔（約2萬字／38頁）</p></div>')
+    # 2026-11-30 林津陞「好，請它加」：設定檔 fb_group {name, url, about} 有填才放 FB 社團連結（一般連結、不加 nofollow）
+    fb = g.get('fb_group') or {}
+    if fb.get('url', '').startswith('https://www.facebook.com/groups/') and fb.get('name'):
+        out.append(f'<p>FB 社團：<a href="{e(fb["url"])}" target="_blank" rel="noopener">{e(fb["name"])}</a>'
+                   + (f'，{e(fb["about"])}' if fb.get('about') else '') + '。</p>')
     src = '；'.join(x.rstrip('。') for x in g.get('sources') or [])
     out.append('<div class="sa-disc"><p>' + '<br>'.join(e(x) for x in FULL_DISCLOSURE) + '</p><p>'
                + (f'資料來源：{e(src)}。' if src else '') +
@@ -2177,7 +2182,7 @@ def area_guide(name, ctx):
     return {'label': label, 'title': cfg['title'].replace('{n}', n), 'h1': cfg['h1'].replace('{n}', n),
             'desc': cfg['desc'].replace('{n}', n), 'updated': cfg.get('updated'),
             'contact': 'buyer', 'intro': cfg.get('intro') or [], 'sections': secs, 'unit_price_ok': True,
-            'community_rows': rows, 'community_h2': f'{label}社區分析',
+            'fb_group': cfg.get('fb_group'), 'community_rows': rows, 'community_h2': f'{label}社區分析',
             'sources': cfg.get('sources') or ['各社區分析頁（使照、教育局學區、官方資料核對過的步行點）', '內政部不動產交易實價查詢服務網']}
 
 
