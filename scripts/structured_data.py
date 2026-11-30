@@ -624,7 +624,7 @@ def deck_graph(key, text, ctx):
                               if len(r) >= 3 and r[1] and not re.search(r'興建中|規劃|未通車|預計', ' '.join(map(str, r)))],
                'schools_walk': [(walk_name(w), walk_text(w)) for w in walks if w.get('k') == 'school'],
                'walk_note': wnote, 'school': school.replace('・', '、'),
-               'sun': sun, 'sun_src': clean(deck.get('sunSrc')),
+               'sun': sun, 'sun_src': clean(deck.get('sunSrc')), 'sunfix': sunfix_of(ctx, key),
                'pros': hp_rows(deck.get('pros'), False), 'cons': hp_rows(deck.get('cons'), False),
                'deals_h2': clean(deck.get('dealsH2')), 'deals': [x for x in (clean(t) for t in deck.get('dealsText') or []) if x],
                'layouts': deck.get('layouts') or None, 'ev': deck.get('ev') or None,
@@ -1193,6 +1193,32 @@ def building_section(name, bi):
     return {'q': f'{name}不同棟、不同面向差在哪？怎麼選？', 'lead': lead, 'body': body}
 
 
+# 2026-11-30 日照更正連結（林津陞「2跟3都照你說的做」）：社區頁「看影片版」播的完整片日照段朝向設錯，完整片照放不換；
+# data/sunfix.json 記 {頁面 key: {"fix": 更正版 YouTube 編號, "old": 朝向錯的完整片編號}}，文章「日照」那一節最後加一行更正句＋連結。
+# 更正版只出現在這一行：不進 videos.json、VideoObject、影片按鈕（不會因為上傳日較新取代完整片）。
+# old 必須還在這頁的 videos.json 裡才顯示（完整片換掉或下架後，更正句自動消失，不會指錯片）。
+SUNFIX_TEXT = '影片中日照朝向有誤，正確的日照模擬請看：'
+YT_ID = re.compile(r'[\w-]{11}')
+
+
+def sunfix_of(ctx, key):
+    fx = (ctx.get('sunfix') or {}).get(key) or {}
+    fix, old = str(fx.get('fix') or ''), str(fx.get('old') or '')
+    if not (YT_ID.fullmatch(fix) and YT_ID.fullmatch(old)) or fix == old:
+        return None
+    ids = {str(v.get('id') or '') for v in (ctx.get('videos') or {}).get(key) or []}
+    if old not in ids or fix in ids:
+        return None
+    return fix
+
+
+def sunfix_html(fix):
+    if not fix:
+        return ''
+    url = f'https://youtu.be/{fix}'
+    return f'<p class="sa-sunfix">{SUNFIX_TEXT}<a href="{url}" target="_blank" rel="noopener">{url}</a></p>'
+
+
 def article_sections(a):
     """文章的問答章節：每節 = {topic, q(h2 問句), lead(直接講結論的第一段，也是 FAQ 答案), body(HTML)}。
     資料只來自 a（頁面已有資料＋使照判讀）；沒資料的主題不產生。順序：結論 → 依關鍵字排的主題 → 優缺點 → 看屋確認。"""
@@ -1259,7 +1285,8 @@ def article_sections(a):
         lead, rest = _first_sentences(a['sun'], 2)
         body = (f'<p>{e(rest)}</p>' if rest else '') + \
             '<p>日照會因為面向、樓層、前後棟距差很多，看屋時建議上午、下午各去一次，站到窗邊看實際的採光與視野。</p>' + \
-            (f'<p class="sa-note">{e(a["sun_src"])}</p>' if a.get('sun_src') else '')
+            (f'<p class="sa-note">{e(a["sun_src"])}</p>' if a.get('sun_src') else '') + \
+            sunfix_html(a.get('sunfix'))
         secs['日照'] = {'q': f'{name}日照好嗎？冬天曬得到太陽嗎？', 'lead': lead, 'body': body}
 
     # 同社區不同棟、不同面向（2026-11-24）
@@ -2677,6 +2704,7 @@ def load_ctx(root):
             'videos': rd('data/videos.json', {}), 'narration': rd('data/narration.json', {}),
             'permits': rd('data/permits.json', {}), 'keywords': rd('data/keywords.json', {}),
             'facilities': rd('data/facilities.json', {}), 'legacy': rd('data/legacy_pages.json', {}),
+            'sunfix': rd('data/sunfix.json', {}),
             'guides': rd('data/guides.json', {}), 'area_pages': rd('data/area_pages.json', {}),
             'compare_pages': rd('data/compare_pages.json', {}), 'knowledge': rd('data/knowledge.json', {})}
 

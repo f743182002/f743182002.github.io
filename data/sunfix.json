@@ -1,0 +1,93 @@
+{
+ "_說明": "日照更正連結（2026-11-30）：社區頁影片版播的完整片日照朝向有誤，文章「日照」那一節加一行更正句連到 fix。fix＝日照模擬更正版 YouTube 編號，old＝朝向錯的完整片編號（必須還在 videos.json 才顯示）。編號依 9B訓練 日照更正版_上傳紀錄_20261123.md 與 _共用工具/日照更正版_發布排程_20261123.json 核對。",
+ "community/大禾": {
+  "name": "大禾",
+  "old": "AnhaDCvcCFc",
+  "fix": "RYcqWZS5QCo"
+ },
+ "community/興富發大悅": {
+  "name": "興富發大悅",
+  "old": "JJC9J18XnN0",
+  "fix": "26x9C95-YRw"
+ },
+ "community/永翠漾": {
+  "name": "永翠漾",
+  "old": "nHlf5t4Nacg",
+  "fix": "MfTq3zBxGyA"
+ },
+ "community/柏克萊公園": {
+  "name": "柏克萊公園",
+  "old": "otauw8s9cVw",
+  "fix": "3031ySzdY2I"
+ },
+ "community/鑑築": {
+  "name": "鑑築",
+  "old": "r-HsPwHQlf4",
+  "fix": "jTKyxLJcJ2U"
+ },
+ "community/馥華艾美": {
+  "name": "馥華艾美",
+  "old": "8GvcWBeI91A",
+  "fix": "TZ93YdhWhuQ"
+ },
+ "community/鑽石名門": {
+  "name": "鑽石名門",
+  "old": "yzvUH0mhlog",
+  "fix": "jK5NjEmBndQ"
+ },
+ "community/新樸文藝": {
+  "name": "新樸文藝",
+  "old": "UP7RU32w5ds",
+  "fix": "72vk-LoPhnc"
+ },
+ "community/榮耀交響曲": {
+  "name": "榮耀交響曲",
+  "old": "QzBdOjhCDZc",
+  "fix": "Mb0lxzEqoSk"
+ },
+ "community/歡喜市": {
+  "name": "歡喜市",
+  "old": "-O_kBMdXaCA",
+  "fix": "0ZRNZ_dcSgo"
+ },
+ "community/新潤青峰": {
+  "name": "新潤青峰",
+  "old": "mCYsCnQXpjA",
+  "fix": "5hoT7GTLpB8"
+ },
+ "community/高妍植": {
+  "name": "高妍植",
+  "old": "bTLWw3ZxTFw",
+  "fix": "Y4ugSQggz3c"
+ },
+ "community/新巨蛋": {
+  "name": "新巨蛋",
+  "old": "bd9bJgrbhfg",
+  "fix": "zKRg-yI-jSc"
+ },
+ "community/新板圖": {
+  "name": "新板圖",
+  "old": "e3WgIFAgF8g",
+  "fix": "tCy3glfHLek"
+ },
+ "community/春池宇宙光": {
+  "name": "春池宇宙光",
+  "old": "XG1Avoy3Pfo",
+  "fix": "UXMbdRY2Oo0"
+ },
+ "community/綠如意": {
+  "name": "綠如意",
+  "old": "jgRhPOjqLjw",
+  "fix": "fndHegipeTs"
+ },
+ "community/欣璞綻": {
+  "name": "欣璞綻",
+  "old": "LI_t96c_Xko",
+  "fix": "XR1tL4dY7JE"
+ },
+ "community/文化勳章": {
+  "name": "文化勳章",
+  "old": "0CNBTknwqK0",
+  "fix": "4C-9NjZMJJ8"
+ }
+}
