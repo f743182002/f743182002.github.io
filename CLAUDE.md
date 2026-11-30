@@ -85,7 +85,7 @@
 ## 社區頁日照更正連結（2026-11-30 林津陞「2跟3都照你說的做」）
 - 完整社區分析片日照段朝向設錯的社區，完整片照放、不換；`data/sunfix.json`（`{"community/<社區名>": {name, old: 朝向錯的完整片編號, fix: 日照模擬更正版編號}}`）有這頁時，文章「日照」那一節最後由 structured_data.py 加一行「影片中日照朝向有誤，正確的日照模擬請看：<https://youtu.be/編號>」。
 - 更正版**不要**加進 `data/videos.json`（會因為上傳日較新變成「看影片版」播的那支，也會進 VideoObject）。`old` 不在這頁 videos.json 時不顯示。
-- 目前 18 頁；國家文化館（rOLRb0OqBGw）待核對後再加。
+- 目前 19 頁。文章沒有日照節的頁（國家文化館）放在最後一節結尾，獨立一段。
 
 ## 社區頁「不同棟、不同面向差在哪？」（2026-11-24 林津陞「繼續做同社區不同棟面向怎麼看」）
 - 文章接在「日照」後面一節，由 structured_data.py 的 `building_info`／`building_section` 自動產生；**不進 title、h1、description**（finish_article 排除「棟別」），既有標題不動。

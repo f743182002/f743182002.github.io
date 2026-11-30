@@ -696,7 +696,7 @@ def simple_community_graph(key, text, ctx):
            'facts': facts, 'facts_src': '', 'permit': ctx.get('permits', {}).get(name),
            'stations': [('捷運' + mrt.split(' ')[0], ' '.join(mrt.split(' ')[1:]))] if mrt else [], 'buses': [], 'life': [],
            'near_extra': [], 'schools_walk': [], 'walk_note': f'步行距離資料來源：{wnote}',
-           'school': (comm.get('school') or '').replace('・', '、'), 'sun': '', 'sun_src': '',
+           'school': (comm.get('school') or '').replace('・', '、'), 'sun': '', 'sun_src': '', 'sunfix': sunfix_of(ctx, key),
            'pros': [(p, '') for p in pros if p], 'cons': [(p, '') for p in cons if p], 'deals_h2': '', 'deals': [],
            'layouts': None, 'ev': None, 'sources': [], 'videos': ctx['videos'].get(key) or [],
            'facilities': ctx.get('facilities', {}).get(name),
@@ -1406,7 +1406,11 @@ def article_sections(a):
         lead = f"看{name}要先確認的是：{'；'.join(cons_h)}。"
         body = ''.join((f'<h3>{e(h)}</h3>' if h else '') + (f'<p>{e(b)}</p>' if b else '') for h, b in a['cons'])
         out.append({'topic': '看屋', 'q': f'{name}缺點是什麼？看屋時要確認什麼？', 'lead': clean(lead), 'body': body})
-    return [s for s in out if s['lead']]
+    out = [s for s in out if s['lead']]
+    # 日照更正連結的退路（2026-11-30 國家文化館：旁白沒有日照段、文章沒有日照節）：放在文章最後一節的結尾，獨立一段
+    if a.get('sunfix') and out and not any(s['topic'] == '日照' for s in out):
+        out[-1] = dict(out[-1], body=(out[-1].get('body') or '') + sunfix_html(a['sunfix']))
+    return out
 
 
 KEYWORD_SEEDS = ['', '優缺點', '可以買嗎', '缺點', '日照', '捷運', '學區', '管委會', '車位', '公設', '建商', '評價', '社區',
