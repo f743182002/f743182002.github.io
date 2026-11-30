@@ -82,6 +82,11 @@
 - **分享圖**：`assets/brand/og-1200x630.png`（LOGO、照片、板橋阿陞聊房、底部小字「經紀業 非凡不動產有限公司｜營業員 林津陞（99）登字第148103號」），index／map／about／404 手寫的 og:image、twitter:image 都指向它。舊的 `assets/og-banqiaoasheng.png`、`about/og-home*.png` 有公司 LOGO／舊配色，不再引用（JSON-LD 的 `logo`／`image` 2026-11-11 起改 `assets/brand/logo.png`、`assets/brand/og-1200x630.png`，由 structured_data.py 產生）。
 - **還沒改的**：簡報頁 community/*、S*/（property-deck 範本）、Netlify 工具站（稅務小幫手、青安 3.0）。
 
+## 社區頁日照更正連結（2026-11-30 林津陞「2跟3都照你說的做」）
+- 完整社區分析片日照段朝向設錯的社區，完整片照放、不換；`data/sunfix.json`（`{"community/<社區名>": {name, old: 朝向錯的完整片編號, fix: 日照模擬更正版編號}}`）有這頁時，文章「日照」那一節最後由 structured_data.py 加一行「影片中日照朝向有誤，正確的日照模擬請看：<https://youtu.be/編號>」。
+- 更正版**不要**加進 `data/videos.json`（會因為上傳日較新變成「看影片版」播的那支，也會進 VideoObject）。`old` 不在這頁 videos.json 時不顯示。
+- 目前 18 頁；國家文化館（rOLRb0OqBGw）待核對後再加。
+
 ## 社區頁「不同棟、不同面向差在哪？」（2026-11-24 林津陞「繼續做同社區不同棟面向怎麼看」）
 - 文章接在「日照」後面一節，由 structured_data.py 的 `building_info`／`building_section` 自動產生；**不進 title、h1、description**（finish_article 排除「棟別」），既有標題不動。
 - 資料只用頁面已有的：SITE.blds（me＝本社區輪廓）、data/doors（門牌定位，40 公尺內對到最近的本社區建物）、data/units（二樓以上住家、每戶最新一筆、車位未拆分的不計、不到 3 筆不算）。
