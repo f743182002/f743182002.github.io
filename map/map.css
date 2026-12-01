@@ -1,0 +1,116 @@
+/* 兩套共用：資料卡、清單列、手機篩選面板、底部資料卡（方案 B 暖白／墨藍／銅金） */
+:root{--ink:#0F2233;--txt:#1B1E22;--mut:#4F5359;--line:#E2DDD3;--warm:#F6F2EA;--soft:#F5ECDD;--gold:#8A5A12;--goldL:#E3CFA6;--bg:#FAF8F4;--line-green:#06893E}
+body{background:var(--bg)}
+.wide .wrap,.wide .topbar-in{max-width:1880px}
+@media (min-width:1200px){.wide .wrap,.wide .topbar-in{padding-left:24px;padding-right:24px}}
+.me-chip{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:3px 14px 3px 3px;border:1.5px solid var(--ink);border-radius:999px;background:#fff}
+.me-chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;padding:2px;background:var(--ink)}
+.me-chip:hover{background:var(--soft)}
+#map{height:100%;width:100%;z-index:1;background:#EEEBE5}
+.mapbox{position:relative;min-height:0;height:100%}
+.touch-hint{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;background:rgba(15,34,51,.45);color:#fff;font-size:18px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .2s}
+.touch-hint.show{opacity:1}
+.office-pin{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;font-weight:800;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.office-pin img{width:26px;height:26px;border-radius:50%;background:#fff;padding:1px;box-shadow:0 0 0 2px var(--gold),0 1px 4px rgba(0,0,0,.35)}
+.leaflet-container{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:20px!important;color:var(--ink)!important}
+.leaflet-control-attribution{font-size:11.5px}
+/* 清單 */
+.list{list-style:none;margin:0;padding:0;overflow-y:auto}
+.list li{border-bottom:1px solid var(--line);position:relative}
+.list li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:transparent}
+.list li:hover{background:var(--warm)}
+.list li.on{background:var(--soft)}
+.list li.on::before{background:var(--gold)}
+.row{all:unset;box-sizing:border-box;display:block;width:100%;padding:13px 18px 14px 20px;cursor:pointer;color:var(--txt);font:inherit}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.r-h{display:flex;align-items:center;gap:8px}
+.r-h b{font-size:18.5px;line-height:1.35;color:var(--ink);font-weight:800;letter-spacing:.02em}
+.r-s{display:block;font-size:15px;color:var(--mut);margin-top:1px}
+.r-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bd{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:#F1EEE8;color:#33373C;font-size:14px;font-weight:600;white-space:nowrap}
+.bd.b-m5{background:var(--ink);color:#fff}
+.bd.b-m10{background:var(--soft);color:#6B450C;box-shadow:inset 0 0 0 1px var(--goldL)}
+.bd.b-mna{color:#6A6E74;background:#F4F2EE}
+.tag{font-size:12.5px;border:1px solid #D9A441;color:#7A4A00;background:#FFF6E5;border-radius:4px;padding:0 6px;white-space:nowrap}
+.empty{padding:22px 18px;color:var(--mut);font-size:15px}
+.lnk[hidden]{display:none!important}
+.lnk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);font-weight:700;margin-left:6px}
+/* 資料卡內容 */
+.pop{color:var(--txt);line-height:1.6}
+.pop .p-k{font-size:13.5px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+.pop h3{margin:0;font-size:24px;line-height:1.3;color:var(--ink);font-weight:900;letter-spacing:.02em}
+.pop .sub{font-size:14.5px;color:var(--mut);margin-bottom:12px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi>div{background:var(--warm);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.kpi span{display:block;font-size:12.5px;color:var(--mut);font-weight:700}
+.kpi b{display:block;font-size:24px;line-height:1.2;color:var(--ink);font-weight:900}
+.kpi b small{font-size:13px;font-weight:700}
+.kpi i{display:block;font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop ul{margin:0 0 6px;padding-left:22px;font-size:15px}
+.pop ul li{margin:2px 0}
+.pop .good li::marker{content:"○ ";color:var(--ink);font-weight:800}
+.pop .warn li::marker{content:"△ ";color:var(--gold);font-weight:800}
+.ctas{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px}
+.cta{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:10px;padding:8px 10px;font-weight:800;font-size:15.5px;text-decoration:none;background:var(--ink);color:#fff!important;line-height:1.35}
+.cta small{font-weight:500;font-size:12.5px;opacity:.85}
+.cta:hover{background:#1D3A52}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta2:empty{display:none}
+.cta.ghost{background:#fff;color:var(--ink)!important;border:1.5px solid var(--ink);font-size:14.5px}
+.cta.ghost:hover{background:var(--soft)}
+.cta2 .cta:only-child{grid-column:1/-1}
+.cta.line{background:var(--line-green)}
+.cta.line:hover{background:#05762F}
+.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.more summary{cursor:pointer;font-weight:800;color:var(--ink);font-size:15px;padding:4px 0}
+.more table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:4px}
+.more th{text-align:left;color:var(--mut);font-weight:600;white-space:nowrap;padding:4px 10px 4px 0;vertical-align:top}
+.more td{padding:4px 0}
+.pop .note{font-size:13px;color:#7A4A00;margin-top:6px}
+/* 手機底部資料卡 */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:1300;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 28px rgba(15,34,51,.3);max-height:60vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+body.sheet-open #sa-theme-btn,body.fs-open #sa-theme-btn{display:none!important}
+.sheet-bar{position:relative;display:flex;justify-content:center;align-items:center;min-height:28px;flex:0 0 auto}
+.sheet-bar .grab{width:44px;height:5px;border-radius:3px;background:#D5D0C6}
+.sheet-x{position:absolute;right:6px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer}
+.sheet-body{overflow-y:auto;padding:0 18px calc(16px + env(safe-area-inset-bottom))}
+.sheet .pop h3{font-size:24px}
+.sheet .pop ul,.sheet .more table{font-size:16px}
+/* 手機篩選面板 */
+.fsheet{position:fixed;inset:0;z-index:1400;background:rgba(15,34,51,.4);display:none}
+.fsheet.open{display:flex;align-items:flex-end}
+.fs-in{background:#fff;width:100%;max-height:88vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.fs-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.fs-h b{font-size:19px;color:var(--ink)}
+.fs-h button{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--ink)}
+#fsBody{overflow-y:auto;padding:6px 18px 10px}
+#fsBody h3{font-size:16.5px;margin:14px 0 8px;color:var(--ink)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #CFC8BA;background:#fff;color:var(--txt);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.fchip em{font-style:normal;font-size:13px;color:var(--mut)}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fchip[aria-pressed="true"] em{color:#E8D6B3}
+.fs-f{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.fs-f button{flex:1;min-height:48px;border-radius:999px;font-size:16.5px;font-weight:800;font-family:inherit;cursor:pointer}
+#fsClear{background:#fff;border:1.5px solid var(--ink);color:var(--ink);flex:0 0 34%}
+#fsGo{background:var(--ink);border:0;color:#fff}
+.fbtn{display:none}
+.fbadge{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:999px;background:var(--gold);color:#fff;font-size:13px;font-style:normal;text-align:center;padding:0 6px}
+.fbadge[hidden]{display:none}
+/* 常見問題 */
+.faq{margin-top:36px;max-width:900px}
+.faq h2{font-size:22px;margin:0 0 12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px}
+.faq p{margin:8px 0 0;font-size:15.5px;line-height:1.75;color:var(--mut)}
+@media (max-width:860px){
+  .fbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;flex:0 0 auto;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 16px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+  .r-s{font-size:16px}
+  .faq p{font-size:16px}
+  .kpi span,.kpi i{font-size:14px}
+  .pop .p-k{font-size:15px}
+  .cta small{font-size:14px}
+  .bd{font-size:14.5px;height:28px}
+}

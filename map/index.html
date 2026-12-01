@@ -23,166 +23,99 @@
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="map.css?v=1">
 <style>
-.wide .wrap,.wide .topbar-in{max-width:1880px}
-@media (min-width:1200px){.wide .wrap,.wide .topbar-in{padding-left:24px;padding-right:24px}}
-.hero{background:#fff;color:#0F2233;border-bottom:1px solid #D7E6EF;box-shadow:inset 0 -3px 0 #E4F4FA}
-.hero .wrap{padding-top:18px;padding-bottom:16px}
-.hero-h{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.hero h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:.03em;color:#0F2233}
-.me-chip{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none;color:#0F2233;font-weight:700;font-size:15px;padding:3px 14px 3px 3px;border:1.5px solid #A5DBEA;border-radius:999px;background:#F6FBFD}
-.me-chip:hover{border-color:#0369A1;background:#E4F4FA}
-.me-chip img{width:44px;height:44px;border-radius:50%;object-fit:cover;padding:2px;background:linear-gradient(90deg,#0369A1,#06B6D4)}
-.hero p{margin:4px 0 12px;font-size:15px;line-height:1.65;color:#33475A;max-width:820px}
-.filters{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:start}
-.chip-label{color:#0F2233;font-weight:700;font-size:14px;line-height:32px;white-space:nowrap}
-.chips{display:flex;gap:6px 7px;flex-wrap:wrap;min-width:0}
-.chip{display:inline-flex;align-items:center;gap:6px;height:32px;border:1.5px solid #0369A1;background:#fff;color:#0F2233;font-weight:700;border-radius:999px;padding:0 4px 0 10px;font-size:14px;cursor:pointer;font-family:inherit;transition:background .12s}
-.chip:hover{background:#E4F4FA}
-.chip:focus-visible{outline:2px solid #0F2233;outline-offset:2px}
-.chip em{font-style:normal;background:#0369A1;color:#fff;border-radius:999px;min-width:22px;height:20px;line-height:20px;padding:0 6px;font-size:12.5px;text-align:center}
-.chip[aria-pressed="false"]{color:#8A949A;border-style:dashed;border-color:#B9D0DE;text-decoration:line-through}
-.chip[aria-pressed="false"] em{background:#C9CED2}
-.chip[aria-pressed="true"] em.zero{background:#D7E6EF;color:#33475A}
-.fsum{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:14px;color:#33475A}
-.fsum b{color:#075985;font-size:16px}
-.fsum .hint{color:#4C5E6E;font-size:13px}
-.btn-clear{height:30px;border:1.5px solid #0F2233;background:#fff;color:#0F2233;border-radius:999px;padding:0 12px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.btn-clear:hover{background:#E4F4FA}
-.btn-clear:focus-visible{outline:2px solid #0369A1;outline-offset:2px}
-.layout{display:grid;grid-template-columns:1fr 380px;height:calc(100vh - 92px);min-height:560px;max-height:1000px}
-#map{height:100%;width:100%;z-index:1;scroll-margin-top:104px}
-.side{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
-.side-head{padding:14px 16px;border-bottom:1px solid var(--line)}
-.side-head h2{margin:0 0 10px;font-size:18px;color:var(--ink)}
-.side-head h2 small{color:var(--muted);font-weight:400;font-size:14px;margin-left:8px}
-.side-head input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--bg);color:var(--ink);font-family:inherit}
-.sortrow{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
-.sortrow select{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--bg);color:var(--ink);font-family:inherit}
-.list{overflow-y:auto;flex:1;margin:0;padding:0;list-style:none}
-.list li{border-bottom:1px solid var(--line);border-left:3px solid transparent}
-.list li .row{all:unset;box-sizing:border-box;width:100%;padding:12px 16px 12px 13px;cursor:pointer;display:flex;gap:12px;color:var(--ink);font:inherit;line-height:1.65}
-.list li .row:focus-visible{outline:2px solid #0369A1;outline-offset:-3px}
-.list li:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
-.list li.on{background:color-mix(in srgb,var(--brand) 12%,transparent);border-left-color:#06B6D4}
-.list .age{color:var(--ink);font-weight:700}
-.list .dot{flex:0 0 12px;height:12px;border-radius:50%;margin-top:8px;background:#0369A1;box-shadow:0 0 0 2px color-mix(in srgb,#06B6D4 35%,transparent)}
-.list b{font-size:17px;line-height:1.4}
-.list .tag{font-size:12px;border:1px solid #F2A93B;color:var(--tag-ink,#8A4F00);background:color-mix(in srgb,#F2A93B 12%,transparent);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
-.list .meta{display:block;font-size:14px;color:var(--muted);line-height:1.55;margin-top:2px}
-.empty{padding:20px 14px;color:var(--muted);font-size:14px}
-.leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.28)}
-.leaflet-popup-content{margin:14px 16px}
-.pop{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;min-width:240px;max-width:290px;color:#0F2233;line-height:1.55}
-.pop h3{margin:0 0 2px;font-size:19px;color:#075985}
-.pop .sub{font-size:13px;color:#4C5E6E;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #D7E6EF}
-.pop table{border-collapse:collapse;font-size:13.5px;width:100%}
-.pop td{padding:2.5px 0;vertical-align:top}
-.pop td:first-child{color:#4C5E6E;white-space:nowrap;padding-right:8px}
-.pop ul{margin:8px 0 0;padding-left:20px;font-size:13.5px}
-.pop .warn li::marker{content:"△ "}
-.pop .good li::marker{content:"○ "}
-.pop .cta{display:block;text-align:center;margin-top:10px;background:linear-gradient(90deg,#0369A1,#0891B2);color:#fff !important;text-decoration:none;border-radius:8px;padding:9px 8px;font-weight:700;font-size:14px}
-.pop .cta + .cta{margin-top:8px}
-.pop .cta:hover{background:linear-gradient(90deg,#075985,#0E7490)}
-.pop .cta.ghost{background:#fff;color:#075985 !important;border:1.5px solid #0369A1}
-.pop .cta.ghost:hover{background:#E4F4FA}
-.pop .cta.alt{background:#06893E}
-.pop .note{font-size:12.5px;color:#8A6A2A;margin-top:4px}
-.area-lbl{transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.94);color:#0F2233;border:1.5px solid #0E7490;border-radius:6px;padding:1px 8px;font-size:13.5px;letter-spacing:.02em;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
-.hide-lbl .area-lbl{display:none}
-.office-pin{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12.5px;font-weight:700;color:#075985;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.office-pin img{width:24px;height:24px;border-radius:50%;background:#fff;padding:1px;box-shadow:0 0 0 1.5px #0369A1,0 1px 3px rgba(0,0,0,.35)}
-.cm-pin{width:22px;height:22px;border-radius:50%;background:#0369A1;border:4px solid #fff;box-shadow:0 0 0 2px #0369A1,0 2px 5px rgba(0,0,0,.45)}
-.cm-name{background:transparent;border:0;box-shadow:none;color:#075985;font-weight:800;font-size:15px;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff,0 0 8px #fff;padding:0}
-.cm-name::before{display:none}
-.hide-names .cm-name{display:none}
-.cm-pin.approx{border-style:dashed}
-.map-box{position:relative;height:100%;min-height:0}
-.touch-hint{position:absolute;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;background:rgba(31,43,51,.45);color:#fff;font-size:18px;font-weight:700;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .2s}
-.touch-hint.show{opacity:1}
-.faq{margin-top:32px;max-width:900px}
-.faq h2{font-size:22px;margin:0 0 12px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
-.faq details[open]{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
-.faq summary{cursor:pointer;font-weight:700;font-size:16px}
-.faq p{margin:8px 0 0;font-size:15px;line-height:1.75;color:var(--muted)}
+.mbar{background:#fff;border-bottom:1px solid var(--line)}
+.mbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.mbar h1{margin:0;font-size:23px;line-height:1.2;color:var(--ink);font-weight:900;letter-spacing:.03em;white-space:nowrap;padding-left:12px;border-left:4px solid var(--gold)}
+.mbar .tools{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.srch{position:relative;flex:0 1 250px;min-width:150px}
+.srch input{width:100%;height:44px;border:1.5px solid #CFC8BA;border-radius:999px;padding:0 14px 0 38px;font-size:16px;background:var(--bg);color:var(--txt);font-family:inherit}
+.srch input:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
+.srch::before{content:"";position:absolute;left:14px;top:14px;width:11px;height:11px;border:2px solid var(--mut);border-radius:50%}
+.srch::after{content:"";position:absolute;left:26px;top:27px;width:6px;height:2px;background:var(--mut);transform:rotate(45deg)}
+#fbar{display:flex;gap:8px}
+.dd{position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border:1.5px solid #CFC8BA;border-radius:999px;background:#fff;color:var(--txt);font:inherit;font-size:15.5px;cursor:pointer;white-space:nowrap}
+.dd-b:hover{border-color:var(--ink)}
+.dd-b[aria-expanded="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.dd-l{color:var(--mut);font-weight:600}
+.dd-v{font-weight:800;color:var(--ink);max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.dd-b.act{background:var(--ink);border-color:var(--ink)}
+.dd-b.act .dd-l{color:#D9C7A3}.dd-b.act .dd-v,.dd-b.act .car{color:#fff}
+.car{font-size:12px;color:var(--mut)}
+.dd-p{position:absolute;top:52px;left:0;z-index:1500;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(15,34,51,.22);padding:10px 8px 8px;min-width:270px}
+.dd-h{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--ink);padding:2px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px;font-size:15px}
+.dd-all{border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);font:inherit;font-weight:700;cursor:pointer}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:15.5px}
+.opt:hover{background:var(--warm)}
+.opt input{width:18px;height:18px;accent-color:#0F2233}
+.opt span{flex:1}
+.opt em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--mut);background:#F1EEE8;border-radius:999px;padding:0 8px}
+.opt em.zero{opacity:.45}
+.cnt{margin-left:auto;font-size:15px;color:var(--mut);white-space:nowrap}
+.cnt b{font-size:20px;color:var(--ink);font-weight:900}
+.btn-clr{height:36px;border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.mbar .me-chip{margin-left:4px;order:3}
+.stage{display:grid;grid-template-columns:1fr 400px;height:calc(100vh - 160px);min-height:560px;max-height:1100px}
+.side{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.side-h h2{margin:0;font-size:17px;color:var(--ink)}
+.side-h select{height:38px;border:1.5px solid #CFC8BA;border-radius:8px;padding:0 8px;font:inherit;font-size:15px;background:#fff;color:var(--txt)}
+.list{flex:1}
+/* 底圖：OSM 去色成暖灰，社區標記才跳得出來 */
+.leaflet-tile-pane{filter:grayscale(1) sepia(.16) contrast(.82) brightness(1.1)}
+/* 名稱膠囊 */
+.pill{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 9px));display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px 3px 11px;box-shadow:0 3px 10px rgba(15,34,51,.28);cursor:pointer;transition:transform .12s}
+.pill::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.pill b{font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:.02em}
+.pill i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--gold);padding-left:7px;border-left:1px solid var(--goldL)}
+.hov .pill,.pill:hover{border-color:var(--gold);z-index:2}
+.pill.on{background:var(--ink);transform:translate(-50%,calc(-100% - 9px)) scale(1.14);transform-origin:50% 100%;box-shadow:0 0 0 4px rgba(138,90,18,.45),0 8px 18px rgba(15,34,51,.35)}
+.pill.on b{color:#fff}.pill.on i{color:#F0D9A8;border-left-color:#5B6B79}
+.clu{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:4px;white-space:nowrap;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:999px;padding:4px 14px;box-shadow:0 0 0 2px var(--ink),0 4px 12px rgba(15,34,51,.35);cursor:pointer}
+.clu b{font-size:19px;font-weight:900}.clu span{font-size:13px;font-weight:700;color:#E8D6B3}
+.area-lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:15px;font-weight:900;letter-spacing:.12em;color:var(--gold);text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;pointer-events:none}
+.z-near .area-lbl{font-size:13px;opacity:.75}
+/* 資料卡：浮在地圖左上 */
+.card{position:absolute;left:16px;top:16px;bottom:16px;width:390px;z-index:1000;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(15,34,51,.28);display:flex;flex-direction:column;overflow:hidden}
+.card[hidden]{display:none}
+.card-x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:var(--warm);font-size:18px;color:var(--ink);cursor:pointer;z-index:2}
+.card-b{overflow-y:auto;padding:18px 20px 16px}
+.legend{position:absolute;right:12px;top:12px;z-index:800;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13.5px;color:var(--mut);box-shadow:0 2px 8px rgba(15,34,51,.12)}
+.legend b{color:var(--ink)}
+.mcount{display:none}
+@media (max-width:1240px){.mbar .me-chip{display:none}.srch{flex-basis:200px}}
 @media (max-width:860px){
-  .hero .wrap{padding-top:14px;padding-bottom:12px}
-  .hero h1{font-size:22px}
-  .me-chip{font-size:14px;padding-right:12px;gap:6px}
-  .me-chip img{width:38px;height:38px}
-  .hero p{font-size:14.5px;margin-bottom:10px}
-  .filters{grid-template-columns:1fr;gap:4px}
-  .chip-label{line-height:1.6;font-size:13.5px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto}
-  .fsum{margin-top:6px}
-  .fsum .hint{display:none}
-  .layout{grid-template-columns:1fr;height:auto;min-height:0;max-height:none}
-  .map-box{height:62vh;min-height:380px}
+  .mbar .wrap{gap:10px;padding-top:10px;padding-bottom:10px}
+  .mbar h1{font-size:21px;flex:1}
+  .mbar .me-chip{display:inline-flex;order:0;font-size:14px;padding-right:12px}
+  .mbar .me-chip img{width:34px;height:34px}
+  .mbar .tools{flex-basis:100%}
+  .srch{flex:1}
+  #fbar,.cnt,.mbar .btn-clr{display:none}
+  .stage{display:block;height:auto;min-height:0;max-height:none}
+  .mapbox{height:66vh;min-height:400px}
   .side{border-left:0;border-top:1px solid var(--line)}
-  .list{max-height:none}
+  .legend{display:none}
+  .mcount{display:flex;position:absolute;left:10px;top:10px;z-index:800;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-size:16px;box-shadow:0 2px 10px rgba(15,34,51,.2)}
+  .mcount b{font-size:18px;color:var(--ink)}
+  .card{display:none!important}
 }
 
-/* ===== 配色方案3（2026-11-11 林津陞選定：「方案 3」）：炭黑主視覺＋紅色只給名稱 ===== */
-/* 方案3 商圈地圖：炭黑框架＋紅色只給社區名稱與社區點。生活圈標籤、篩選鈕、按鈕都用近黑。 */
-body{background:#F4F5F7}
-.topbar::before,.site-foot::before{background:#0F2233}
-.nav a[aria-current="page"]{background:#EEF1F4;box-shadow:inset 0 -3px 0 #0F2233}
-.disc-bar{background:#EEF1F4;border-bottom-color:#CBD2D9}
-.hero{border-bottom:0;box-shadow:inset 0 -4px 0 #0F2233}
-.hero h1{position:relative;padding-bottom:8px}
-.hero h1::after{content:"";position:absolute;left:0;bottom:0;width:40px;height:4px;border-radius:2px;background:#B91C1C}
-.me-chip{border-color:#0F2233;background:#fff}
-.me-chip img{background:#0F2233}
-.chip{border-color:#0F2233}
-.chip:hover{background:#EEF1F4}
-.chip em{background:#0F2233}
-.fsum b{color:#0F2233}
-.list li:hover{background:#F4F5F7}
-.list li.on{background:#FDECEC;border-left-color:#B91C1C}
-.list .dot{background:#B91C1C;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #B91C1C}
-.list b{color:#B91C1C;font-weight:800}
-.pop h3{color:#B91C1C}
-.pop .cta{background:#0F2233}
-.pop .cta:hover{background:#1D3A52}
-.pop .cta.ghost{background:#fff;color:#0F2233 !important;border-color:#0F2233}
-.cm-pin{background:#B91C1C;box-shadow:0 0 0 2px #7F1D1D,0 2px 5px rgba(0,0,0,.45)}
-.cm-name{color:#0F2233}
-.office-pin{color:#0F2233}
-.office-pin img{box-shadow:0 0 0 1.5px #0F2233,0 1px 3px rgba(0,0,0,.35)}
-.area-lbl{border-color:#0F2233}
-.dock2 .d-tel{color:#0F2233;border-color:#0F2233}
-
-/* ===== 2026-12-01 地圖三項改版（林津陞：「好 先做地圖這三項」）===== */
-/* 1. 點太密自動合併：圓圈數字＝這一團有幾個社區，點了放大散開（Leaflet.markercluster） */
-.cm-cluster{width:40px;height:40px;border-radius:50%;background:#B91C1C;color:#fff;border:4px solid #fff;box-shadow:0 0 0 2px #7F1D1D,0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;font-family:inherit}
-/* 2. 手機：社區資料從下方滑上來 */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:1300;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(15,34,51,.28);max-height:62vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
-.sheet.open{transform:none;visibility:visible}
-body.sheet-open #sa-theme-btn{display:none !important}
-.sheet-bar{position:relative;display:flex;justify-content:center;align-items:center;min-height:30px;flex:0 0 auto;border-bottom:1px solid #EEF1F4}
-.sheet-bar .grab{width:44px;height:5px;border-radius:3px;background:#C9CED2}
-.sheet-x{position:absolute;right:6px;top:2px;width:44px;height:40px;border:0;background:none;font-size:22px;line-height:1;color:#0F2233;cursor:pointer;font-family:inherit}
-.sheet-x:focus-visible{outline:2px solid #0F2233;outline-offset:-4px}
-.sheet-body{overflow-y:auto;padding:4px 16px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-.sheet .pop{min-width:0;max-width:none}
-.sheet .pop h3{font-size:20px}
-.sheet .pop table,.sheet .pop ul{font-size:15px}
-.sheet .pop .cta{font-size:15.5px;padding:11px 8px}
-/* 3. 手機：篩選收成一顆按鈕 */
-.fbtn{display:none}
-@media (max-width:860px){
-  .fbtn{display:inline-flex;align-items:center;gap:6px;height:40px;border:1.5px solid #0F2233;background:#fff;color:#0F2233;border-radius:999px;padding:0 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-  .fbtn[aria-expanded="true"]{background:#0F2233;color:#fff}
-  .fbtn em{font-style:normal;background:#B91C1C;color:#fff;border-radius:999px;padding:0 7px;font-size:12.5px;line-height:20px}
-  .fbtn em[hidden]{display:none}
-  .filters{display:none;margin-top:10px}
-  .filters.open{display:grid}
-}
-
+/* 2026-12-01 林津陞選「5」莓果紫：數字圓圈與選到的社區用同一個紫色；其他社區名白底黑字；底圖保留淡彩色 */
+.leaflet-tile-pane{filter:saturate(.55) brightness(1.04) contrast(.95)!important}
+.clu{display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;width:var(--s,44px);height:var(--s,44px);background:#7C3AED;border:2px solid #fff;box-shadow:0 0 0 7px rgba(124,58,237,.25),0 2px 6px rgba(0,0,0,.25)}
+.clu span{display:none}.clu b{color:#fff;font-size:calc(var(--s,44px)*.42);font-weight:800}
+.pill{border:0;box-shadow:0 2px 8px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);border-radius:8px}
+.pill::after{border-top-color:#fff}
+.pill b{color:#1B1E22}.pill i{color:#7C3AED;border-left-color:#E5E5E5}
+.hov .pill,.pill:hover{box-shadow:0 0 0 2px #7C3AED,0 2px 8px rgba(0,0,0,.22)}
+.pill.on{background:#7C3AED;box-shadow:0 0 0 4px rgba(124,58,237,.3),0 8px 18px rgba(0,0,0,.3)}.pill.on b{color:#fff}.pill.on i{color:#fff;border-left-color:rgba(255,255,255,.5)}.pill.on::after{border-top-color:#7C3AED}
+.area-lbl{color:#5B5F66!important}
+/* 地圖頁的重點色統一成紫色（原銅金） */
+:root{--gold:#7C3AED;--goldL:#DDD0FB}
+.area-lbl.cover{visibility:hidden}
 </style>
 <!-- LD:START -->
 <script type="application/ld+json">
@@ -1400,29 +1333,8 @@ body.sheet-open #sa-theme-btn{display:none !important}
 </script>
 <!-- LD:END -->
 <!-- THEME:START --><script src="/assets/theme.js?v=2"></script><!-- THEME:END -->
-<style id="theme-b">
-/* 配色方案 B（2026-12-01 林津陞選定）：社區點與名稱改墨藍，底圖降飽和（道路紅橘色不再搶社區點），重點銅金；不用紅、不用藍 */
-body{background:#FAF8F4}
-.hero{box-shadow:inset 0 -2px 0 #CDBF9F}
-.hero h1::after{background:#8A5A12;width:32px;height:2px;border-radius:0}
-.leaflet-tile-pane{filter:saturate(.35) brightness(1.03)}
-.cm-pin{background:#0F2233;box-shadow:0 0 0 2px #0F2233,0 2px 5px rgba(0,0,0,.45)}
-.cm-cluster{background:#0F2233;box-shadow:0 0 0 2px #0F2233,0 2px 6px rgba(0,0,0,.45)}
-.cm-name{color:#0F2233}
-.area-lbl{border-color:#8A5A12;color:#0F2233}
-.list b,.pop h3{color:#0F2233}
-.list .dot{background:#0F2233;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0F2233}
-.list li:hover{background:#F6F2EA}
-.list li.on{background:#F5ECDD;border-left-color:#8A5A12}
-.chip{font-size:15px}
-.chip:hover,.btn-clear:hover{background:#F5ECDD}
-.list .meta{font-size:15px}
-.side{border-left-color:#E2DDD3}
-.side-head,.list li{border-color:#E2DDD3}
-.me-chip img{background:#0F2233}
-</style>
 </head>
-<body class="wide">
+<body class="wide p1">
 <header class="topbar"><div class="topbar-in">
   <a class="brand" href="../" aria-label="板橋阿陞聊房 首頁"><img src="../assets/brand/logo_wide.png" alt="板橋阿陞聊房" width="880" height="189"><span class="brand-t"><small>林津陞｜板橋在地房產顧問</small></span></a>
   <nav class="nav" aria-label="主選單">
@@ -1439,32 +1351,27 @@ body{background:#FAF8F4}
 </div></header>
 <div class="disc-bar"><div class="wrap">全國不動產板橋加盟店｜經紀業 非凡不動產有限公司｜經紀人 謝政峯（99）北縣字第002181號｜營業員 林津陞（99）登字第148103號</div></div>
 
-<section class="hero"><div class="wrap">
-  <div class="hero-h"><h1>阿陞的商圈地圖</h1><a class="me-chip" href="../about/"><img src="../about/lin-portrait.webp" alt="" width="480" height="480">林津陞（阿陞）</a></div>
-  <p>看房前先看位置：社區在哪個生活圈、離捷運多遠、哪幾個可以一起看。點地圖上的社區看重點，再點進去看 3D 日照與實價登錄。</p>
-  <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters">☰ 篩選<em id="fbadge" hidden></em></button>
-  <div class="filters" id="filters">
-    <span class="chip-label" id="areaLbl">生活圈</span><div class="chips" id="areaChips" role="group" aria-labelledby="areaLbl"></div>
-    <span class="chip-label" id="ageLbl">屋齡</span><div class="chips" id="ageChips" role="group" aria-labelledby="ageLbl"></div>
-    <span class="chip-label" id="mrtLbl">捷運步行</span><div class="chips" id="mrtChips" role="group" aria-labelledby="mrtLbl"></div>
-  </div>
-  <div class="fsum"><span id="fsum" aria-live="polite"></span><button type="button" class="btn-clear" id="clearBtn" hidden>清除篩選</button><span class="hint">點按鈕可隱藏／顯示該類社區；屋齡依完工年月與今天日期自動計算。</span></div>
-</div></section>
 
-<div class="layout">
-  <div class="map-box"><div id="map" role="region" aria-label="板橋社區地圖"></div><div class="touch-hint" id="touchHint" aria-hidden="true">用兩指移動地圖</div></div>
+<section class="mbar"><div class="wrap">
+  <h1>阿陞的商圈地圖</h1>
+  <a class="me-chip" href="../about/"><img src="../about/lin-portrait.webp" alt="" width="480" height="480">林津陞（阿陞）</a>
+  <div class="tools">
+    <label class="srch"><input id="q" type="search" placeholder="找社區、路名" aria-label="搜尋社區"></label>
+    <div id="fbar" role="group" aria-label="篩選"></div>
+    <button type="button" class="fbtn" id="fbtn">☰ 篩選 <em class="fbadge" id="fbadge" hidden></em></button>
+    <span class="cnt" aria-live="polite">符合 <b class="js-count"></b> 個社區<span class="js-total"></span></span>
+    <button type="button" class="btn-clr js-clear" hidden>清除篩選</button>
+  </div>
+</div></section>
+<div class="stage">
+  <div class="mapbox" id="mapbox"><div id="map" role="region" aria-label="板橋社區地圖"></div>
+    <div class="legend">點<b>社區名稱</b>看重點・數字圈點了會放大</div>
+    <div class="mcount">符合 <b class="js-count"></b> 個<span class="js-total"></span><button type="button" class="lnk js-clear" hidden>清除</button></div>
+    <div class="touch-hint" id="touchHint" aria-hidden="true">用兩指移動地圖</div>
+    <aside class="card" id="card" hidden aria-label="社區資料"><button type="button" class="card-x" id="cardX" aria-label="關閉">✕</button><div class="card-b" id="cardBody"></div></aside>
+  </div>
   <aside class="side">
-    <div class="side-head">
-      <h2>社區清單<small id="count"></small></h2>
-      <input id="q" type="search" placeholder="搜尋社區名稱、路名或生活圈…" aria-label="搜尋社區">
-      <label class="sortrow">排序<select id="sort" aria-label="社區清單排序">
-        <option value="">預設</option>
-        <option value="mrt">捷運步行：近到遠</option>
-        <option value="new">屋齡：新到舊</option>
-        <option value="old">屋齡：舊到新</option>
-        <option value="area">依生活圈</option>
-      </select></label>
-    </div>
+    <div class="side-h"><h2>社區清單</h2><select id="sort" aria-label="社區清單排序"><option value="">預設排序</option><option value="mrt">捷運步行：近到遠</option><option value="new">屋齡：新到舊</option><option value="old">屋齡：舊到新</option><option value="area">依生活圈</option></select></div>
     <ul class="list" id="list"></ul>
   </aside>
 </div>
@@ -1496,261 +1403,12 @@ body{background:#FAF8F4}
 </div></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="社區資料"><div class="sheet-bar"><span class="grab"></span><button type="button" class="sheet-x" id="sheetX" aria-label="關閉">✕</button></div><div class="sheet-body" id="sheetBody"></div></div>
+<div class="fsheet" id="fsheet" role="dialog" aria-label="篩選社區"><div class="fs-in"><div class="fs-h"><b>篩選社區</b><button type="button" id="fsX" aria-label="關閉">✕</button></div><div id="fsBody"></div><div class="fs-f"><button type="button" id="fsClear">清除</button><button type="button" id="fsGo">顯示 <span class="js-count"></span> 個社區</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script>
-(function(){
-  // ── 屋齡：一律不寫死。打開頁面時依 built（完工年月）與當天日期（台灣時間 UTC+8）即時計算，每年自動更新。
-  // 只有完工年、沒有月份的社區（例：「民國84年」）可能差一歲，林津陞 2026-11-04 規定不顯示任何屋齡數字、
-  // 不估算，一律顯示「待查證完工月份」，篩選歸到「完工月份待查」。
-  function twToday(){var n=new Date(Date.now()+8*3600*1000);return {y:n.getUTCFullYear(),m:n.getUTCMonth()+1}}
-  function ageInfo(built){
-    var t=twToday(),m=/民國(\d+)年(?:(\d+)月)?/.exec(built||'');
-    if(!m)return {kind:'build'};                       // 興建中（或沒有完工資料）
-    if(!m[2])return {kind:'nomonth'};                  // 只有年份：不算屋齡
-    var months=(t.y-(+m[1]+1911))*12+(t.m-(+m[2]));   // 以月為單位：完工當月起算
-    if(months<0)return {kind:'build'};                 // 完工年月還沒到 → 視為興建中
-    return {kind:'age',months:months,years:Math.floor(months/12)};
-  }
-  function ageText(built){
-    var i=ageInfo(built);
-    if(i.kind==='nomonth')return '待查證完工月份';
-    if(i.kind!=='age')return '';
-    return i.years<1?'未滿 1 年':i.years+' 年';
-  }
-  // 屋齡分組（參考 591／樂居常用的 5、10、20、30 年切點，再依林津陞要求加「3年內」新成屋）。
-  // 互不重疊：「3～5年」= 滿3年未滿5年，依此類推。
-  var AGES=[
-    {id:'a3',name:'3年內（新成屋）',max:36},
-    {id:'a5',name:'3～5年',max:60},
-    {id:'a10',name:'5～10年',max:120},
-    {id:'a20',name:'10～20年',max:240},
-    {id:'a30',name:'20～30年',max:360},
-    {id:'a30p',name:'30年以上',max:Infinity},
-    {id:'nomonth',name:'完工月份待查'},
-    {id:'build',name:'興建中'}
-  ];
-  function ageBucket(c){
-    var i=ageInfo(c.built);if(i.kind!=='age')return i.kind;
-    for(var k=0;k<AGES.length;k++){if(AGES[k].max!=null&&i.months<AGES[k].max)return AGES[k].id}
-    return 'a30p';
-  }
-  // ── 充電樁（2026-11-04 第四階段）：communities.json 的 ev（property-deck 依查證表寫入）。文字照研究報告 C 節地圖彈窗說法；
-  // unverified 不顯示這一行。has_* 的查證日超過 12 個月由瀏覽器當天日期（台灣時間）判斷，顯示「待重新確認」
-  // （與簡報範本 template.src.html 的 EVX.stale 同算法，property-deck tests/test_ev_live.cjs 比對）。
-  function evStale(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return true;
-    var t=new Date(Date.now()+8*3600*1000);
-    var days=(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5;
-    return days>365}
-  var EV_MAP={existing_needs_approval:'既有大樓，加裝需經管委會同意與用電評估',law_space_108:'依法預留裝設空間（新建物）',
-    ntpc_conduit_111:'依新北規定預留管線',no_parking:'社區無附設汽車停車位'};
-  function evText(ev){
-    var st=(ev&&ev.status)||[];if(!st.length||st.indexOf('unverified')>=0)return '';
-    var out=[];st.forEach(function(t){if(EV_MAP[t])out.push(EV_MAP[t])});
-    var m=/^(\d{4})-(\d{2})/.exec(ev.verified_at||''),when=m?'（查證日 '+m[1]+'/'+m[2]+(evStale(ev.verified_at)?'，待重新確認':'')+'）':'（待重新確認）';
-    if(st.indexOf('has_shared_charging')>=0)out.push('社區設有公共充電'+when);
-    if(st.indexOf('has_private_installed')>=0)out.push('已有住戶在自有車位裝設'+when);
-    return out.join('・');
-  }
-  // ── 捷運步行：從 mrt 文字取分鐘數（「步行約1分鐘內」→ 1）
-  function mrtMin(t){var m=/(\d+)\s*分鐘/.exec(t||'');return m?+m[1]:null}
-  var MRTS=[
-    {id:'m5',name:'5分鐘內',test:function(n){return n!==null&&n<=5}},
-    {id:'m10',name:'6～10分鐘',test:function(n){return n!==null&&n>5&&n<=10}},
-    {id:'m10p',name:'超過10分鐘',test:function(n){return n!==null&&n>10}},
-    {id:'mna',name:'未標示',test:function(n){return n===null},optional:true}
-  ];
-  function mrtBucket(n){for(var i=0;i<MRTS.length;i++){if(MRTS[i].test(n))return MRTS[i].id}return 'mna'}
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 
-  // 手機：單指滑動讓給頁面捲動（才滑得到下面的社區清單），地圖用兩指移動／縮放
-  var mobile=L.Browser.mobile;
-  var map=L.map('map',{scrollWheelZoom:true,dragging:!mobile,tap:false,zoomControl:false}).setView([25.021,121.470],15);
-  L.control.zoom({position:'bottomright'}).addTo(map);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap 貢獻者'}).addTo(map);
-  if(mobile){
-    var hint=document.getElementById('touchHint'),ht=null,mc=map.getContainer();
-    mc.addEventListener('touchmove',function(e){
-      if(e.touches.length!==1||(e.target.closest&&e.target.closest('.leaflet-popup')))return;
-      hint.classList.add('show');clearTimeout(ht);ht=setTimeout(function(){hint.classList.remove('show')},1200);
-    },{passive:true});
-    mc.addEventListener('touchstart',function(e){if(e.touches.length>1)hint.classList.remove('show')},{passive:true});
-  }
-
-  fetch('../data/layout/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.LAYOUTS=j&&j.layouts||{}}).catch(function(){window.LAYOUTS={}});
-  fetch('../data/units/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.UNITS=j&&j.units||[]}).catch(function(){window.UNITS=[]});
-  // 資料卡「實價登錄」：跟「看每戶成交實價」同一份資料（每晚更新、已排除特殊交易與預售屋），兩頁數字才會一致
-  var unitSum={};
-  function fillDeals(root){
-    var td=root&&root.querySelector('.u-deals');if(!td)return;
-    var n=td.getAttribute('data-n');
-    function show(g){
-      if(!g||!g.summary){td.textContent='見「看每戶成交實價」';return}
-      td.textContent='有成交 '+g.summary.units+' 戶、共 '+g.summary.deals+' 筆（'+(g.cutoff||'')+'；已排除特殊交易與預售屋）';
-    }
-    if(unitSum[n]!==undefined){show(unitSum[n]);return}
-    fetch('../data/units/'+encodeURIComponent(n)+'.grid.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(g){unitSum[n]=g;show(g)}).catch(function(){show(null)});
-  }
-  map.on('popupopen',function(e){fillDeals(e.popup.getElement())});
-  // 手機（寬 860 以下）：社區資料改從下方滑上來，不用地圖上的小框（小框在手機常被切到）
-  function narrow(){return window.innerWidth<=860}
-  var sheet=document.getElementById('sheet'),sheetBody=document.getElementById('sheetBody'),sheetLast=null;
-  function openSheet(html){
-    sheetLast=document.activeElement;
-    sheetBody.innerHTML=html;sheetBody.scrollTop=0;sheet.classList.add('open');document.body.classList.add('sheet-open');fillDeals(sheetBody);
-    document.getElementById('sheetX').focus({preventScroll:true});
-  }
-  function closeSheet(){
-    if(!sheet.classList.contains('open'))return;
-    sheet.classList.remove('open');document.body.classList.remove('sheet-open');
-    if(sheetLast&&sheetLast.focus&&document.body.contains(sheetLast))sheetLast.focus({preventScroll:true});
-  }
-  document.getElementById('sheetX').addEventListener('click',closeSheet);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
-  map.on('click',closeSheet);
-  fetch('../data/communities.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(init).catch(function(){
-    document.getElementById('list').innerHTML='<li class="empty">社區資料載入失敗，請重新整理頁面。</li>';
-  });
-
-  function init(D){
-    var areaById={},areaOrder={};D.areas.forEach(function(a,i){areaById[a.id]=a;areaOrder[a.id]=i});
-    var onArea={},onAge={},onMrt={};
-    var items=D.communities.map(function(c,i){
-      var a=areaById[c.area]||{color:'#666',name:''};
-      var icon=L.divIcon({className:'',html:'<div class="cm-pin'+(c.approx?' approx':'')+'"></div>',iconSize:[22,22],iconAnchor:[11,11],popupAnchor:[0,-10]});
-      var m=L.marker([c.lat,c.lon],{icon:icon,title:c.name}).bindTooltip(c.name,{permanent:true,direction:'right',offset:[10,0],className:'cm-name'});
-      m.on('click',function(){openCard(c,a,m)});
-      var ai=ageInfo(c.built),mn=mrtMin(c.mrt);
-      return {c:c,a:a,m:m,i:i,area:c.area,age:ageBucket(c),months:ai.kind==='age'?ai.months:(ai.kind==='build'?-1:null),min:mn,mrt:mrtBucket(mn)};
-    });
-
-    // 點太密自動合併：放大到 16 級（社區名稱出現的那一級）就全部散開
-    var cluster=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:16,showCoverageOnHover:false,spiderfyOnMaxZoom:false,
-      iconCreateFunction:function(cl){var n=cl.getChildCount();return L.divIcon({className:'',html:'<div class="cm-cluster" title="這裡有 '+n+' 個社區，點一下放大">'+n+'</div>',iconSize:[40,40],iconAnchor:[20,20]})}
-    }).addTo(map);
-    D.areas.forEach(function(a){
-      if(a.lat==null)return;
-      L.marker([a.lat,a.lon],{interactive:false,keyboard:false,zIndexOffset:-500,icon:L.divIcon({className:'',html:'<div class="area-lbl">'+esc(a.name)+'</div>',iconSize:null,iconAnchor:[0,12]})}).addTo(map);
-    });
-    function lblVis(){map.getContainer().classList.toggle('hide-lbl',map.getZoom()<14);map.getContainer().classList.toggle('hide-names',map.getZoom()<16)}
-    map.on('zoomend',lblVis);lblVis();
-    if(D.office){
-      L.marker([D.office.lat,D.office.lon],{icon:L.divIcon({className:'',html:'<div class="office-pin"><img src="../assets/brand/icon48.png" alt="" width="24" height="24">林津陞</div>',iconSize:null,iconAnchor:[11,11]}),title:D.office.name,zIndexOffset:-100}).addTo(map);
-    }
-
-    var allChips=[];
-    function row(el,defs,key,state){
-      defs.forEach(function(d){
-        var n=items.filter(function(x){return x[key]===d.id}).length;
-        state[d.id]=true;
-        if(d.optional&&!n)return;   // 「未標示」只有真的有社區缺資料時才出現
-        el.appendChild(chip(esc(d.name)+'<em'+(n?'':' class="zero"')+'>'+n+'</em>',function(on){state[d.id]=on;render()},d.name+' '+n+' 個社區'));
-      });
-    }
-    row(document.getElementById('areaChips'),D.areas,'area',onArea);   // 生活圈 0 個的也保留
-    row(document.getElementById('ageChips'),AGES,'age',onAge);
-    row(document.getElementById('mrtChips'),MRTS,'mrt',onMrt);
-
-    var q=document.getElementById('q');q.addEventListener('input',render);
-    var sortSel=document.getElementById('sort');
-    try{var sv=localStorage.getItem('mapSort');if(sv&&sortSel.querySelector('option[value="'+sv+'"]'))sortSel.value=sv}catch(e){}
-    sortSel.addEventListener('change',function(){try{localStorage.setItem('mapSort',sortSel.value)}catch(e){}render()});
-    var clearBtn=document.getElementById('clearBtn');
-    clearBtn.addEventListener('click',function(){
-      [onArea,onAge,onMrt].forEach(function(st){for(var k in st)st[k]=true});
-      allChips.forEach(function(b){b.setAttribute('aria-pressed','true')});
-      q.value='';render();
-    });
-    var list=document.getElementById('list');
-    var fbtn=document.getElementById('fbtn'),fbadge=document.getElementById('fbadge'),fbox=document.getElementById('filters');
-    fbtn.addEventListener('click',function(){var o=fbtn.getAttribute('aria-expanded')!=='true';fbtn.setAttribute('aria-expanded',o?'true':'false');fbox.classList.toggle('open',o)});
-    var first=true;
-    render();
-
-    function cmp(k){
-      var last=function(v){return v==null?Infinity:v};
-      if(k==='mrt')return function(a,b){return last(a.min)-last(b.min)||a.i-b.i};
-      if(k==='new')return function(a,b){return last(a.months)-last(b.months)||a.i-b.i};
-      if(k==='old')return function(a,b){var va=a.months==null||a.months<0?-Infinity:a.months,vb=b.months==null||b.months<0?-Infinity:b.months;return vb-va||a.i-b.i};
-      if(k==='area')return function(a,b){return (areaOrder[a.c.area]||0)-(areaOrder[b.c.area]||0)||last(a.min)-last(b.min)||a.i-b.i};
-      return function(a,b){return a.i-b.i};
-    }
-
-    function render(){
-      var kw=q.value.trim();
-      var shown=items.filter(function(x){
-        return onArea[x.c.area]&&onAge[x.age]&&onMrt[x.mrt]&&(!kw||x.c.name.indexOf(kw)>=0||(x.c.road||'').indexOf(kw)>=0||(x.a.name||'').indexOf(kw)>=0);
-      });
-      map.closePopup();closeSheet();
-      cluster.clearLayers();cluster.addLayers(shown.map(function(x){return x.m}));
-      shown.sort(cmp(sortSel.value));
-      var filtered=shown.length!==items.length||!!kw||allChips.some(function(b){return b.getAttribute('aria-pressed')==='false'});
-      document.getElementById('count').textContent='共 '+shown.length+' 個';
-      document.getElementById('fsum').innerHTML='符合 <b>'+shown.length+'</b> 個社區'+(filtered?'（全部 '+items.length+' 個）':'');
-      clearBtn.hidden=!filtered;
-      var off=allChips.filter(function(b){return b.getAttribute('aria-pressed')==='false'}).length+(kw?1:0);
-      fbadge.hidden=!off;fbadge.textContent=off?'已套用 '+off:'';
-      list.innerHTML='';
-      if(!shown.length){list.innerHTML='<li class="empty">沒有符合條件的社區，可以按上方「清除篩選」。</li>'}
-      shown.forEach(function(x){
-        var li=document.createElement('li');
-        var at=ageText(x.c.built),ageHtml=at?(/^待查/.test(at)?'屋齡：'+at:'屋齡 '+at):esc(x.c.built);
-        li.innerHTML='<button type="button" class="row"><span class="dot"></span><span><b>'+esc(x.c.name)+'</b>'+(x.c.deck?'':'<span class="tag">簡報製作中</span>')+
-          '<span class="meta">'+esc(x.a.name)+'・'+esc(x.c.road)+'</span><span class="meta"><span class="age">'+ageHtml+'</span>・'+esc(x.c.mrt)+'</span></span></button>';
-        li.firstChild.addEventListener('click',function(){
-          Array.prototype.forEach.call(list.children,function(n){n.classList.remove('on')});li.classList.add('on');
-          map.setView(x.m.getLatLng(),Math.max(map.getZoom(),16),{animate:false});
-          if(narrow())document.getElementById('map').scrollIntoView({behavior:'auto',block:'start'});
-          openCard(x.c,x.a,x.m);
-        });
-        list.appendChild(li);
-      });
-      if(first&&shown.length){
-        first=false;
-        var core=shown.filter(function(x){return x.c.area!=='jisui'});
-        map.fitBounds(L.latLngBounds((core.length?core:shown).map(function(x){return x.m.getLatLng()})).pad(0.15));
-      }
-    }
-
-    function chip(html,cb,label){
-      var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','true');b.innerHTML=html;
-      if(label)b.setAttribute('aria-label',label);
-      b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');cb(on)});
-      allChips.push(b);
-      return b;
-    }
-
-    function openCard(c,a,m){
-      if(narrow()){
-        map.closePopup();openSheet(popup(c,a));
-        // 卡片蓋住地圖下半部：把這個社區移到卡片上方看得到的地方
-        var r=map.getContainer().getBoundingClientRect(),top=Math.max(r.top,0),bottom=Math.min(r.bottom,window.innerHeight-sheet.offsetHeight);
-        if(bottom-top>60){var pt=map.latLngToContainerPoint(m.getLatLng()),want=(top+bottom)/2-r.top;map.panBy([0,pt.y-want],{animate:false})}
-        return;
-      }
-      closeSheet();
-      L.popup({maxHeight:Math.max(300,map.getSize().y-90),autoPanPadding:[12,12],offset:[0,-3]}).setLatLng(m.getLatLng()).setContent(popup(c,a)).openOn(map);
-    }
-    function popup(c,a){
-      var at=ageText(c.built);
-      var rows=[['生活圈',a.name],['位置',c.road],['完工',c.built],['屋齡',at?(/^待查/.test(at)?at:at+'（依完工年月自動計算）'):''],['樓層',c.floors],['規模',c.units],['結構',c.structure],['捷運',c.mrt],['學區',c.school?c.school+'（以教育局公告為準）':''],['充電',evText(c.ev)]];
-      var h='<div class="pop"><h3>'+esc(c.name)+'</h3><div class="sub">新北市'+(/區/.test(c.road||'')?'':'板橋區')+esc(c.road)+'</div><table>';
-      rows.forEach(function(r){if(r[1])h+='<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'});
-      if(window.UNITS&&UNITS.indexOf(c.name)>=0)h+='<tr><td>實價登錄</td><td class="u-deals" data-n="'+esc(c.name)+'">讀取中…</td></tr>';
-      h+='</table>';
-      if(c.pros&&c.pros.length)h+='<ul class="good">'+c.pros.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>';
-      if(c.cautions&&c.cautions.length)h+='<ul class="warn">'+c.cautions.map(function(p){return '<li>看屋留意：'+esc(p)+'</li>'}).join('')+'</ul>';
-      if(c.approx)h+='<div class="note">地圖位置為約略位置，以門牌與現場為準。</div>';
-      if(c.deck)h+='<a class="cta" href="../'+encodeURI(c.deck)+'">看'+esc(c.name)+'社區分析（3D 日照・步行地圖・實價表）</a>';
-      if(window.UNITS&&UNITS.indexOf(c.name)>=0)h+='<a class="cta ghost" href="../data/units/view.html?n='+encodeURIComponent(c.name)+'" target="_blank" rel="noopener">看每戶成交實價</a>';
-      if(window.LAYOUTS&&LAYOUTS[c.name])h+='<a class="cta ghost" href="../data/layout/view.html?n='+encodeURIComponent(c.name)+'" target="_blank" rel="noopener">看棟別配置圖</a>';
-      h+='<a class="cta alt" href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">問阿陞：'+esc(c.name)+'有沒有房子在賣？</a></div>';
-      return h;
-    }
-  }
-})();
-</script>
+<script>window.PLAN=1</script>
+<script src="app.js?v=2"></script>
 <nav class="dock2" aria-label="聯絡阿陞"><a class="d-line" href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">加 LINE 問阿陞</a><a class="d-tel" href="tel:0925635678">☎ 0925-635-678</a></nav>
 <script>document.body.classList.add("has-dock2")</script>
-</body>
-</html>
+</body></html>
