@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://banqiaoasheng.com/assets/brand/og-1200x630.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
@@ -154,6 +155,33 @@ body{background:#F4F5F7}
 .office-pin img{box-shadow:0 0 0 1.5px #0F2233,0 1px 3px rgba(0,0,0,.35)}
 .area-lbl{border-color:#0F2233}
 .dock2 .d-tel{color:#0F2233;border-color:#0F2233}
+
+/* ===== 2026-12-01 地圖三項改版（林津陞：「好 先做地圖這三項」）===== */
+/* 1. 點太密自動合併：圓圈數字＝這一團有幾個社區，點了放大散開（Leaflet.markercluster） */
+.cm-cluster{width:40px;height:40px;border-radius:50%;background:#B91C1C;color:#fff;border:4px solid #fff;box-shadow:0 0 0 2px #7F1D1D,0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;font-family:inherit}
+/* 2. 手機：社區資料從下方滑上來 */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:1300;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(15,34,51,.28);max-height:62vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .22s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+body.sheet-open #sa-theme-btn{display:none !important}
+.sheet-bar{position:relative;display:flex;justify-content:center;align-items:center;min-height:30px;flex:0 0 auto;border-bottom:1px solid #EEF1F4}
+.sheet-bar .grab{width:44px;height:5px;border-radius:3px;background:#C9CED2}
+.sheet-x{position:absolute;right:6px;top:2px;width:44px;height:40px;border:0;background:none;font-size:22px;line-height:1;color:#0F2233;cursor:pointer;font-family:inherit}
+.sheet-x:focus-visible{outline:2px solid #0F2233;outline-offset:-4px}
+.sheet-body{overflow-y:auto;padding:4px 16px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.sheet .pop{min-width:0;max-width:none}
+.sheet .pop h3{font-size:20px}
+.sheet .pop table,.sheet .pop ul{font-size:15px}
+.sheet .pop .cta{font-size:15.5px;padding:11px 8px}
+/* 3. 手機：篩選收成一顆按鈕 */
+.fbtn{display:none}
+@media (max-width:860px){
+  .fbtn{display:inline-flex;align-items:center;gap:6px;height:40px;border:1.5px solid #0F2233;background:#fff;color:#0F2233;border-radius:999px;padding:0 16px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .fbtn[aria-expanded="true"]{background:#0F2233;color:#fff}
+  .fbtn em{font-style:normal;background:#B91C1C;color:#fff;border-radius:999px;padding:0 7px;font-size:12.5px;line-height:20px}
+  .fbtn em[hidden]{display:none}
+  .filters{display:none;margin-top:10px}
+  .filters.open{display:grid}
+}
 
 </style>
 <!-- LD:START -->
@@ -1393,7 +1421,8 @@ body{background:#F4F5F7}
 <section class="hero"><div class="wrap">
   <div class="hero-h"><h1>阿陞的商圈地圖</h1><a class="me-chip" href="../about/"><img src="../about/lin-portrait.webp" alt="" width="480" height="480">林津陞（阿陞）</a></div>
   <p>看房前先看位置：社區在哪個生活圈、離捷運多遠、哪幾個可以一起看。點地圖上的社區看重點，再點進去看 3D 日照與實價登錄。</p>
-  <div class="filters">
+  <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="filters">☰ 篩選<em id="fbadge" hidden></em></button>
+  <div class="filters" id="filters">
     <span class="chip-label" id="areaLbl">生活圈</span><div class="chips" id="areaChips" role="group" aria-labelledby="areaLbl"></div>
     <span class="chip-label" id="ageLbl">屋齡</span><div class="chips" id="ageChips" role="group" aria-labelledby="ageLbl"></div>
     <span class="chip-label" id="mrtLbl">捷運步行</span><div class="chips" id="mrtChips" role="group" aria-labelledby="mrtLbl"></div>
@@ -1445,7 +1474,9 @@ body{background:#F4F5F7}
   <div class="copy">© 林津陞　板橋阿陞聊房</div>
 </div></footer>
 
+<div class="sheet" id="sheet" role="dialog" aria-label="社區資料"><div class="sheet-bar"><span class="grab"></span><button type="button" class="sheet-x" id="sheetX" aria-label="關閉">✕</button></div><div class="sheet-body" id="sheetBody"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 (function(){
   // ── 屋齡：一律不寫死。打開頁面時依 built（完工年月）與當天日期（台灣時間 UTC+8）即時計算，每年自動更新。
@@ -1529,8 +1560,8 @@ body{background:#F4F5F7}
   fetch('../data/units/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.UNITS=j&&j.units||[]}).catch(function(){window.UNITS=[]});
   // 資料卡「實價登錄」：跟「看每戶成交實價」同一份資料（每晚更新、已排除特殊交易與預售屋），兩頁數字才會一致
   var unitSum={};
-  map.on('popupopen',function(e){
-    var td=e.popup.getElement()&&e.popup.getElement().querySelector('.u-deals');if(!td)return;
+  function fillDeals(root){
+    var td=root&&root.querySelector('.u-deals');if(!td)return;
     var n=td.getAttribute('data-n');
     function show(g){
       if(!g||!g.summary){td.textContent='見「看每戶成交實價」';return}
@@ -1538,7 +1569,24 @@ body{background:#F4F5F7}
     }
     if(unitSum[n]!==undefined){show(unitSum[n]);return}
     fetch('../data/units/'+encodeURIComponent(n)+'.grid.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(g){unitSum[n]=g;show(g)}).catch(function(){show(null)});
-  });
+  }
+  map.on('popupopen',function(e){fillDeals(e.popup.getElement())});
+  // 手機（寬 860 以下）：社區資料改從下方滑上來，不用地圖上的小框（小框在手機常被切到）
+  function narrow(){return window.innerWidth<=860}
+  var sheet=document.getElementById('sheet'),sheetBody=document.getElementById('sheetBody'),sheetLast=null;
+  function openSheet(html){
+    sheetLast=document.activeElement;
+    sheetBody.innerHTML=html;sheetBody.scrollTop=0;sheet.classList.add('open');document.body.classList.add('sheet-open');fillDeals(sheetBody);
+    document.getElementById('sheetX').focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if(!sheet.classList.contains('open'))return;
+    sheet.classList.remove('open');document.body.classList.remove('sheet-open');
+    if(sheetLast&&sheetLast.focus&&document.body.contains(sheetLast))sheetLast.focus({preventScroll:true});
+  }
+  document.getElementById('sheetX').addEventListener('click',closeSheet);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+  map.on('click',closeSheet);
   fetch('../data/communities.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(init).catch(function(){
     document.getElementById('list').innerHTML='<li class="empty">社區資料載入失敗，請重新整理頁面。</li>';
   });
@@ -1549,11 +1597,16 @@ body{background:#F4F5F7}
     var items=D.communities.map(function(c,i){
       var a=areaById[c.area]||{color:'#666',name:''};
       var icon=L.divIcon({className:'',html:'<div class="cm-pin'+(c.approx?' approx':'')+'"></div>',iconSize:[22,22],iconAnchor:[11,11],popupAnchor:[0,-10]});
-      var m=L.marker([c.lat,c.lon],{icon:icon,title:c.name}).bindPopup(function(){return popup(c,a)},{maxHeight:window.innerWidth<=860?Math.max(260,Math.round(window.innerHeight*0.62)-70):Math.max(300,map.getSize().y-90),autoPanPadding:[12,12]}).bindTooltip(c.name,{permanent:true,direction:'right',offset:[10,0],className:'cm-name'});
+      var m=L.marker([c.lat,c.lon],{icon:icon,title:c.name}).bindTooltip(c.name,{permanent:true,direction:'right',offset:[10,0],className:'cm-name'});
+      m.on('click',function(){openCard(c,a,m)});
       var ai=ageInfo(c.built),mn=mrtMin(c.mrt);
       return {c:c,a:a,m:m,i:i,area:c.area,age:ageBucket(c),months:ai.kind==='age'?ai.months:(ai.kind==='build'?-1:null),min:mn,mrt:mrtBucket(mn)};
     });
 
+    // 點太密自動合併：放大到 16 級（社區名稱出現的那一級）就全部散開
+    var cluster=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:16,showCoverageOnHover:false,spiderfyOnMaxZoom:false,
+      iconCreateFunction:function(cl){var n=cl.getChildCount();return L.divIcon({className:'',html:'<div class="cm-cluster" title="這裡有 '+n+' 個社區，點一下放大">'+n+'</div>',iconSize:[40,40],iconAnchor:[20,20]})}
+    }).addTo(map);
     D.areas.forEach(function(a){
       if(a.lat==null)return;
       L.marker([a.lat,a.lon],{interactive:false,keyboard:false,zIndexOffset:-500,icon:L.divIcon({className:'',html:'<div class="area-lbl">'+esc(a.name)+'</div>',iconSize:null,iconAnchor:[0,12]})}).addTo(map);
@@ -1588,6 +1641,8 @@ body{background:#F4F5F7}
       q.value='';render();
     });
     var list=document.getElementById('list');
+    var fbtn=document.getElementById('fbtn'),fbadge=document.getElementById('fbadge'),fbox=document.getElementById('filters');
+    fbtn.addEventListener('click',function(){var o=fbtn.getAttribute('aria-expanded')!=='true';fbtn.setAttribute('aria-expanded',o?'true':'false');fbox.classList.toggle('open',o)});
     var first=true;
     render();
 
@@ -1605,12 +1660,15 @@ body{background:#F4F5F7}
       var shown=items.filter(function(x){
         return onArea[x.c.area]&&onAge[x.age]&&onMrt[x.mrt]&&(!kw||x.c.name.indexOf(kw)>=0||(x.c.road||'').indexOf(kw)>=0||(x.a.name||'').indexOf(kw)>=0);
       });
-      items.forEach(function(x){if(shown.indexOf(x)>=0){x.m.addTo(map)}else{map.removeLayer(x.m)}});
+      map.closePopup();closeSheet();
+      cluster.clearLayers();cluster.addLayers(shown.map(function(x){return x.m}));
       shown.sort(cmp(sortSel.value));
       var filtered=shown.length!==items.length||!!kw||allChips.some(function(b){return b.getAttribute('aria-pressed')==='false'});
       document.getElementById('count').textContent='共 '+shown.length+' 個';
       document.getElementById('fsum').innerHTML='符合 <b>'+shown.length+'</b> 個社區'+(filtered?'（全部 '+items.length+' 個）':'');
       clearBtn.hidden=!filtered;
+      var off=allChips.filter(function(b){return b.getAttribute('aria-pressed')==='false'}).length+(kw?1:0);
+      fbadge.hidden=!off;fbadge.textContent=off?'已套用 '+off:'';
       list.innerHTML='';
       if(!shown.length){list.innerHTML='<li class="empty">沒有符合條件的社區，可以按上方「清除篩選」。</li>'}
       shown.forEach(function(x){
@@ -1620,8 +1678,9 @@ body{background:#F4F5F7}
           '<span class="meta">'+esc(x.a.name)+'・'+esc(x.c.road)+'</span><span class="meta"><span class="age">'+ageHtml+'</span>・'+esc(x.c.mrt)+'</span></span></button>';
         li.firstChild.addEventListener('click',function(){
           Array.prototype.forEach.call(list.children,function(n){n.classList.remove('on')});li.classList.add('on');
-          map.setView(x.m.getLatLng(),Math.max(map.getZoom(),16),{animate:false});x.m.openPopup();
-          if(window.innerWidth<=860)document.getElementById('map').scrollIntoView({behavior:'smooth'});
+          map.setView(x.m.getLatLng(),Math.max(map.getZoom(),16),{animate:false});
+          if(narrow())document.getElementById('map').scrollIntoView({behavior:'auto',block:'start'});
+          openCard(x.c,x.a,x.m);
         });
         list.appendChild(li);
       });
@@ -1640,6 +1699,17 @@ body{background:#F4F5F7}
       return b;
     }
 
+    function openCard(c,a,m){
+      if(narrow()){
+        map.closePopup();openSheet(popup(c,a));
+        // 卡片蓋住地圖下半部：把這個社區移到卡片上方看得到的地方
+        var r=map.getContainer().getBoundingClientRect(),top=Math.max(r.top,0),bottom=Math.min(r.bottom,window.innerHeight-sheet.offsetHeight);
+        if(bottom-top>60){var pt=map.latLngToContainerPoint(m.getLatLng()),want=(top+bottom)/2-r.top;map.panBy([0,pt.y-want],{animate:false})}
+        return;
+      }
+      closeSheet();
+      L.popup({maxHeight:Math.max(300,map.getSize().y-90),autoPanPadding:[12,12],offset:[0,-3]}).setLatLng(m.getLatLng()).setContent(popup(c,a)).openOn(map);
+    }
     function popup(c,a){
       var at=ageText(c.built);
       var rows=[['生活圈',a.name],['位置',c.road],['完工',c.built],['屋齡',at?(/^待查/.test(at)?at:at+'（依完工年月自動計算）'):''],['樓層',c.floors],['規模',c.units],['結構',c.structure],['捷運',c.mrt],['學區',c.school?c.school+'（以教育局公告為準）':''],['充電',evText(c.ev)]];
