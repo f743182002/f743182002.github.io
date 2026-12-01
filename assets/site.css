@@ -116,8 +116,8 @@ html body #analysis .sa-kicker,html body #analysis figure img,html body #analysi
 /* ===== 全紫（2026-12-01 林津陞：「紫色版可 但你怎會有一下深藍又綠的 重點就是全紫阿」）=====
    按鈕、框線、細線、選中狀態、LINE 按鈕一律莓果紫 #7C3AED（滑過 #6D28D9）；內文字維持近黑才好讀。 */
 html body .topbar::before,html body .site-foot::before{background:#7C3AED}
-html body .btn-line,html body .dock2 .d-line,html body .contact a.l,html body .btn.green,html body .cta.line,html body .pop .cta.alt{background:#7C3AED;border-color:#7C3AED;color:#fff}
-html body .btn-line:hover,html body .dock2 .d-line:hover,html body .contact a.l:hover{background:#6D28D9;filter:none}
+/* LINE 按鈕維持 LINE 綠（林津陞 2026-12-01「還是留 LINE 綠」） */
+html body .btn-line,html body .dock2 .d-line,html body .contact a.l,html body .btn.green,html body .cta.line,html body .pop .cta.alt{background:#06893E;border-color:#06893E;color:#fff}
 html body .dock2 .d-tel{color:#5B21B6;border-color:#7C3AED}
 html body .contact a{border-color:#7C3AED}
 html body .big a.main{background:#7C3AED;border-color:#7C3AED}
