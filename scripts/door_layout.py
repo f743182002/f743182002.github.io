@@ -291,12 +291,24 @@ def _wrap(t, width, fs):
     return lines
 
 
-def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origin=None):
+def door_range(labels, common):
+    """一棟的門牌範圍：「之1～之4」「61～73號」；只有一個就寫那一個。"""
+    if not labels:
+        return ""
+    s = short_nums(labels)
+    one = s[0] if len(s) == 1 else s[0] + "～" + (s[-1][1:] if s[-1].startswith("之") else s[-1])   # 「之17～20」比較短
+    return one if common or one.startswith("之") else one + "號"
+
+
+def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origin=None, base="aerial"):
     """回傳 SVG 字串（out_path 給了就寫檔，內容沒變不寫）；沒有本社區建物回 None。
     2026-12-01 改版（林津陞「戶型圖怎這麼醜 其他網站的 沒這麼醜吧」→ 指棟別配置圖）：
     航照底圖（aerial＝fetch_aerial 的圖；沒有就用淡色街道底圖）、社區置中佔畫面約 6 成、臨路標路名、
     紫框淡紫填色、門牌號碼放臨路外側（不重疊、太擠拉短引線）、有大門資料標「社區大門」、指北針與比例尺縮小放角落。
-    aerial 可傳 callable(box_m, (w, h)) → PIL 圖，render 決定取景後才抓。"""
+    aerial 可傳 callable(box_m, (w, h)) → PIL 圖，render 決定取景後才抓。
+    2026-12-01 第 2 版（林津陞「你可以參考樂居的 他們都是實心填滿 感覺比較清楚」）：每棟實心紫色色塊、棟與棟之間白色細縫，
+    棟名或門牌範圍直接寫在色塊裡；門牌多（超過 10 個或多棟）不再每戶一個標籤；道路畫淺灰實心＋路名；
+    base＝"aerial" 航照壓更淡、"plain" 乾淨淺色底（兩種給林津陞比較）。"""
     me = [b for b in site.get("blds", []) if b.get("me")]
     if not me:
         return None
@@ -324,7 +336,14 @@ def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origi
     mapH = (maxy - miny) * scale
     ox, oy = M, 84
     labs, common = door_labels([n for n, _ in kept])
+    per_door = len(me) == 1 and 0 < len(kept) <= 10
+    by_bld = {}
+    for n, q in kept:
+        k = min(range(len(me)), key=lambda i: dist_to_poly(q, me[i]["p"]))
+        by_bld.setdefault(k, []).append(n)
     img = None
+    if base == "plain":
+        aerial = None
     if callable(aerial):
         try:
             img = aerial((minx, miny, maxx, maxy), (round(mapW * 2), round(mapH * 2)))
@@ -351,14 +370,23 @@ def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origi
     polys_px = [[P(q) for q in b["p"]] for b in me]
     # 棟名（有名字才寫）
     titles = []
-    for b in me:
+    for bi, b in enumerate(me):
         raw = (b.get("n") or "").replace(name, "").strip()
-        title = raw if raw else (name if len(me) == 1 and not kept else "")
+        rng = door_range([labs[n] for n in by_bld.get(bi, [])], common) if not per_door else ""
+        title = "\n".join(x for x in (raw, rng) if x) or (name if len(me) == 1 and not per_door else "")
         if title:
             cx, cy = P(centroid(b["p"]))
-            tw = text_w(title, 15)
-            titles.append((title, cx, cy))
-            keep_out.append((cx - tw / 2 - 4, cy - 11, cx + tw / 2 + 4, cy + 10))
+            bw_px = (max(q[0] for q in b["p"]) - min(q[0] for q in b["p"])) * scale
+            lines = title.split("\n")
+            fs = max(10.5, min(16, bw_px * 0.9 / max(1, max(text_w(l, 1) for l in lines))))
+            tw = max(text_w(l, fs) for l in lines)
+            hh_ = fs * 1.15 * len(lines) / 2
+            for dy in (0, -fs, fs, -2 * fs, 2 * fs, -3 * fs, 3 * fs):   # 相鄰小棟的字互相讓開
+                tb = (cx - tw / 2 - 2, cy + dy - hh_ - 1, cx + tw / 2 + 2, cy + dy + hh_ + 1)
+                if not any(_overlap(tb, (t_[1] - t_[4] / 2 - 2, t_[2] - t_[3] * 1.15 * len(t_[0]) / 2 - 1, t_[1] + t_[4] / 2 + 2, t_[2] + t_[3] * 1.15 * len(t_[0]) / 2 + 1), 0) for t_ in titles):
+                    break
+            titles.append((lines, cx, cy + dy, fs, tw))
+            keep_out.append(tb)
     # 路名：每條路一個，放在畫面內那一段上、順著路的方向，避開社區與角落
     road_labels = []
     best_by_name = {}
@@ -421,7 +449,7 @@ def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origi
         vx, vy = q[0] - c[0], -(q[1] - c[1])
         Lv = math.hypot(vx, vy) or 1
         pts_in.append((n, labs[n], P(q), (vx / Lv, vy / Lv)))
-    placed = place_labels_out(pts_in, frame, 13, keep_out, polys_px)
+    placed = place_labels_out(pts_in, frame, 13, keep_out, polys_px) if per_door else []
     # 圖說（政府資料只寫「參考政府公開資料」）
     notes = [("棟別門牌配置示意" if kept else "棟別配置示意") + "，僅供參考；實際以現場、門牌及使用執照為準。",
              ("航照、門牌位置：參考政府公開資料。" if img is not None else "門牌位置：參考政府公開資料。") if kept else
@@ -444,29 +472,30 @@ def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origi
     o.append('<g clip-path="url(#c)">')
     if img is not None:
         o.append('<image href="%s" x="%.1f" y="%.1f" width="%.1f" height="%.1f" preserveAspectRatio="none"/>' % (aerial_href(img), ox, oy, mapW, mapH))
-        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#FFFFFF" fill-opacity="0.32"/>' % (ox, oy, mapW, mapH))
-    else:   # 淡色街道底圖
-        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F8F7FB"/>' % (ox, oy, mapW, mapH))
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#FFFFFF" fill-opacity="0.55"/>' % (ox, oy, mapW, mapH))
+    else:   # 乾淨淺色底
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F4F4F5"/>' % (ox, oy, mapW, mapH))
         for b in site.get("blds", []):
             if not b.get("me"):
-                o.append('<path d="%s" fill="#ECEAF1" stroke="#DDDAE5" stroke-width="1"/>' % path(b["p"]))
+                o.append('<path d="%s" fill="#E4E4E7" stroke="#FFFFFF" stroke-width="1.5"/>' % path(b["p"]))
+    if True:   # 道路：淺灰實心（航照底也畫，壓在航照上比較清楚）
         for r in site.get("roads", []):
             p = r.get("p", [])
             if len(p) >= 2:
                 wpx = {3: 14, 2: 11, 1: 8}.get(r.get("c"), 6)
-                o.append('<path d="%s" fill="none" stroke="#FFFFFF" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round"/>' % (path(p, False), wpx + 4))
-                o.append('<path d="%s" fill="none" stroke="#E4E2EA" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round"/>' % (path(p, False), wpx))
+                o.append('<path d="%s" fill="none" stroke="#D4D4D8" stroke-opacity="%s" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round"/>' % (path(p, False), "0.85" if img is not None else "1", wpx))
     for b in me:
-        o.append('<path d="%s" fill="%s" fill-opacity="0.20" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>' % (path(b["p"]), V))
-        o.append('<path d="%s" fill="none" stroke="%s" stroke-width="3" stroke-linejoin="round"/>' % (path(b["p"]), V))
+        o.append('<path d="%s" fill="%s" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>' % (path(b["p"]), V))
     o.append('</g>')
     o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="10" fill="none" stroke="#E4E2EA"/>' % (ox, oy, mapW, mapH))
     for n, X, Y, ang, _ in road_labels:
         o.append('<text x="%.1f" y="%.1f" font-size="14" font-weight="700" fill="#FFFFFF" stroke="#1B1E22" stroke-width="4" '
                  'stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central" '
                  'transform="rotate(%.1f %.1f %.1f)">%s</text>' % (X, Y, ang, X, Y, e(n)))
-    for title, cx, cy in titles:
-        o.append('<text x="%.1f" y="%.1f" font-size="15" font-weight="700" fill="%s" text-anchor="middle" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">%s</text>' % (cx, cy + 5, VD, e(title)))
+    for lines, cx, cy, fs, _tw in titles:
+        y0 = cy - fs * (len(lines) - 1) / 2 + fs * 0.35
+        for k, l in enumerate(lines):
+            o.append('<text x="%.1f" y="%.1f" font-size="%.1f" font-weight="700" fill="#FFFFFF" text-anchor="middle" stroke="#4C1D95" stroke-width="3" paint-order="stroke">%s</text>' % (cx, y0 + k * fs * 1.15, fs, e(l)))
     for no, lab, (px, py), box, lead in placed:
         if lead:
             bx = min(max(px, box[0]), box[2]); by = min(max(py, box[1]), box[3])

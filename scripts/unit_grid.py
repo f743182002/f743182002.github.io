@@ -38,13 +38,13 @@ import door_layout as DL  # noqa: E402  （同資料夾：讀簡報 SITE 建物�
 BRAND = "#7C3AED"; BRAND_INK = "#5B21B6"; CYAN = "#7C3AED"; INK = "#0F2233"; GREY = "#4F5359"; LINE = "#E4E2EA"
 FILL_EMPTY = "#F6F7F8"     # 沒有成交：幾乎白
 FILL_GROUND = "#FFFFFF"    # 一樓／店面：白底＋深紫實線細框＋「1F」標（不進色階）（2026-12-01 全紫第2輪，原金褐）
-EDGE_GROUND = "#5B21B6"
+EDGE_GROUND = "#3F3F46"   # 第3輪：分類框改中性深灰實線（不塞紫）
 FILL_BASE = "#FFFFFF"      # 地下層：白底＋淺紫虛線細框（不進色階）（2026-12-01 全紫第2輪，原灰藍）
-EDGE_BASE = "#8B5CF6"
+EDGE_BASE = "#71717A"     # 第3輪：中性灰虛線
 DASH_BASE = "4 2"
 EDGE_INCL = "#8A969E"      # 含車位：白底＋灰虛線框（不進色階）
 # 單價色階（2026-12-01 全紫：紫色單色相，淺→深 5 階；後兩階白字）。亮度單調遞增，色盲也分得出深淺。
-PRICE_RAMP = ["#EFE9FD", "#CDB8F8", "#A47CF0", "#7C3AED", "#4C1D95"]
+PRICE_RAMP = ["#F2F0F7", "#CBC9E2", "#9E9AC8", "#756BB1", "#54278F"]  # 第3輪：ColorBrewer Purples 5 階（Apache 2.0，經 d3-scale-chromatic），亮度等距、不刺眼
 # 成交年色階（中性灰單色相，舊→新由淺到深；跟單價紫色階分開）
 YEAR_RAMP = ["#E9ECEF", "#D3D8DE", "#B4BCC6", "#8E98A5", "#5F6B7A", "#3A4552"]
 DARK_TEXT_FROM = 3         # 色階第幾階起用白字
@@ -661,8 +661,8 @@ td>.e{display:block}
 .c .p{font-size:17px;font-weight:800}
 .c .y{font-size:13px;margin-top:2px}
 .c .tg{font-size:12px;margin-top:1px;font-weight:700;opacity:.9}
-.c.gr{background:#fff;box-shadow:inset 0 0 0 1.5px #5B21B6;color:var(--ink)}
-.c.bs{background:#fff;outline:1.5px dashed #8B5CF6;outline-offset:-3px;color:var(--ink)}
+.c.gr{background:#fff;box-shadow:inset 0 0 0 1.5px #3F3F46;color:var(--ink)}
+.c.bs{background:#fff;outline:1.5px dashed #71717A;outline-offset:-3px;color:var(--ink)}
 .c.inc{background:#fff;box-shadow:inset 0 0 0 1.5px #AEB7BD;color:#4A565E}
 .c.inc .p{font-weight:700}
 .c:focus-visible{outline:3px solid #0F2233;outline-offset:1px}
@@ -765,7 +765,7 @@ function style(M,u){
   if(u.f<0)return{cls:'bs',bg:'',fg:''};
   if(st.mode==='price'&&u.k==='included')return{cls:'inc',bg:'',fg:''};
   var i,ramp;
-  if(st.mode==='price'){i=binOf(u.p,M.cuts);ramp=M.ramp;var dark=['#7C3AED','#4C1D95'].indexOf(ramp[i])>=0}
+  if(st.mode==='price'){i=binOf(u.p,M.cuts);ramp=M.ramp;var dark=['#756BB1','#54278F'].indexOf(ramp[i])>=0}
   else{i=M.years.indexOf(+u.ym.split('/')[0]);ramp=M.year_ramp;var dark=['#5F6B7A','#3A4552'].indexOf(ramp[i])>=0}
   return{cls:'',bg:ramp[i],fg:dark?'#FFFFFF':'#0F2233'}
 }
@@ -777,8 +777,8 @@ function legend(M){
       h+='<span class="sw"><i style="background:'+c+'"></i>'+l+'</span>'});
     h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #8A969E"></i>含車位（不比較）</span>'}
   else{h+='<span class="t">成交年（民國）</span>';M.years.forEach(function(y,i){h+='<span class="sw"><i style="background:'+M.year_ramp[i]+'"></i>'+y+'</span>'})}
-  h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #5B21B6"></i>一樓／店面</span>';
-  if(M.summary.base)h+='<span class="sw"><i style="background:#fff;outline:1.5px dashed #8B5CF6;outline-offset:-2px"></i>地下層</span>';
+  h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #3F3F46"></i>一樓／店面</span>';
+  if(M.summary.base)h+='<span class="sw"><i style="background:#fff;outline:1.5px dashed #71717A;outline-offset:-2px"></i>地下層</span>';
   h+='<span class="sw"><i class="em"></i>無成交</span>';
   return h}
 function rowsOf(g,has){
