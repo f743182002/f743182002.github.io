@@ -23,26 +23,26 @@
 <link rel="icon" href="../assets/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="map.css?v=1">
+<link rel="stylesheet" href="map.css?v=2">
 <style>
 .mbar{background:#fff;border-bottom:1px solid var(--line)}
 .mbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 .mbar h1{margin:0;font-size:23px;line-height:1.2;color:var(--ink);font-weight:900;letter-spacing:.03em;white-space:nowrap;padding-left:12px;border-left:4px solid var(--gold)}
 .mbar .tools{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
 .srch{position:relative;flex:0 1 250px;min-width:150px}
-.srch input{width:100%;height:44px;border:1.5px solid #CFC8BA;border-radius:999px;padding:0 14px 0 38px;font-size:16px;background:var(--bg);color:var(--txt);font-family:inherit}
+.srch input{width:100%;height:44px;border:1.5px solid #D3CFDC;border-radius:999px;padding:0 14px 0 38px;font-size:16px;background:var(--bg);color:var(--txt);font-family:inherit}
 .srch input:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
 .srch::before{content:"";position:absolute;left:14px;top:14px;width:11px;height:11px;border:2px solid var(--mut);border-radius:50%}
 .srch::after{content:"";position:absolute;left:26px;top:27px;width:6px;height:2px;background:var(--mut);transform:rotate(45deg)}
 #fbar{display:flex;gap:8px}
 .dd{position:relative}
-.dd-b{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border:1.5px solid #CFC8BA;border-radius:999px;background:#fff;color:var(--txt);font:inherit;font-size:15.5px;cursor:pointer;white-space:nowrap}
+.dd-b{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 14px;border:1.5px solid #D3CFDC;border-radius:999px;background:#fff;color:var(--txt);font:inherit;font-size:15.5px;cursor:pointer;white-space:nowrap}
 .dd-b:hover{border-color:var(--ink)}
 .dd-b[aria-expanded="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .dd-l{color:var(--mut);font-weight:600}
 .dd-v{font-weight:800;color:var(--ink);max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .dd-b.act{background:var(--ink);border-color:var(--ink)}
-.dd-b.act .dd-l{color:#D9C7A3}.dd-b.act .dd-v,.dd-b.act .car{color:#fff}
+.dd-b.act .dd-l{color:#CFC3F2}.dd-b.act .dd-v,.dd-b.act .car{color:#fff}
 .car{font-size:12px;color:var(--mut)}
 .dd-p{position:absolute;top:52px;left:0;z-index:1500;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(15,34,51,.22);padding:10px 8px 8px;min-width:270px}
 .dd-h{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--ink);padding:2px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px;font-size:15px}
@@ -51,7 +51,7 @@
 .opt:hover{background:var(--warm)}
 .opt input{width:18px;height:18px;accent-color:#0F2233}
 .opt span{flex:1}
-.opt em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--mut);background:#F1EEE8;border-radius:999px;padding:0 8px}
+.opt em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--mut);background:#F1F0F5;border-radius:999px;padding:0 8px}
 .opt em.zero{opacity:.45}
 .cnt{margin-left:auto;font-size:15px;color:var(--mut);white-space:nowrap}
 .cnt b{font-size:20px;color:var(--ink);font-weight:900}
@@ -61,7 +61,7 @@
 .side{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .side-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}
 .side-h h2{margin:0;font-size:17px;color:var(--ink)}
-.side-h select{height:38px;border:1.5px solid #CFC8BA;border-radius:8px;padding:0 8px;font:inherit;font-size:15px;background:#fff;color:var(--txt)}
+.side-h select{height:38px;border:1.5px solid #D3CFDC;border-radius:8px;padding:0 8px;font:inherit;font-size:15px;background:#fff;color:var(--txt)}
 .list{flex:1}
 /* 底圖：OSM 去色成暖灰，社區標記才跳得出來 */
 .leaflet-tile-pane{filter:grayscale(1) sepia(.16) contrast(.82) brightness(1.1)}
@@ -71,10 +71,10 @@
 .pill b{font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:.02em}
 .pill i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--gold);padding-left:7px;border-left:1px solid var(--goldL)}
 .hov .pill,.pill:hover{border-color:var(--gold);z-index:2}
-.pill.on{background:var(--ink);transform:translate(-50%,calc(-100% - 9px)) scale(1.14);transform-origin:50% 100%;box-shadow:0 0 0 4px rgba(138,90,18,.45),0 8px 18px rgba(15,34,51,.35)}
-.pill.on b{color:#fff}.pill.on i{color:#F0D9A8;border-left-color:#5B6B79}
+.pill.on{background:var(--ink);transform:translate(-50%,calc(-100% - 9px)) scale(1.14);transform-origin:50% 100%;box-shadow:0 0 0 4px rgba(124,58,237,.45),0 8px 18px rgba(15,34,51,.35)}
+.pill.on b{color:#fff}.pill.on i{color:#DDD0FB;border-left-color:#5B6B79}
 .clu{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:4px;white-space:nowrap;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:999px;padding:4px 14px;box-shadow:0 0 0 2px var(--ink),0 4px 12px rgba(15,34,51,.35);cursor:pointer}
-.clu b{font-size:19px;font-weight:900}.clu span{font-size:13px;font-weight:700;color:#E8D6B3}
+.clu b{font-size:19px;font-weight:900}.clu span{font-size:13px;font-weight:700;color:#DDD0FB}
 .area-lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:15px;font-weight:900;letter-spacing:.12em;color:var(--gold);text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff;pointer-events:none}
 .z-near .area-lbl{font-size:13px;opacity:.75}
 /* 資料卡：浮在地圖左上 */
@@ -1408,7 +1408,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 
 <script>window.PLAN=1</script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <nav class="dock2" aria-label="聯絡阿陞"><a class="d-line" href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">加 LINE 問阿陞</a><a class="d-tel" href="tel:0925635678">☎ 0925-635-678</a></nav>
 <script>document.body.classList.add("has-dock2")</script>
 </body></html>

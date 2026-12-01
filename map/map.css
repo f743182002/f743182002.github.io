@@ -1,5 +1,5 @@
 /* 兩套共用：資料卡、清單列、手機篩選面板、底部資料卡（方案 B 暖白／墨藍／銅金） */
-:root{--ink:#0F2233;--txt:#1B1E22;--mut:#4F5359;--line:#E2DDD3;--warm:#F6F2EA;--soft:#F5ECDD;--gold:#8A5A12;--goldL:#E3CFA6;--bg:#FAF8F4;--line-green:#06893E}
+:root{--ink:#0F2233;--txt:#1B1E22;--mut:#4F5359;--line:#E4E2EA;--warm:#F4F2F9;--soft:#EFE9FD;--gold:#7C3AED;--goldL:#D9CCFA;--bg:#F8F7FB;--line-green:#06893E}
 body{background:var(--bg)}
 .wide .wrap,.wide .topbar-in{max-width:1880px}
 @media (min-width:1200px){.wide .wrap,.wide .topbar-in{padding-left:24px;padding-right:24px}}
@@ -28,7 +28,7 @@ body{background:var(--bg)}
 .r-h b{font-size:18.5px;line-height:1.35;color:var(--ink);font-weight:800;letter-spacing:.02em}
 .r-s{display:block;font-size:15px;color:var(--mut);margin-top:1px}
 .r-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.bd{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:#F1EEE8;color:#33373C;font-size:14px;font-weight:600;white-space:nowrap}
+.bd{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:6px;background:#F1F0F5;color:#33373C;font-size:14px;font-weight:600;white-space:nowrap}
 .bd.b-m5{background:var(--ink);color:#fff}
 .bd.b-m10{background:var(--soft);color:#6B450C;box-shadow:inset 0 0 0 1px var(--goldL)}
 .bd.b-mna{color:#6A6E74;background:#F4F2EE}
@@ -88,10 +88,10 @@ body.sheet-open #sa-theme-btn,body.fs-open #sa-theme-btn{display:none!important}
 #fsBody{overflow-y:auto;padding:6px 18px 10px}
 #fsBody h3{font-size:16.5px;margin:14px 0 8px;color:var(--ink)}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
-.fchip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #CFC8BA;background:#fff;color:var(--txt);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.fchip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #D3CFDC;background:#fff;color:var(--txt);font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
 .fchip em{font-style:normal;font-size:13px;color:var(--mut)}
 .fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.fchip[aria-pressed="true"] em{color:#E8D6B3}
+.fchip[aria-pressed="true"] em{color:#DDD0FB}
 .fs-f{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .fs-f button{flex:1;min-height:48px;border-radius:999px;font-size:16.5px;font-weight:800;font-family:inherit;cursor:pointer}
 #fsClear{background:#fff;border:1.5px solid var(--ink);color:var(--ink);flex:0 0 34%}
