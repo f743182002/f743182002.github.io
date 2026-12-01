@@ -11,10 +11,10 @@
   2. 以「棟」分組：data/doors 的國土測繪中心門牌座標＋簡報 window.SITE 的本社區建物輪廓（me=1），把門牌歸到所在建物；
      成交門牌不在定位清單時用同主號的已定位門牌判斷；有任一戶歸不到棟（多棟社區）就整個社區一張表，不亂分。
   3. 每棟只畫該棟實際樓層（實價登錄總樓層數）；連續 2 層以上沒有成交收成一條細列（看圖頁可展開）。
-  4. 成交格用單價色階（品牌藍青單色相、淺→深 5 階，亮度單調，色盲也分得出深淺）；可切換依成交年上色（中性灰單色相）。
-     2026-11-10 個人品牌改版：原總站紅色階改為藍青色階（林津陞：所有網站不再用紅色當主色）。
+  4. 成交格用單價色階（2026-12-01 起紫色單色相、淺→深 5 階，亮度單調，色盲也分得出深淺）；可切換依成交年上色（中性灰單色相）。
+     2026-11-10 個人品牌改版：原總站紅色階改為藍青色階（林津陞：所有網站不再用紅色當主色）；2026-12-01 再改紫色階（林津陞「重點就是全紫阿」）。
   5. 門牌在上、樓層在左；同一個門牌的「樓之N」欄並排在門牌底下。
-- 配色、版面是本站自己的（品牌深藍 #0369A1／點綴青 #06B6D4、系統字型、白底、淡藍灰邊），不參考、不照抄任何其他網站的銷控表。
+- 配色、版面是本站自己的（2026-12-01 起全紫：莓果紫 #7C3AED、單價紫色 5 階、系統字型、白底、淡紫灰邊，跟總站 assets/site.css 同一組），不參考、不照抄任何其他網站的銷控表。
 - 「夾層」是禁用詞：跨層一律寫「跨層」。不寫屋齡數字。
 - 內容沒變就不改檔（夜間同步重跑不產生 diff）。
 
@@ -34,16 +34,18 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import door_layout as DL  # noqa: E402  （同資料夾：讀簡報 SITE 建物輪廓、門牌座標換算）
 
-BRAND = "#0369A1"; BRAND_INK = "#075985"; CYAN = "#06B6D4"; INK = "#0F2233"; GREY = "#4C5E6E"; LINE = "#D7E6EF"
+# 2026-12-01 全紫（林津陞「重點就是全紫阿」）：重點色莓果紫、深紫字；框線 #E4E2EA、次要字 #4F5359
+BRAND = "#7C3AED"; BRAND_INK = "#5B21B6"; CYAN = "#7C3AED"; INK = "#0F2233"; GREY = "#4F5359"; LINE = "#E4E2EA"
 FILL_EMPTY = "#F6F7F8"     # 沒有成交：幾乎白
-FILL_GROUND = "#FFFFFF"    # 一樓／店面：白底＋金褐細框＋「1F」標（不進色階）
-EDGE_GROUND = "#A4762A"
-FILL_BASE = "#FFFFFF"      # 地下層：白底＋灰藍細框（不進色階）
-EDGE_BASE = "#5D7B91"
+FILL_GROUND = "#FFFFFF"    # 一樓／店面：白底＋深紫實線細框＋「1F」標（不進色階）（2026-12-01 全紫第2輪，原金褐）
+EDGE_GROUND = "#5B21B6"
+FILL_BASE = "#FFFFFF"      # 地下層：白底＋淺紫虛線細框（不進色階）（2026-12-01 全紫第2輪，原灰藍）
+EDGE_BASE = "#8B5CF6"
+DASH_BASE = "4 2"
 EDGE_INCL = "#8A969E"      # 含車位：白底＋灰虛線框（不進色階）
-# 單價色階（品牌藍青單色相，淺→深；後兩階白字）。亮度單調遞增，色盲也分得出深淺。
-PRICE_RAMP = ["#E4F4FA", "#A5DBEA", "#5BBAD8", "#0B7FB5", "#0B4A73"]
-# 成交年色階（中性灰單色相，舊→新由淺到深；跟單價藍色階分開）
+# 單價色階（2026-12-01 全紫：紫色單色相，淺→深 5 階；後兩階白字）。亮度單調遞增，色盲也分得出深淺。
+PRICE_RAMP = ["#EFE9FD", "#CDB8F8", "#A47CF0", "#7C3AED", "#4C1D95"]
+# 成交年色階（中性灰單色相，舊→新由淺到深；跟單價紫色階分開）
 YEAR_RAMP = ["#E9ECEF", "#D3D8DE", "#B4BCC6", "#8E98A5", "#5F6B7A", "#3A4552"]
 DARK_TEXT_FROM = 3         # 色階第幾階起用白字
 FONT = "Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif"
@@ -408,7 +410,7 @@ def cell_style(u, model, mode="price"):
     if u["f"] == 1:
         return FILL_GROUND, EDGE_GROUND, "", INK, "1F"
     if u["f"] < 0:
-        return FILL_BASE, EDGE_BASE, "", INK, floor_label(u["f"])
+        return FILL_BASE, EDGE_BASE, DASH_BASE, INK, floor_label(u["f"])
     if mode == "price" and u["k"] == "included":
         return "#FFFFFF", EDGE_INCL, "3 2", GREY, ""
     if mode == "price":
@@ -462,7 +464,7 @@ def render_svg(model):
     y = 0
     body.append('<defs><linearGradient id="band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>' % (BRAND, CYAN))
     body.append('<rect x="0" y="0" width="%d" height="6" fill="url(#band)"/>' % W)
-    body.append('<rect x="0" y="6" width="%d" height="30" fill="#F6FBFD"/>' % W)
+    body.append('<rect x="0" y="6" width="%d" height="30" fill="#F1F0F5"/>' % W)
     body.append('<text x="%d" y="26" font-size="13" fill="%s">%s</text>' % (PAD, GREY, e(DISCLOSURE)))
     y = 80
     body.append('<text x="%d" y="%d" font-size="30" font-weight="700" fill="%s">%s 每戶成交實價</text>' % (PAD, y, INK, e(model["name"])))
@@ -596,16 +598,16 @@ VIEW_HTML = r"""<!doctype html>
 <meta name="color-scheme" content="light">
 <title>每戶成交實價｜板橋阿陞聊房</title>
 <style>
-:root{--brand:#0369A1;--brand-ink:#075985;--ink:#0F2233;--muted:#4C5E6E;--line:#D7E6EF;--bg:#FFFFFF;--soft:#F6FBFD;--card:#FFFFFF}
+:root{--brand:#7C3AED;--brand-ink:#5B21B6;--ink:#0F2233;--text:#1B1E22;--muted:#4F5359;--line:#E4E2EA;--bg:#F8F7FB;--soft:#EFE9FD;--card:#FFFFFF}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
-a{color:var(--brand-ink)}
-.top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff;border-top:3px solid var(--brand);border-image:linear-gradient(90deg,#0369A1,#06B6D4) 1 0 0 0}
+a{color:var(--brand-ink);text-decoration-color:var(--brand)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff;border-top:3px solid var(--brand)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
 .brand img{height:34px;width:auto;display:block}
 .top .sp{flex:1}
 .btn-line{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#06893E;color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
-.disc{background:#F6FBFD;color:#4C5E6E;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;padding:4px 16px}
+.disc{background:#F1F0F5;color:#3A3F45;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;padding:4px 16px}
 main{max-width:1240px;margin:0 auto;padding:16px 16px 40px}
 .crumb{font-size:14px;margin:0 0 6px}.crumb a{text-decoration:none}
 h1{font-size:24px;line-height:1.3;margin:0 0 4px}
@@ -618,14 +620,14 @@ h1{font-size:24px;line-height:1.3;margin:0 0 4px}
 .card .v small{font-size:14px;font-weight:400;color:var(--muted);margin-left:3px}
 .card .s{font-size:13px;color:var(--muted);margin-top:2px}
 .card.hero{position:relative;overflow:hidden}
-.card.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#0369A1,#06B6D4)}
+.card.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand)}
 .card.hero .v{color:var(--brand-ink)}
 .basis{font-size:13px;color:var(--muted);margin:0 0 16px}
 .bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);margin:0 -16px 10px;padding:8px 16px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #D4D9DD;background:#fff;color:var(--ink);font-size:15px;font-family:inherit;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 8px}
 .seg{display:inline-flex;border:1px solid #D4D9DD;border-radius:10px;overflow:hidden}
 .seg button{min-height:40px;padding:0 10px;border:0;background:#fff;font-size:14.5px;font-family:inherit;color:var(--ink);cursor:pointer}
@@ -659,11 +661,11 @@ td>.e{display:block}
 .c .p{font-size:17px;font-weight:800}
 .c .y{font-size:13px;margin-top:2px}
 .c .tg{font-size:12px;margin-top:1px;font-weight:700;opacity:.9}
-.c.gr{background:#fff;box-shadow:inset 0 0 0 1.5px #A4762A;color:var(--ink)}
-.c.bs{background:#fff;box-shadow:inset 0 0 0 1.5px #5D7B91;color:var(--ink)}
+.c.gr{background:#fff;box-shadow:inset 0 0 0 1.5px #5B21B6;color:var(--ink)}
+.c.bs{background:#fff;outline:1.5px dashed #8B5CF6;outline-offset:-3px;color:var(--ink)}
 .c.inc{background:#fff;box-shadow:inset 0 0 0 1.5px #AEB7BD;color:#4A565E}
 .c.inc .p{font-weight:700}
-.c:focus-visible{outline:3px solid #1F6FEB;outline-offset:1px}
+.c:focus-visible{outline:3px solid #0F2233;outline-offset:1px}
 tr.gap th.fl{font-size:13px;font-weight:400;height:26px;color:#8A969E;background:#FAFBFB}
 tr.gap td{height:26px;background:#FAFBFB;border-right:0}
 tr.gap td.gl{font-size:13px;color:#8A969E;padding-left:8px;white-space:nowrap;text-align:left}
@@ -671,7 +673,7 @@ td.no{background:#fff}
 .notes{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;line-height:1.75}
 .notes ul{margin:0;padding-left:20px}
 .notes li{margin:2px 0}
-.foot{margin-top:18px;font-size:13.5px;color:var(--muted);line-height:1.8}
+.foot{margin-top:18px;padding-top:12px;border-top:3px solid var(--brand);font-size:13.5px;color:var(--muted);line-height:1.8}
 .foot b{color:var(--ink)}
 .dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 .dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
@@ -763,7 +765,7 @@ function style(M,u){
   if(u.f<0)return{cls:'bs',bg:'',fg:''};
   if(st.mode==='price'&&u.k==='included')return{cls:'inc',bg:'',fg:''};
   var i,ramp;
-  if(st.mode==='price'){i=binOf(u.p,M.cuts);ramp=M.ramp;var dark=['#0B7FB5','#0B4A73'].indexOf(ramp[i])>=0}
+  if(st.mode==='price'){i=binOf(u.p,M.cuts);ramp=M.ramp;var dark=['#7C3AED','#4C1D95'].indexOf(ramp[i])>=0}
   else{i=M.years.indexOf(+u.ym.split('/')[0]);ramp=M.year_ramp;var dark=['#5F6B7A','#3A4552'].indexOf(ramp[i])>=0}
   return{cls:'',bg:ramp[i],fg:dark?'#FFFFFF':'#0F2233'}
 }
@@ -775,8 +777,8 @@ function legend(M){
       h+='<span class="sw"><i style="background:'+c+'"></i>'+l+'</span>'});
     h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #8A969E"></i>含車位（不比較）</span>'}
   else{h+='<span class="t">成交年（民國）</span>';M.years.forEach(function(y,i){h+='<span class="sw"><i style="background:'+M.year_ramp[i]+'"></i>'+y+'</span>'})}
-  h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #A4762A"></i>一樓／店面</span>';
-  if(M.summary.base)h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #5D7B91"></i>地下層</span>';
+  h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #5B21B6"></i>一樓／店面</span>';
+  if(M.summary.base)h+='<span class="sw"><i style="background:#fff;outline:1.5px dashed #8B5CF6;outline-offset:-2px"></i>地下層</span>';
   h+='<span class="sw"><i class="em"></i>無成交</span>';
   return h}
 function rowsOf(g,has){
