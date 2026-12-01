@@ -1400,6 +1400,27 @@ body.sheet-open #sa-theme-btn{display:none !important}
 </script>
 <!-- LD:END -->
 <!-- THEME:START --><script src="/assets/theme.js?v=2"></script><!-- THEME:END -->
+<style id="theme-b">
+/* 配色方案 B（2026-12-01 林津陞選定）：社區點與名稱改墨藍，底圖降飽和（道路紅橘色不再搶社區點），重點銅金；不用紅、不用藍 */
+body{background:#FAF8F4}
+.hero{box-shadow:inset 0 -2px 0 #CDBF9F}
+.hero h1::after{background:#8A5A12;width:32px;height:2px;border-radius:0}
+.leaflet-tile-pane{filter:saturate(.35) brightness(1.03)}
+.cm-pin{background:#0F2233;box-shadow:0 0 0 2px #0F2233,0 2px 5px rgba(0,0,0,.45)}
+.cm-cluster{background:#0F2233;box-shadow:0 0 0 2px #0F2233,0 2px 6px rgba(0,0,0,.45)}
+.cm-name{color:#0F2233}
+.area-lbl{border-color:#8A5A12;color:#0F2233}
+.list b,.pop h3{color:#0F2233}
+.list .dot{background:#0F2233;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #0F2233}
+.list li:hover{background:#F6F2EA}
+.list li.on{background:#F5ECDD;border-left-color:#8A5A12}
+.chip{font-size:15px}
+.chip:hover,.btn-clear:hover{background:#F5ECDD}
+.list .meta{font-size:15px}
+.side{border-left-color:#E2DDD3}
+.side-head,.list li{border-color:#E2DDD3}
+.me-chip img{background:#0F2233}
+</style>
 </head>
 <body class="wide">
 <header class="topbar"><div class="topbar-in">
