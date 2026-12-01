@@ -112,3 +112,32 @@ html body #analysis .sa-meta,html body #analysis .sa-note,html body #analysis fi
 html body #analysis .sa-toc,html body #analysis .sa-contact{background:#F4F2F9;border-color:#E4E2EA}
 html body #analysis .sa-kicker,html body #analysis figure img,html body #analysis .sa-video img{border-color:#E4E2EA}
 @media (max-width:520px){html body #analysis h2{font-size:20px}}
+
+/* ===== 全紫（2026-12-01 林津陞：「紫色版可 但你怎會有一下深藍又綠的 重點就是全紫阿」）=====
+   按鈕、框線、細線、選中狀態、LINE 按鈕一律莓果紫 #7C3AED（滑過 #6D28D9）；內文字維持近黑才好讀。 */
+html body .topbar::before,html body .site-foot::before{background:#7C3AED}
+html body .btn-line,html body .dock2 .d-line,html body .contact a.l,html body .btn.green,html body .cta.line,html body .pop .cta.alt{background:#7C3AED;border-color:#7C3AED;color:#fff}
+html body .btn-line:hover,html body .dock2 .d-line:hover,html body .contact a.l:hover{background:#6D28D9;filter:none}
+html body .dock2 .d-tel{color:#5B21B6;border-color:#7C3AED}
+html body .contact a{border-color:#7C3AED}
+html body .big a.main{background:#7C3AED;border-color:#7C3AED}
+html body .big a.main:hover{background:#6D28D9;border-color:#6D28D9}
+html body .big a:hover,html body .grid a:hover,html body .tools a:hover,html body .tool:hover,html body .links a:hover,html body .toc a:hover{border-color:#7C3AED}
+html body .hero .btn.pri{background:#7C3AED;border-color:#7C3AED;color:#fff}
+html body .hero .btn.pri:hover{background:#6D28D9}
+html body .hero .btn:not(.pri){border-color:#7C3AED;color:#5B21B6}
+html body .area::before,html body .step::before,html body .st::before,html body .crow i{background:#7C3AED}
+html body .bkcover{background:linear-gradient(135deg,#6D28D9 0,#8B5CF6 100%);border-bottom-color:#5B21B6;box-shadow:0 8px 22px rgba(124,58,237,.25)}
+/* 商圈地圖 */
+html body .cta{background:#7C3AED}
+html body .cta:hover{background:#6D28D9}
+html body .cta.ghost{background:#fff;color:#5B21B6!important;border-color:#7C3AED}
+html body .cta.ghost:hover{background:#F3EFFE}
+html body .fbtn,html body #fsClear{border-color:#7C3AED;color:#5B21B6}
+html body #fsGo,html body .fchip[aria-pressed="true"],html body .dd-b.act{background:#7C3AED;border-color:#7C3AED;color:#fff}
+html body .dd-b:hover,html body .dd-b[aria-expanded="true"]{border-color:#7C3AED;box-shadow:0 0 0 1px #7C3AED}
+html body .bd.b-m5{background:#7C3AED;color:#fff}
+html body .me-chip{border-color:#7C3AED}
+html body .me-chip img{background:#7C3AED}
+html body .bd.b-m10{color:#5B21B6;background:#EFE9FD;box-shadow:inset 0 0 0 1px #D9CCFA}
+html body .grid .st-s{background:#EFE9FD;color:#5B21B6;border-color:#C4B5FD}
