@@ -83,3 +83,61 @@ a{color:var(--ink);text-decoration-color:var(--brand)}  /* 連結字用近黑、
 .dock2 .d-line{background:#06893E;color:#fff}
 .dock2 .d-tel{background:#fff;color:#075985;border:2px solid #0369A1}
 @media (max-width:760px){.dock2{display:flex}body.has-dock2{padding-bottom:72px}}
+
+/* ===== 配色方案 B「暖白雜誌風」→ 2026-12-01 重點色改莓果紫（林津陞選「5」後：「你弄來我看看」）（2026-12-01 林津陞：「改b 我後來發現ai做的 一堆都藍色 很容易跟別人長很像」）=====
+   暖白底 #F8F7FB、近黑字、名稱與主要按鈕用 LOGO 墨藍 #0F2233、重點色銅金 #7C3AED（細線、短底線、連結底線、連結字）。
+   不用藍色當介面色、不用紅色；LINE 按鈕維持 LINE 綠。對比：主文字 15.8、次要字 7.3、銅金字 5.9（白底）。 */
+:root,:root[data-theme="dark"]{--bg:#F8F7FB;--card:#FFFFFF;--ink:#1B1E22;--muted:#4F5359;--line:#E4E2EA;--line-strong:#D6CFE6;--brand:#0F2233;--brand-ink:#0F2233;--brand-soft:#EFE9FD;--brand-line:#D9CCFA;--accent:#7C3AED;--surface:#F4F2F9;--sun:#EFE9FD}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#F8F7FB;--card:#FFFFFF;--ink:#1B1E22;--muted:#4F5359;--line:#E4E2EA;--line-strong:#D6CFE6;--brand:#0F2233;--brand-ink:#0F2233;--brand-soft:#EFE9FD;--brand-line:#D9CCFA;--accent:#7C3AED;--surface:#F4F2F9;--sun:#EFE9FD}}
+html body{background:#F8F7FB;color:#1B1E22}
+a{text-decoration-color:#7C3AED}
+.topbar{border-bottom-color:#E4E2EA}
+.topbar::before{background:#0F2233;height:2px}
+.brand-t{border-left-color:#E4E2EA}
+.brand small{color:#4F5359}
+.nav a:hover{background:#EFE9FD}
+html body .nav a[aria-current="page"]{background:#EFE9FD;box-shadow:inset 0 -3px 0 #7C3AED}
+html body .disc-bar{background:#F1F0F5;color:#3A3F45;border-bottom-color:#E4E2EA;font-size:13.5px}
+.site-foot{border-top-color:#E4E2EA}
+html body .site-foot::before{background:#0F2233;height:2px}
+.site-foot .disc-full,.site-foot .fine,.site-foot .copy{color:#4F5359}
+.dock2{border-top-color:#E4E2EA}
+html body .dock2 .d-tel{color:#0F2233;border-color:#0F2233}
+/* 自動產生的文章頁（買房／賣房指南、區域頁、比較頁、房屋知識）：只換框線與點綴色 */
+html body #analysis{border-top-color:#E4E2EA}
+html body #analysis h2,html body #analysis th,html body #analysis td,html body #analysis .sa-disc{border-color:#E4E2EA}
+html body #analysis h2{font-size:22px}
+html body #analysis a{text-decoration-color:#7C3AED}
+html body #analysis .sa-meta,html body #analysis .sa-note,html body #analysis figcaption,html body #analysis th,html body #analysis .sa-disc,html body #analysis .sa-kicker{color:#4F5359}
+html body #analysis .sa-toc,html body #analysis .sa-contact{background:#F4F2F9;border-color:#E4E2EA}
+html body #analysis .sa-kicker,html body #analysis figure img,html body #analysis .sa-video img{border-color:#E4E2EA}
+@media (max-width:520px){html body #analysis h2{font-size:20px}}
+
+/* ===== 全紫（2026-12-01 林津陞：「紫色版可 但你怎會有一下深藍又綠的 重點就是全紫阿」）=====
+   按鈕、框線、細線、選中狀態、LINE 按鈕一律莓果紫 #7C3AED（滑過 #6D28D9）；內文字維持近黑才好讀。 */
+html body .topbar::before,html body .site-foot::before{background:#7C3AED}
+/* LINE 按鈕維持 LINE 綠（林津陞 2026-12-01「還是留 LINE 綠」） */
+html body .btn-line,html body .dock2 .d-line,html body .contact a.l,html body .btn.green,html body .cta.line,html body .pop .cta.alt{background:#06893E;border-color:#06893E;color:#fff}
+html body .dock2 .d-tel{color:#5B21B6;border-color:#7C3AED}
+html body .contact a{border-color:#7C3AED}
+html body .big a.main{background:#7C3AED;border-color:#7C3AED}
+html body .big a.main:hover{background:#6D28D9;border-color:#6D28D9}
+html body .big a:hover,html body .grid a:hover,html body .tools a:hover,html body .tool:hover,html body .links a:hover,html body .toc a:hover{border-color:#7C3AED}
+html body .hero .btn.pri{background:#7C3AED;border-color:#7C3AED;color:#fff}
+html body .hero .btn.pri:hover{background:#6D28D9}
+html body .hero .btn:not(.pri){border-color:#7C3AED;color:#5B21B6}
+html body .area::before,html body .step::before,html body .st::before,html body .crow i{background:#7C3AED}
+html body .bkcover{background:linear-gradient(135deg,#6D28D9 0,#8B5CF6 100%);border-bottom-color:#5B21B6;box-shadow:0 8px 22px rgba(124,58,237,.25)}
+/* 商圈地圖 */
+html body .cta{background:#7C3AED}
+html body .cta:hover{background:#6D28D9}
+html body .cta.ghost{background:#fff;color:#5B21B6!important;border-color:#7C3AED}
+html body .cta.ghost:hover{background:#F3EFFE}
+html body .fbtn,html body #fsClear{border-color:#7C3AED;color:#5B21B6}
+html body #fsGo,html body .fchip[aria-pressed="true"],html body .dd-b.act{background:#7C3AED;border-color:#7C3AED;color:#fff}
+html body .dd-b:hover,html body .dd-b[aria-expanded="true"]{border-color:#7C3AED;box-shadow:0 0 0 1px #7C3AED}
+html body .bd.b-m5{background:#7C3AED;color:#fff}
+html body .me-chip{border-color:#7C3AED}
+html body .me-chip img{background:#7C3AED}
+html body .bd.b-m10{color:#5B21B6;background:#EFE9FD;box-shadow:inset 0 0 0 1px #D9CCFA}
+html body .grid .st-s{background:#EFE9FD;color:#5B21B6;border-color:#C4B5FD}
