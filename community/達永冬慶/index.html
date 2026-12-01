@@ -318,6 +318,42 @@ html:not(.rec):not(.mk-brand) .lab3d.me{gap:5px;color:#B91C1C!important;transfor
 html:not(.rec):not(.mk-brand) .lab3d.me svg{filter:drop-shadow(0 1px 3px rgba(8,25,40,.6))}
 html:not(.rec):not(.mk-brand) .lab3d.office{color:#0F2233!important;
   text-shadow:-2px 0 0 #fff,2px 0 0 #fff,0 -2px 0 #fff,0 2px 0 #fff,-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px 1.5px 0 #fff,0 0 4px #fff,0 1px 7px rgba(8,25,40,.8)}
+
+/* ===== 全紫（2026-12-01 林津陞：「重點就是全紫阿」「還是留 LINE 綠」；跟總站 assets/site.css 最後兩段同一組色票）=====
+   重點色莓果紫 #7C3AED（滑過 #6D28D9、深紫字 #5B21B6、淡紫底 #EFE9FD、淡紫框 #D9CCFA）：按鈕、章節列選中、框線、細線、小標底線、連結底線。
+   頁底 #F8F7FB、框線 #E4E2EA、內文 #1B1E22、標題與名稱 #0F2233、次要字 #4F5359。LINE 按鈕維持 #06893E。
+   不再用藍、青、紅、銅金、墨藍當介面色。資料本身的意義色（日照琥珀、預售橘、捷運路線官方色、超商標誌、地圖上的本社區圓點）不在這裡改。
+   只套網頁版（html:not(.rec)），錄影版影片畫面不變；揭露文字一字不改。 */
+html:not(.rec){
+  --bg:#F8F7FB; --ink:#1B1E22; --mute:#4F5359; --line:#E4E2EA; --glow:#F8F7FB; --hero-ink:#0F2233;
+  --accent-soft:#EFE9FD; --accent-line:#D9CCFA; --cyan:#7C3AED; --data:#7C3AED;
+  --grad:#7C3AED; --grad-btn:#7C3AED; --card-line:#E4E2EA; --violet:#7C3AED; --violet-hover:#6D28D9; --violet-ink:#5B21B6}
+html:not(.rec) h1,html:not(.rec) h2,html:not(.rec) .panel h2,html:not(.rec) h3,html:not(.rec) .card h4,html:not(.rec) .brand b,html:not(.rec) .evtags b{color:#0F2233}
+html:not(.rec) body::before{background:var(--violet)}
+html:not(.rec) .disc-bar{background:#F1F0F5;color:#3A3F45;border-bottom-color:#E4E2EA}
+html:not(.rec) .sitenav a,html:not(.rec) .contact a,html:not(.rec) .guide a,html:not(.rec) .panel a:not(.btn):not(.linebtn){text-decoration-color:var(--violet)}
+html:not(.rec) .vidbtn,html:not(.rec) .btn.cta-tel{border-color:var(--violet);color:var(--violet-ink)}
+html:not(.rec) .vidbtn:hover,html:not(.rec) .btn.cta-tel:hover{background:#EFE9FD}
+html:not(.rec) .btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+html:not(.rec) .btn.primary:hover{background:var(--violet-hover);border-color:var(--violet-hover)}
+html:not(.rec) .btn:not(.primary):not(.cta-line):hover{border-color:var(--violet)}
+html:not(.rec) .me-stage span{border-bottom-color:var(--violet)}
+/* 名稱改回近黑（標題與名稱 #0F2233）；章節大標短底線改紫 */
+html:not(.rec) #d-h1 .nm{color:#0F2233}
+html:not(.rec) .panel h2::after{background:var(--violet)}
+html:not(.rec) .eyebrow{color:var(--violet-ink)}
+html:not(.rec) nav.rail button[aria-current="true"]{color:var(--violet-ink);border-top-color:var(--violet)}
+html:not(.rec) nav.rail button:hover{color:var(--violet-ink)}
+html:not(.rec) .thumbs button[aria-pressed="true"]{border-color:var(--violet)}
+html:not(.rec) .chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+html:not(.rec) .card.pro .k{border-left-color:var(--violet)}
+html:not(.rec) .guide{background:#EFE9FD;border-color:#D9CCFA}
+html:not(.rec) .evtags li{border-left-color:var(--violet)}
+html:not(.rec) .own-badge{background:var(--violet)}
+html:not(.rec) #ptable tr.own-deal td:first-child{box-shadow:inset 4px 0 var(--violet)}
+html:not(.rec) #ptable tr.grp td{background:#F4F2F9}
+html:not(.rec) .who img,html:not(.rec) .gal-main,html:not(.rec) #stage1 .me-stage img{background:#F4F2F9}
+html:not(.rec) .linebtn,html:not(.rec) .btn.cta-line{background:#06893E;border-color:#06893E;color:#fff}
 </style>
 
 <!-- LD:START -->
@@ -1038,7 +1074,7 @@ html:not(.rec):not(.mk-brand) .lab3d.office{color:#0F2233!important;
 
 <nav class="rail" id="rail" aria-label="章節"></nav>
 <!-- ARTICLE:START -->
-<style>#analysis{background:#fff;color:#0F2233;border-top:1px solid #D7E6EF;padding:32px 16px 56px;font:16px/1.85 system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;text-align:left}#analysis .sa-in{max-width:760px;margin:0 auto}#analysis h1{font-size:25px;line-height:1.45;margin:4px 0 10px;font-weight:800;color:#0F2233;letter-spacing:.01em}#analysis h2{font-size:20px;line-height:1.5;margin:34px 0 10px;padding-top:14px;border-top:1px solid #D7E6EF;color:#0F2233}#analysis h3{font-size:17px;line-height:1.5;margin:18px 0 4px;color:#0F2233}#analysis p{margin:0 0 12px}#analysis ul,#analysis ol{margin:0 0 12px;padding-left:1.4em}#analysis li{margin:2px 0}#analysis a{color:#0F2233;text-decoration:underline;text-decoration-color:#0369A1;text-underline-offset:3px}#analysis .sa-meta,#analysis .sa-note{color:#3F4F5E;font-size:14px}#analysis .sa-lead{font-weight:600}#analysis figure{margin:10px 0 14px}#analysis figure img{display:block;width:100%;max-width:560px;height:auto;border-radius:6px;border:1px solid #D7E6EF}#analysis figcaption{font-size:13px;color:#3F4F5E;margin-top:4px}#analysis .sa-toc{background:#F2F8FB;border:1px solid #D7E6EF;border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:15px}#analysis .sa-toc p{margin:0 0 4px;font-weight:600}#analysis .sa-toc ol{margin:0}#analysis .sa-kicker{display:inline-block;font-size:13px;color:#3F4F5E;border:1px solid #D7E6EF;border-radius:999px;padding:1px 10px}#analysis table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:15px}#analysis th,#analysis td{border-bottom:1px solid #D7E6EF;padding:6px 8px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font:inherit;color:#0F2233}#analysis th{white-space:nowrap;color:#3F4F5E;font-weight:600;width:7.5em}#analysis .sa-video{display:block;max-width:480px;text-decoration:none}#analysis .sa-video img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #D7E6EF}#analysis .sa-contact{background:#F2F8FB;border:1px solid #D7E6EF;border-radius:8px;padding:14px 16px;margin:12px 0}#analysis .sa-disc{font-size:13px;line-height:1.75;color:#3F4F5E;border-top:1px solid #D7E6EF;margin-top:28px;padding-top:12px}@media (max-width:520px){#analysis h1{font-size:22px}#analysis h2{font-size:19px}}@media (min-width:861px){body{position:relative}#analysis{position:absolute;top:100%;left:0;right:0}}@media (max-width:860px){#analysis{padding-left:0;padding-right:0}}</style>
+<style>#analysis{background:#fff;color:#0F2233;border-top:1px solid #E4E2EA;padding:32px 16px 56px;font:16px/1.85 system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;text-align:left}#analysis .sa-in{max-width:760px;margin:0 auto}#analysis h1{font-size:25px;line-height:1.45;margin:4px 0 10px;font-weight:800;color:#0F2233;letter-spacing:.01em}#analysis h2{font-size:20px;line-height:1.5;margin:34px 0 10px;padding-top:14px;border-top:1px solid #E4E2EA;color:#0F2233}#analysis h3{font-size:17px;line-height:1.5;margin:18px 0 4px;color:#0F2233}#analysis p{margin:0 0 12px}#analysis ul,#analysis ol{margin:0 0 12px;padding-left:1.4em}#analysis li{margin:2px 0}#analysis a{color:#0F2233;text-decoration:underline;text-decoration-color:#7C3AED;text-underline-offset:3px}#analysis .sa-meta,#analysis .sa-note{color:#4F5359;font-size:14px}#analysis .sa-lead{font-weight:600}#analysis figure{margin:10px 0 14px}#analysis figure img{display:block;width:100%;max-width:560px;height:auto;border-radius:6px;border:1px solid #E4E2EA}#analysis figcaption{font-size:13px;color:#4F5359;margin-top:4px}#analysis .sa-toc{background:#F4F2F9;border:1px solid #E4E2EA;border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:15px}#analysis .sa-toc p{margin:0 0 4px;font-weight:600}#analysis .sa-toc ol{margin:0}#analysis .sa-kicker{display:inline-block;font-size:13px;color:#4F5359;border:1px solid #E4E2EA;border-radius:999px;padding:1px 10px}#analysis table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:15px}#analysis th,#analysis td{border-bottom:1px solid #E4E2EA;padding:6px 8px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;font:inherit;color:#0F2233}#analysis th{white-space:nowrap;color:#4F5359;font-weight:600;width:7.5em}#analysis .sa-video{display:block;max-width:480px;text-decoration:none}#analysis .sa-video img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #E4E2EA}#analysis .sa-contact{background:#F4F2F9;border:1px solid #E4E2EA;border-radius:8px;padding:14px 16px;margin:12px 0}#analysis .sa-disc{font-size:13px;line-height:1.75;color:#4F5359;border-top:1px solid #E4E2EA;margin-top:28px;padding-top:12px}@media (max-width:520px){#analysis h1{font-size:22px}#analysis h2{font-size:19px}}@media (min-width:861px){body{position:relative}#analysis{position:absolute;top:100%;left:0;right:0}}@media (max-width:860px){#analysis{padding-left:0;padding-right:0}}</style>
 <article id="analysis" aria-label="達永冬慶社區分析文字版"><div class="sa-in">
 <p class="sa-kicker">社區分析・文字版</p>
 <h1>達永冬慶可以買嗎？板橋文化路二段社區優缺點、格局、管委會、捷運、學區、車位與看屋重點</h1>
