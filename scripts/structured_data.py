@@ -1603,29 +1603,29 @@ def permit_answer(name, permit):
 
 
 ARTICLE_CSS = (
-    '#analysis{background:#fff;color:#0F2233;border-top:1px solid #D7E6EF;padding:32px 16px 56px;'
+    '#analysis{background:#fff;color:#0F2233;border-top:1px solid #E4E2EA;padding:32px 16px 56px;'
     'font:16px/1.85 system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;text-align:left}'
     '#analysis .sa-in{max-width:760px;margin:0 auto}'
     '#analysis h1{font-size:25px;line-height:1.45;margin:4px 0 10px;font-weight:800;color:#0F2233;letter-spacing:.01em}'
-    '#analysis h2{font-size:20px;line-height:1.5;margin:34px 0 10px;padding-top:14px;border-top:1px solid #D7E6EF;color:#0F2233}'
+    '#analysis h2{font-size:20px;line-height:1.5;margin:34px 0 10px;padding-top:14px;border-top:1px solid #E4E2EA;color:#0F2233}'
     '#analysis h3{font-size:17px;line-height:1.5;margin:18px 0 4px;color:#0F2233}'
     '#analysis p{margin:0 0 12px}#analysis ul,#analysis ol{margin:0 0 12px;padding-left:1.4em}#analysis li{margin:2px 0}'
-    '#analysis a{color:#0F2233;text-decoration:underline;text-decoration-color:#0369A1;text-underline-offset:3px}'
-    '#analysis .sa-meta,#analysis .sa-note{color:#3F4F5E;font-size:14px}'
+    '#analysis a{color:#0F2233;text-decoration:underline;text-decoration-color:#7C3AED;text-underline-offset:3px}'
+    '#analysis .sa-meta,#analysis .sa-note{color:#4F5359;font-size:14px}'
     '#analysis .sa-lead{font-weight:600}'
     '#analysis figure{margin:10px 0 14px}#analysis figure img{display:block;width:100%;max-width:560px;height:auto;'
-    'border-radius:6px;border:1px solid #D7E6EF}#analysis figcaption{font-size:13px;color:#3F4F5E;margin-top:4px}'
-    '#analysis .sa-toc{background:#F2F8FB;border:1px solid #D7E6EF;border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:15px}'
+    'border-radius:6px;border:1px solid #E4E2EA}#analysis figcaption{font-size:13px;color:#4F5359;margin-top:4px}'
+    '#analysis .sa-toc{background:#F4F2F9;border:1px solid #E4E2EA;border-radius:8px;padding:10px 14px;margin:8px 0 4px;font-size:15px}'
     '#analysis .sa-toc p{margin:0 0 4px;font-weight:600}#analysis .sa-toc ol{margin:0}'
-    '#analysis .sa-kicker{display:inline-block;font-size:13px;color:#3F4F5E;border:1px solid #D7E6EF;border-radius:999px;padding:1px 10px}'
+    '#analysis .sa-kicker{display:inline-block;font-size:13px;color:#4F5359;border:1px solid #E4E2EA;border-radius:999px;padding:1px 10px}'
     '#analysis table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:15px}'
-    '#analysis th,#analysis td{border-bottom:1px solid #D7E6EF;padding:6px 8px;text-align:left;vertical-align:top;'
+    '#analysis th,#analysis td{border-bottom:1px solid #E4E2EA;padding:6px 8px;text-align:left;vertical-align:top;'
     'white-space:normal;overflow-wrap:anywhere;font:inherit;color:#0F2233}'
-    '#analysis th{white-space:nowrap;color:#3F4F5E;font-weight:600;width:7.5em}'
+    '#analysis th{white-space:nowrap;color:#4F5359;font-weight:600;width:7.5em}'
     '#analysis .sa-video{display:block;max-width:480px;text-decoration:none}'
-    '#analysis .sa-video img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #D7E6EF}'
-    '#analysis .sa-contact{background:#F2F8FB;border:1px solid #D7E6EF;border-radius:8px;padding:14px 16px;margin:12px 0}'
-    '#analysis .sa-disc{font-size:13px;line-height:1.75;color:#3F4F5E;border-top:1px solid #D7E6EF;margin-top:28px;padding-top:12px}'
+    '#analysis .sa-video img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #E4E2EA}'
+    '#analysis .sa-contact{background:#F4F2F9;border:1px solid #E4E2EA;border-radius:8px;padding:14px 16px;margin:12px 0}'
+    '#analysis .sa-disc{font-size:13px;line-height:1.75;color:#4F5359;border-top:1px solid #E4E2EA;margin-top:28px;padding-top:12px}'
     '@media (max-width:520px){#analysis h1{font-size:22px}#analysis h2{font-size:19px}}')
 # 簡報頁（property-deck）桌機版 html,body 固定 100% 高、簡報撐滿一個畫面：文章接在第一個畫面下面（往下捲才看到），
 # 不擠壓簡報；手機版（860px 以下）本來就整頁捲動，文章照順序接在章節列後面。
@@ -2003,7 +2003,7 @@ def trend_svg(rows, label, caption=None, width=680):
         x = left + i * bw + bw * 0.18
         bh = (v - lo) / (hi - lo) * (h - top - bottom) if hi > lo else 10
         y = h - bottom - bh
-        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw * 0.64:.1f}" height="{bh:.1f}" rx="3" fill="#0369A1"/>')
+        parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw * 0.64:.1f}" height="{bh:.1f}" rx="3" fill="#7C3AED"/>')
         parts.append(f'<text x="{x + bw * 0.32:.1f}" y="{y - 8:.1f}" text-anchor="middle" font-size="15" font-weight="700" fill="#0F2233">{v}</text>')
         short = re.sub(r'(\d+)年([上下])半年', r'\1\2', period).replace('（至目前）', '（至今）')  # 圖上用短標籤，表格寫全名
         parts.append(f'<text x="{x + bw * 0.32:.1f}" y="{h - bottom + 18:.1f}" text-anchor="middle" font-size="13" fill="#33475B">{html.escape(short)}</text>')
