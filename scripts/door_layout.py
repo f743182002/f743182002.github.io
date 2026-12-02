@@ -300,7 +300,7 @@ def door_range(labels, common):
     return one if common or one.startswith("之") else one + "號"
 
 
-def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origin=None, base="aerial"):
+def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origin=None, base="plain"):
     """回傳 SVG 字串（out_path 給了就寫檔，內容沒變不寫）；沒有本社區建物回 None。
     2026-12-01 改版（林津陞「戶型圖怎這麼醜 其他網站的 沒這麼醜吧」→ 指棟別配置圖）：
     航照底圖（aerial＝fetch_aerial 的圖；沒有就用淡色街道底圖）、社區置中佔畫面約 6 成、臨路標路名、
@@ -308,7 +308,7 @@ def render(name, site, comm, doors, out_path=None, aerial=None, gate=None, origi
     aerial 可傳 callable(box_m, (w, h)) → PIL 圖，render 決定取景後才抓。
     2026-12-01 第 2 版（林津陞「你可以參考樂居的 他們都是實心填滿 感覺比較清楚」）：每棟實心紫色色塊、棟與棟之間白色細縫，
     棟名或門牌範圍直接寫在色塊裡；門牌多（超過 10 個或多棟）不再每戶一個標籤；道路畫淺灰實心＋路名；
-    base＝"aerial" 航照壓更淡、"plain" 乾淨淺色底（兩種給林津陞比較）。"""
+    base＝"aerial" 航照壓更淡、"plain" 乾淨淺色底（兩種給林津陞比較）；林津陞 2026-12-01「1淺色底」→ 定版預設 plain。"""
     me = [b for b in site.get("blds", []) if b.get("me")]
     if not me:
         return None
