@@ -5,16 +5,16 @@
 <meta name="color-scheme" content="light">
 <title>每戶成交實價｜板橋阿陞聊房</title>
 <style>
-:root{--brand:#0369A1;--brand-ink:#075985;--ink:#0F2233;--muted:#4C5E6E;--line:#D7E6EF;--bg:#FFFFFF;--soft:#F6FBFD;--card:#FFFFFF}
+:root{--brand:#7C3AED;--brand-ink:#5B21B6;--ink:#0F2233;--text:#1B1E22;--muted:#4F5359;--line:#E4E2EA;--bg:#F8F7FB;--soft:#EFE9FD;--card:#FFFFFF}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;line-height:1.55}
-a{color:var(--brand-ink)}
-.top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff;border-top:3px solid var(--brand);border-image:linear-gradient(90deg,#0369A1,#06B6D4) 1 0 0 0}
+a{color:var(--brand-ink);text-decoration-color:var(--brand)}
+.top{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fff;border-top:3px solid var(--brand)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
 .brand img{height:34px;width:auto;display:block}
 .top .sp{flex:1}
 .btn-line{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#06893E;color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
-.disc{background:#F6FBFD;color:#4C5E6E;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;padding:4px 16px}
+.disc{background:#F1F0F5;color:#3A3F45;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;padding:4px 16px}
 main{max-width:1240px;margin:0 auto;padding:16px 16px 40px}
 .crumb{font-size:14px;margin:0 0 6px}.crumb a{text-decoration:none}
 h1{font-size:24px;line-height:1.3;margin:0 0 4px}
@@ -27,14 +27,14 @@ h1{font-size:24px;line-height:1.3;margin:0 0 4px}
 .card .v small{font-size:14px;font-weight:400;color:var(--muted);margin-left:3px}
 .card .s{font-size:13px;color:var(--muted);margin-top:2px}
 .card.hero{position:relative;overflow:hidden}
-.card.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#0369A1,#06B6D4)}
+.card.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand)}
 .card.hero .v{color:var(--brand-ink)}
 .basis{font-size:13px;color:var(--muted);margin:0 0 16px}
 .bar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);margin:0 -16px 10px;padding:8px 16px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #D4D9DD;background:#fff;color:var(--ink);font-size:15px;font-family:inherit;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 8px}
 .seg{display:inline-flex;border:1px solid #D4D9DD;border-radius:10px;overflow:hidden}
 .seg button{min-height:40px;padding:0 10px;border:0;background:#fff;font-size:14.5px;font-family:inherit;color:var(--ink);cursor:pointer}
@@ -68,11 +68,11 @@ td>.e{display:block}
 .c .p{font-size:17px;font-weight:800}
 .c .y{font-size:13px;margin-top:2px}
 .c .tg{font-size:12px;margin-top:1px;font-weight:700;opacity:.9}
-.c.gr{background:#fff;box-shadow:inset 0 0 0 1.5px #A4762A;color:var(--ink)}
-.c.bs{background:#fff;box-shadow:inset 0 0 0 1.5px #5D7B91;color:var(--ink)}
+.c.gr{background:#fff;box-shadow:inset 0 0 0 1.5px #3F3F46;color:var(--ink)}
+.c.bs{background:#fff;outline:1.5px dashed #71717A;outline-offset:-3px;color:var(--ink)}
 .c.inc{background:#fff;box-shadow:inset 0 0 0 1.5px #AEB7BD;color:#4A565E}
 .c.inc .p{font-weight:700}
-.c:focus-visible{outline:3px solid #1F6FEB;outline-offset:1px}
+.c:focus-visible{outline:3px solid #0F2233;outline-offset:1px}
 tr.gap th.fl{font-size:13px;font-weight:400;height:26px;color:#8A969E;background:#FAFBFB}
 tr.gap td{height:26px;background:#FAFBFB;border-right:0}
 tr.gap td.gl{font-size:13px;color:#8A969E;padding-left:8px;white-space:nowrap;text-align:left}
@@ -80,7 +80,7 @@ td.no{background:#fff}
 .notes{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;line-height:1.75}
 .notes ul{margin:0;padding-left:20px}
 .notes li{margin:2px 0}
-.foot{margin-top:18px;font-size:13.5px;color:var(--muted);line-height:1.8}
+.foot{margin-top:18px;padding-top:12px;border-top:3px solid var(--brand);font-size:13.5px;color:var(--muted);line-height:1.8}
 .foot b{color:var(--ink)}
 .dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 .dock a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
@@ -172,7 +172,7 @@ function style(M,u){
   if(u.f<0)return{cls:'bs',bg:'',fg:''};
   if(st.mode==='price'&&u.k==='included')return{cls:'inc',bg:'',fg:''};
   var i,ramp;
-  if(st.mode==='price'){i=binOf(u.p,M.cuts);ramp=M.ramp;var dark=['#0B7FB5','#0B4A73'].indexOf(ramp[i])>=0}
+  if(st.mode==='price'){i=binOf(u.p,M.cuts);ramp=M.ramp;var dark=['#756BB1','#54278F'].indexOf(ramp[i])>=0}
   else{i=M.years.indexOf(+u.ym.split('/')[0]);ramp=M.year_ramp;var dark=['#5F6B7A','#3A4552'].indexOf(ramp[i])>=0}
   return{cls:'',bg:ramp[i],fg:dark?'#FFFFFF':'#0F2233'}
 }
@@ -184,8 +184,8 @@ function legend(M){
       h+='<span class="sw"><i style="background:'+c+'"></i>'+l+'</span>'});
     h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #8A969E"></i>含車位（不比較）</span>'}
   else{h+='<span class="t">成交年（民國）</span>';M.years.forEach(function(y,i){h+='<span class="sw"><i style="background:'+M.year_ramp[i]+'"></i>'+y+'</span>'})}
-  h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #A4762A"></i>一樓／店面</span>';
-  if(M.summary.base)h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #5D7B91"></i>地下層</span>';
+  h+='<span class="sw"><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #3F3F46"></i>一樓／店面</span>';
+  if(M.summary.base)h+='<span class="sw"><i style="background:#fff;outline:1.5px dashed #71717A;outline-offset:-2px"></i>地下層</span>';
   h+='<span class="sw"><i class="em"></i>無成交</span>';
   return h}
 function rowsOf(g,has){
