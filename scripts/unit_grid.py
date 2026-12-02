@@ -734,7 +734,7 @@ function f1(x){return (Math.round(x*10)/10).toFixed(1)}
 function tags(u){var t=[];if(u.k==='included')t.push('含車位');var s=USE.hasOwnProperty(u.use)?USE[u.use]:u.use;if(s)t.push(s);if(u.span)t.push('跨層');if(u.n>1)t.push('共'+u.n+'筆');return t}
 function draw(M){
   var S=M.summary,h='';
-  h+='<p class="crumb"><a href="../../map/">← 商圈地圖</a>'+(M.layout?'　<a href="../layout/view.html?n='+encodeURIComponent(M.name)+'">看棟別配置圖</a>':'')+'</p>';
+  h+='<p class="crumb"><a href="../../map/">← 商圈地圖</a>'+(M.layout?'　<a href="../layout/'+(typeof M.layout==='string'?M.layout:'view.html')+'?n='+encodeURIComponent(M.name)+'">看棟別配置圖</a>':'')+'</p>';
   h+='<h1>'+esc(M.name)+' 每戶成交實價</h1>';
   h+='<p class="lead">每格＝一戶最新一筆成交：單價（萬/坪）＋成交年月，點格子看細節。資料'+esc(M.cutoff)+'。</p>';
   var hero=S.recent_median!=null?['近一年成交單價中位數',S.recent_median,S.recent_since+' 起成交 '+S.recent_n+' 戶'+(S.all_median!=null?'・全部期間 '+f1(S.all_median):'')]
@@ -864,6 +864,9 @@ def build_one(root, name):
     if not model:
         return None, None
     model["layout"] = os.path.exists(os.path.join(root, "data", "layout", name + ".svg"))
+    bp = os.path.join(root, "data", "layout", name + ".bldg.json")   # 2026-12-03 配置圖第 7 版：有正式棟號的社區連到新看圖頁
+    if model["layout"] and os.path.exists(bp) and json.load(open(bp, encoding="utf-8")).get("bldg"):
+        model["layout"] = "view-v7.html"
     return model, render_svg(model)
 
 

@@ -47,6 +47,7 @@
 
   window.LAYOUTS={};window.UNITS=[];
   fetch('../data/layout/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.LAYOUTS=j&&j.layouts||{}}).catch(function(){});
+  window.LAYOUT7=[];fetch('../data/layout/v7.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.LAYOUT7=j&&j.layouts||[]}).catch(function(){});
   fetch('../data/units/index.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){window.UNITS=j&&j.units||[]}).catch(function(){});
   var unitSum={};
   function fillDeals(root){
@@ -242,7 +243,7 @@
       if(c.deck)h+='<a class="cta" href="../'+encodeURI(c.deck)+'">看'+esc(c.name)+'社區分析<small>3D 日照・步行地圖・實價表</small></a>';
       h+='<div class="cta2">';
       if(has)h+='<a class="cta ghost" href="../data/units/view.html?n='+encodeURIComponent(c.name)+'" target="_blank" rel="noopener">看每戶成交實價</a>';
-      if(window.LAYOUTS&&LAYOUTS[c.name])h+='<a class="cta ghost" href="../data/layout/view.html?n='+encodeURIComponent(c.name)+'" target="_blank" rel="noopener">看棟別配置圖</a>';
+      if(window.LAYOUTS&&LAYOUTS[c.name])h+='<a class="cta ghost" href="../data/layout/'+(window.LAYOUT7&&LAYOUT7.indexOf(c.name)>=0?'view-v7.html':'view.html')+'?n='+encodeURIComponent(c.name)+'" target="_blank" rel="noopener">看棟別配置圖</a>';
       h+='</div><a class="cta line" href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">問阿陞：'+esc(c.name)+'有沒有房子在賣？</a></div>';
       var rows=[['完工',c.built],['屋齡',at?(/^待查/.test(at)?at:at+'（依完工年月自動計算）'):''],['樓層',c.floors],['規模',c.units],['結構',c.structure],['捷運',c.mrt],['學區',c.school?c.school+'（以教育局公告為準）':''],['充電',evText(c.ev)]];
       h+='<details class="more"'+(narrow()?'':' open')+'><summary>完整資料</summary><table>';

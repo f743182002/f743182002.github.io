@@ -1,0 +1,214 @@
+{
+ "source": "政府實價登錄（已排除特殊交易）",
+ "published_through": "115/12/01",
+ "cutoff": "截至 115/12/01 公布",
+ "window": "112/12～115/12",
+ "doors": {
+  "309之1": {
+   "post": [
+    {
+     "ym": "112/12",
+     "floor": 10,
+     "price": 62.2,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之2": {
+   "post": [
+    {
+     "ym": "113/11",
+     "floor": 3,
+     "price": 58.3,
+     "parking": "none",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之5": {
+   "post": [
+    {
+     "ym": "115/05",
+     "floor": 2,
+     "price": 65.3,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之6": {
+   "post": [
+    {
+     "ym": "115/04",
+     "floor": 8,
+     "price": 61.2,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之7": {
+   "post": [
+    {
+     "ym": "113/10",
+     "floor": 11,
+     "price": 65.1,
+     "parking": "included",
+     "use": "住家用"
+    },
+    {
+     "ym": "113/05",
+     "floor": 12,
+     "price": 65.0,
+     "parking": "none",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之8": {
+   "post": [
+    {
+     "ym": "115/09",
+     "floor": 10,
+     "price": 57.5,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之14": {
+   "post": [
+    {
+     "ym": "114/05",
+     "floor": 11,
+     "price": 65.4,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之16": {
+   "post": [
+    {
+     "ym": "115/04",
+     "floor": 2,
+     "price": 57.5,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之24": {
+   "post": [
+    {
+     "ym": "114/08",
+     "floor": 14,
+     "price": 60.0,
+     "parking": "none",
+     "use": "住家用"
+    },
+    {
+     "ym": "113/09",
+     "floor": 12,
+     "price": 60.0,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之29": {
+   "post": [
+    {
+     "ym": "113/01",
+     "floor": 3,
+     "price": 59.6,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之31": {
+   "post": [
+    {
+     "ym": "114/01",
+     "floor": 6,
+     "price": 64.8,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之33": {
+   "post": [
+    {
+     "ym": "114/08",
+     "floor": 7,
+     "price": 63.5,
+     "parking": "none",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之35": {
+   "post": [
+    {
+     "ym": "113/07",
+     "floor": 6,
+     "price": 67.3,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之36": {
+   "post": [
+    {
+     "ym": "113/05",
+     "floor": 13,
+     "price": 59.6,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之37": {
+   "post": [
+    {
+     "ym": "113/05",
+     "floor": 14,
+     "price": 46.3,
+     "parking": "included",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  },
+  "309之38": {
+   "post": [
+    {
+     "ym": "114/10",
+     "floor": 13,
+     "price": 60.1,
+     "parking": "none",
+     "use": "住家用"
+    }
+   ],
+   "pre": []
+  }
+ }
+}
