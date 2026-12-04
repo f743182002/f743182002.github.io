@@ -45,8 +45,9 @@ WEBSITE_ID = SITE + '#website'
 YOUTUBE_CHANNEL = 'https://www.youtube.com/channel/UC_OqNkkqQTT6L7xLZZvlRfQ'
 # 2026-11-26 Google 商家檔案已驗證：地圖連結（CID）與各社群帳號，讓 Google 把網站和商家檔案認成同一家
 GBP_MAP = 'https://maps.google.com/?cid=10827041157387395974'
+# 2026-12-05 SEO 工單：補 Threads（帳號 @f743182002）
 SOCIAL = ['https://www.facebook.com/ARB0925635678', 'https://www.instagram.com/f743182002',
-          'https://www.tiktok.com/@banqiao_asheng']
+          'https://www.tiktok.com/@banqiao_asheng', 'https://www.threads.com/@f743182002']
 LINE_URL = 'https://line.me/R/ti/p/%40banqiao.asheng'
 MOBILE = '+886-925-635-678'
 # 揭露四行（峯＝U+5CEF；林津陞是營業員，不是經紀人）
@@ -324,7 +325,7 @@ def agent_nodes():
         'telephone': MOBILE, 'worksFor': {'@id': AGENT_ID},
         'hasCredential': {'@type': 'EducationalOccupationalCredential', 'name': '不動產經紀營業員',
                           'identifier': '（99）登字第148103號'},
-        'knowsLanguage': 'zh-TW', 'sameAs': [YOUTUBE_CHANNEL],
+        'knowsLanguage': 'zh-TW', 'sameAs': [YOUTUBE_CHANNEL] + SOCIAL,  # 2026-12-05：本人的 FB、IG、TikTok、Threads
     }
     website = {'@type': 'WebSite', '@id': WEBSITE_ID, 'name': BRAND, 'url': SITE, 'inLanguage': 'zh-Hant-TW',
                'publisher': {'@id': AGENT_ID}}
@@ -2698,6 +2699,157 @@ def page_graph(key, text, ctx):
     return simple_community_graph(key, text, ctx)
 
 
+# ── 2026-12-05 SEO 工單第 6 項：/community/ 社區總表、/area/ 區域總表（原本是 noindex 跳轉頁與 404）──
+HUB_CSS = '''<style id="hub-css">
+.hub{padding-top:36px;padding-bottom:28px}
+.hub h1{font-size:clamp(26px,3vw,34px);margin:0 0 10px}
+.hub .lead{font-size:17px;line-height:1.7;margin:0 0 18px}
+.hub h2{font-size:22px;margin:30px 0 10px}
+.hub .sa-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hub table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;background:var(--card)}
+.hub th,.hub td{border:1px solid #E4E2EA;padding:8px 10px;text-align:left;vertical-align:top}
+.hub th{background:#F3EFFE;color:#0F2233}
+.hub .note{color:var(--muted);font-size:14px;line-height:1.6}
+.hub .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0}
+.hub .card{border:1px solid #D9CCFA;border-radius:12px;padding:14px 16px;background:var(--card)}
+.hub .card b{font-size:18px}
+</style>'''
+
+
+def hub_shell(root, title, desc, url):
+    src = (Path(root) / '404.html').read_text(encoding='utf-8')
+    head, rest = src.split('<main', 1)
+    foot = rest.split('</main>', 1)[1]
+    e = lambda s: html.escape(s, quote=True)
+    head = head.replace('<title>找不到這個頁面｜板橋阿陞聊房</title>',
+                        f'<title>{e(title)}</title>\n<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{e(url)}">')
+    head = head.replace('<meta name="robots" content="noindex">\n', '')
+    head = head.replace('<meta property="og:title" content="找不到這個頁面｜板橋阿陞聊房">',
+                        f'<meta property="og:title" content="{e(title)}">\n<meta property="og:description" content="{e(desc)}">\n'
+                        f'<meta property="og:url" content="{e(url)}">\n<meta property="og:type" content="website">')
+    head = re.sub(r'<style>.*?</style>', lambda m: HUB_CSS, head, count=1, flags=re.S)
+    return head, foot
+
+
+def hub_rows(ctx, names):
+    e = html.escape
+    rows = []
+    for n in names:
+        c = ctx['communities'][n]
+        href = '/' + quote('community/' + n) + '/'
+        rows.append('<tr><td><a href="' + e(href, quote=True) + f'">看{e(n)}社區分析</a></td><td>{e(c.get("road") or "—")}</td>'
+                    f'<td>{e(c.get("mrt") or "—")}</td><td>{e(c.get("built") or "—")}</td><td>{e(c.get("floors") or "—")}</td></tr>')
+    return ('<div class="sa-scroll"><table><thead><tr><th>社區</th><th>位置</th><th>最近捷運</th><th>完工</th><th>樓層</th></tr></thead><tbody>'
+            + ''.join(rows) + '</tbody></table></div>')
+
+
+def hub_area_page(ctx, aid):
+    """這個生活圈若有區域頁，回傳 (區域頁名稱, 網址)。"""
+    for n, cfg in ctx.get('area_pages', {}).items():
+        if aid in (cfg.get('areas') or []) and (ctx['root'] / 'area' / n / 'index.html').exists():
+            return n, '/' + quote('area/' + n) + '/'
+    return None
+
+
+def hub_groups(ctx):
+    live = [n for n in ctx['communities'] if ('community/' + n) in ctx['decks']
+            and (ctx['root'] / 'community' / n / 'index.html').exists()]
+    groups = []
+    for aid, a in ctx['areas'].items():
+        ns = sorted((n for n in live if ctx['communities'][n].get('area') == aid), key=lambda n: (int((re.search(r'(\d+)分', ctx['communities'][n].get('mrt') or '') or [0, 999])[1]), n))  # 依捷運步行分鐘，沒有的排最後
+        if ns:
+            groups.append((aid, a.get('name') or aid, ns))
+    known = {n for _, _, ns in groups for n in ns}
+    rest = sorted(n for n in live if n not in known)
+    if rest:
+        groups.append(('other', '其他', rest))
+    return groups
+
+
+def hub_pages(root, ctx):
+    """回傳 [(檔案, 內容, graph)]。內容只用 communities.json 已查證的欄位，不寫金額、屋齡數字。"""
+    root = Path(root)
+    if not (root / '404.html').exists():  # 外殼（頁首、揭露、頁尾）借 404 頁；沒有就不產生
+        return []
+    e = html.escape
+    out = []
+    groups = hub_groups(ctx)
+    total = sum(len(ns) for _, _, ns in groups)
+    # /community/
+    url = SITE + 'community/'
+    title = f'板橋社區總覽：{total}個社區分析依生活圈整理｜{BRAND}'
+    desc = (f'板橋社區總覽：依新埔、江子翠、江翠北側重劃區等生活圈，列出{total}個板橋（含中和）社區分析，'
+            '每個社區附最近捷運站步行時間、完工年與樓層，點進去看優缺點、車位、學區與看屋重點。')
+    head, foot = hub_shell(root, title, desc, url)
+    body = [f'<main class="wrap hub">',
+            '<nav class="note" aria-label="麵包屑"><a href="/">首頁</a> › 社區總覽</nav>',
+            f'<h1>板橋社區總覽：{total}個社區分析，依生活圈整理</h1>',
+            f'<p class="lead">這裡列出我整理過的{total}個板橋（含中和）社區，依生活圈分組。每個社區頁都有建物資料、3D 日照模擬、'
+            '捷運與生活機能步行路線、學區，以及優點和看屋要留意的地方。想看位置可以開<a href="/map/">商圈地圖</a>。</p>']
+    toc = []
+    items = []
+    for aid, label, ns in groups:
+        ap = hub_area_page(ctx, aid)
+        toc.append(f'<a href="#{e(aid, quote=True)}">{e(label)}（{len(ns)}）</a>')
+        body.append(f'<h2 id="{e(aid, quote=True)}">{e(label)}：{len(ns)}個社區</h2>')
+        if ap:
+            body.append(f'<p class="note">整區的捷運、學區與實價登錄單價走勢，看<a href="{e(ap[1], quote=True)}">{e(ap[0])}買房</a>。</p>')
+        body.append(hub_rows(ctx, ns))
+        items += ns
+    body.insert(4, '<p class="note">生活圈：' + '｜'.join(toc) + '</p>')
+    cl = compare_links(ctx)
+    if cl:
+        body.append('<h2>同區社區比較</h2><p>' + compare_links_html(cl) + '</p>')
+    body.append('<p class="note">完工、樓層依使用執照與建物資料。步行時間取自各社區分析頁，資料來源寫在各社區頁（Google 地圖規劃建議路線或 OpenStreetMap 步行路網），實際以現場為準。名稱依網站社區頁。</p>')
+    body.append('<p>想看哪個社區、或你家的社區還沒整理到，加 LINE <a href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">@banqiao.asheng</a> 或打 <a href="tel:0925635678">0925-635-678</a> 跟我說。</p>')
+    body.append('</main>')
+    graph = [{'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
+              'inLanguage': 'zh-Hant-TW', 'isPartOf': {'@id': WEBSITE_ID}, 'publisher': {'@id': AGENT_ID},
+              'breadcrumb': {'@id': url + '#breadcrumb'}, 'mainEntity': {'@id': url + '#list'}},
+             {'@type': 'ItemList', '@id': url + '#list', 'name': '板橋社區分析', 'numberOfItems': len(items),
+              'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': page_url('community/' + n)}
+                                  for i, n in enumerate(items)]},
+             breadcrumb(url, [('首頁', SITE), ('社區總覽', url)])]
+    out.append((root / 'community' / 'index.html', head.replace('</head>', ld_block(graph) + '</head>', 1) + '\n'.join(body) + foot, graph))
+    # /area/
+    url = SITE + 'area/'
+    ap = [(n, cfg) for n, cfg in ctx.get('area_pages', {}).items() if (root / 'area' / n / 'index.html').exists()]
+    title = f'板橋區域買房總覽：新埔、江翠重劃區等生活圈整理｜{BRAND}'
+    desc = ('板橋區域買房總覽：新埔、江翠北側重劃區有整區頁（捷運、學區、實價登錄單價走勢），'
+            '其他生活圈先列出已整理的社區分析，依生活圈分組。')
+    head, foot = hub_shell(root, title, desc, url)
+    body = ['<main class="wrap hub">', '<nav class="note" aria-label="麵包屑"><a href="/">首頁</a> › 區域買房</nav>',
+            '<h1>板橋區域買房總覽：依生活圈看社區、捷運與學區</h1>',
+            '<p class="lead">板橋各生活圈差很多：捷運站、學區、屋齡帶都不一樣。已整理成整區頁的生活圈在下面，'
+            '每頁有本區社區總表、捷運步行、學區與實價登錄單價走勢；其他生活圈先列出已整理的社區。</p>',
+            '<h2>已有整區頁的生活圈</h2><div class="cards">']
+    for n, cfg in ap:
+        ids = cfg.get('areas') or []
+        cnt = sum(len(ns) for aid, _, ns in groups if aid in ids)
+        body.append(f'<div class="card"><b><a href="/{e(quote("area/" + n), quote=True)}/">{e(cfg.get("label") or n)}買房</a></b>'
+                    f'<p class="note">{cnt}個社區｜{e(cfg.get("desc") or "")}</p></div>')
+    body.append('</div>')
+    covered = {aid for _, cfg in ap for aid in (cfg.get('areas') or [])}
+    others = [(aid, label, ns) for aid, label, ns in groups if aid not in covered]
+    if others:
+        body.append('<h2>其他生活圈</h2>')
+        for aid, label, ns in others:
+            links = '、'.join(f'<a href="/{e(quote("community/" + x), quote=True)}/">{e(x)}</a>' for x in ns)
+            body.append(f'<p><b>{e(label)}</b>（{len(ns)}個）：{links}</p>')
+    body.append('<p>全部社區看<a href="/community/">社區總覽</a>，位置看<a href="/map/">商圈地圖</a>。</p>')
+    body.append('<p class="note">實價登錄單價只在整區頁列統計（中位數），不代表個別房屋；資料以內政部最新公布為準。</p>')
+    body.append('</main>')
+    graph = [{'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
+              'inLanguage': 'zh-Hant-TW', 'isPartOf': {'@id': WEBSITE_ID}, 'publisher': {'@id': AGENT_ID},
+              'breadcrumb': {'@id': url + '#breadcrumb'}, 'mainEntity': {'@id': url + '#list'}},
+             {'@type': 'ItemList', '@id': url + '#list', 'name': '板橋區域買房頁', 'numberOfItems': len(ap),
+              'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': (cfg.get('label') or n) + '買房',
+                                   'url': page_url('area/' + n)} for i, (n, cfg) in enumerate(ap)]},
+             breadcrumb(url, [('首頁', SITE), ('區域買房', url)])]
+    out.append((root / 'area' / 'index.html', head.replace('</head>', ld_block(graph) + '</head>', 1) + '\n'.join(body) + foot, graph))
+    return out
+
+
 def load_ctx(root):
     root = Path(root)
     rd = lambda p, d: json.loads((root / p).read_text(encoding='utf-8')) if (root / p).exists() else d
@@ -2713,6 +2865,30 @@ def load_ctx(root):
             'compare_pages': rd('data/compare_pages.json', {}), 'knowledge': rd('data/knowledge.json', {})}
 
 
+COVER_H1 = re.compile(r'<(h1|p) id="d-h1"[^>]*>.*?</\1>', re.S)
+COVER_H1_STYLE = ('font-family:var(--f-display);font-weight:900;line-height:1.25;margin:0 0 12px;'
+                  'text-wrap:balance;font-size:clamp(28px,3.4vw,42px)')
+
+
+def cover_title(text, deck):
+    """2026-12-05 SEO 工單第 4 項：簡報封面的大標題原本是空的 <h1 id="d-h1">（靠 JS 補字），頁面因此有兩個 h1。
+    改成有字的 <p>（樣式照原本 h1），整頁只留文章那個 h1。JS 仍會用 innerHTML 寫入同樣的字，畫面不變。"""
+    if not deck or not COVER_H1.search(text):
+        return text
+    name, sub = html.escape(deck.get('name') or ''), html.escape(deck.get('subtitle') or '')
+    inner = f'<span class="nm">{name}</span>' + (f'<br>{sub}' if sub else '')
+    return COVER_H1.sub(lambda m: f'<p id="d-h1" class="d-h1" style="{COVER_H1_STYLE}">{inner}</p>', text, count=1)
+
+
+def redirect_stub(f):
+    """2026-12-05 轉址頁（noindex＋meta refresh，例如已下架物件轉社區頁）：不產生結構化資料、不進 sitemap。"""
+    try:
+        t = Path(f).read_text(encoding='utf-8')[:3000]
+    except OSError:
+        return False
+    return '<meta name="robots" content="noindex">' in t and 'http-equiv="refresh"' in t
+
+
 def pages(root):
     root = Path(root)
     keys = [''] + [k for k in ('map', 'about') + GUIDE_KEYS if (root / k / 'index.html').exists()]
@@ -2725,7 +2901,7 @@ def pages(root):
     if (root / 'community').is_dir():
         keys += ['community/' + d.name for d in sorted((root / 'community').iterdir()) if (d / 'index.html').exists()]
     keys += [d.name for d in sorted(root.glob('S*')) if d.is_dir() and re.fullmatch(r'S\d+', d.name) and (d / 'index.html').exists()]
-    return keys
+    return [k for k in keys if not redirect_stub(root / k / 'index.html')]
 
 
 def llms_txt(ctx, descs):
@@ -2738,6 +2914,9 @@ def llms_txt(ctx, descs):
              f'- [首頁]({SITE}): 社區分析與物件簡報清單',
              f'- [商圈地圖]({SITE}map/): 各社區位置、生活圈、完工年、捷運步行時間',
              f'- [關於林津陞]({SITE}about/): 營業員介紹與聯絡方式',
+             *[f'- [{t}]({SITE}{k}/): {d}' for k, t, d in (('community', '社區總覽', '全部社區分析，依生活圈分組'),
+                                                          ('area', '區域買房總覽', '各生活圈整區頁與社區清單'))
+               if (ctx['root'] / k / 'index.html').exists() and not redirect_stub(ctx['root'] / k / 'index.html')],
              *[f'- [{GUIDE_LABEL[k]}]({SITE}{k}/): ' + ctx['guides'][k].get('desc', '') for k in GUIDE_KEYS if k in ctx.get('guides', {})],
              *[f'- [{c.get("label") or n}買房]({page_url("area/" + n)}): ' + (c.get('desc') or '') for n, c in ctx.get('area_pages', {}).items()
                if (ctx['root'] / 'area' / n / 'index.html').exists()],
@@ -2778,6 +2957,8 @@ def build_site(root, check=False):
         if key == 'map':
             new = apply_map_links(new, ctx)
         new = with_theme(new)
+        if key.startswith('community/'):
+            new = cover_title(new, ctx['decks'].get(key))
         m = ART_MARK.search(new)
         if m:
             problems += [f'{key}：文章{p}' for p in article_problems(m[0])]
@@ -2791,6 +2972,14 @@ def build_site(root, check=False):
         descs[key] = page.get('description') or meta_content(new, 'description')
         if new != text:
             changed.append(key or '首頁')
+            writes.append((f, new))
+    for f, new, graph in hub_pages(root, ctx):  # 2026-12-05 社區總表、區域總表
+        key = f.parent.name
+        problems += [f'{key}總表：{p}' for p in audit(graph, community=True) + audit(static_text(new), community=True)]
+        problems += [f'{key}總表：靜態文字含屋齡數字「{s}」' for s in static_age_problems(new)]
+        old = f.read_text(encoding='utf-8') if f.exists() else ''
+        if new != old:
+            changed.append(key + '/')
             writes.append((f, new))
     llms = llms_txt(ctx, descs)
     # 2026-11-21 社區分析單價放行：llms.txt 裡社區頁、區域頁那幾行照社區規則，其他（指南、物件簡報）照舊全擋

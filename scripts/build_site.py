@@ -145,6 +145,10 @@ def build_sitemap(decks, index_changed=False):
     for sub in ("map", "about", "buy", "sell"):  # buy/sell：2026-11-13 板橋買房／賣房指南
         if (ROOT / sub / "index.html").exists():
             pages.append((sub + "/", lastmod(sub)))
+    for hub in ("community", "area"):  # 2026-12-05 社區總覽、區域買房總覽（noindex 跳轉頁不列）
+        f = ROOT / hub / "index.html"
+        if f.exists() and '<meta name="robots" content="noindex">' not in f.read_text(encoding="utf-8")[:3000]:
+            pages.append((hub + "/", lastmod(hub + "/index.html")))
     for d in sorted((ROOT / "area").iterdir()) if (ROOT / "area").is_dir() else []:  # 2026-11-13 區域買房頁
         if (d / "index.html").exists():
             pages.append(("area/" + d.name + "/", lastmod("area/" + d.name)))
@@ -162,6 +166,9 @@ def build_sitemap(decks, index_changed=False):
             pages.append((key + "/", lastmod(key, key, decks)))
     for d in sorted(ROOT.glob("S*")):
         if d.is_dir() and re.fullmatch(r"S\d+", d.name) and (d / "index.html").exists():
+            head = (d / "index.html").read_text(encoding="utf-8")[:3000]
+            if '<meta name="robots" content="noindex">' in head:  # 2026-12-05 已下架物件的轉址頁不進 sitemap
+                continue
             pages.append((d.name + "/", lastmod(d.name, d.name, decks)))
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
