@@ -109,12 +109,18 @@
       ln.parentNode.insertBefore(g, b);
       g.appendChild(b); g.appendChild(ln);
     }
-    pair();
+    function snug() {  // 「加 LINE」被推到最右邊的版型（社區簡報頁），開關跟著靠過去，不要黏在品牌名稱旁
+      if (!ln || b.parentNode !== ln.parentNode || getComputedStyle(b.parentNode).display.indexOf('flex') < 0) return;
+      var r1 = b.getBoundingClientRect(), r2 = ln.getBoundingClientRect();
+      if (Math.abs((r1.top + r1.height / 2) - (r2.top + r2.height / 2)) > 8 || r2.left - r1.right <= 24) return;
+      b.style.marginLeft = 'auto'; ln.style.marginLeft = '0';
+    }
+    pair(); snug();
     place(b);
     var tm;
-    window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { pair(); place(b); }, 300); });
-    window.addEventListener('load', function () { markDark(); pair(); place(b); });  // 簡報頁有些區塊是載入後才畫出來的，再找一次
-    setTimeout(function () { markDark(); pair(); place(b); }, 2500);
+    window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(function () { pair(); snug(); place(b); }, 300); });
+    window.addEventListener('load', function () { markDark(); pair(); snug(); place(b); });  // 簡報頁有些區塊是載入後才畫出來的，再找一次
+    setTimeout(function () { markDark(); pair(); snug(); place(b); }, 2500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
