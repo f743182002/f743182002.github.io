@@ -259,7 +259,11 @@ details.sub>.opts,#areaRest{padding:0 12px 12px}
     var ok = sets.area.length > 0 || sets.type.length > 0;
     var say = document.getElementById('say'), send = document.getElementById('send'), hint = document.getElementById('hint');
     say.innerHTML = s ? '會送出：<b></b>' : '還沒選條件';
-    if (s) say.querySelector('b').textContent = s;
+    // 12/05 雲端：數字和「萬」不要被拆到兩行（例「預算 215」換行「0 萬以內」），只改顯示、不改字
+    if (s) { var bb = say.querySelector('b');
+      s.split(/(\d+(?:～\d+)? 萬(?:以內|以上)?)/).forEach(function(t, i){
+        if (!t) return; if (i % 2) { var sp = document.createElement('span'); sp.style.whiteSpace = 'nowrap'; sp.textContent = t; bb.appendChild(sp); }
+        else bb.appendChild(document.createTextNode(t)); }); }
     send.setAttribute('aria-disabled', ok ? 'false' : 'true');
     send.href = ok ? LINE + encodeURIComponent(s) : '#';
     var n = [sets.area.length, sets.type.length, sets.room.length, (sets.lo.length || sets.hi.length), sets.age.length].filter(Boolean).length;
