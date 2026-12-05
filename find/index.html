@@ -60,6 +60,8 @@ details.sub>.opts,#areaRest{padding:0 12px 12px}
 .row-t{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 8px}
 .budget .row-t:first-of-type{margin-top:0}
 .budget .row-t,#mrtLines,#areaTop{clear:both}
+.budget .other-in.on{display:flex;align-items:center;gap:8px}
+.budget .other-in input{flex:1;width:auto;min-width:0}
 </style>
 </head>
 <body>
@@ -174,7 +176,7 @@ details.sub>.opts,#areaRest{padding:0 12px 12px}
   var maxB = D.budget[D.budget.length-1];
   hi.appendChild(btn('up', maxB + ' 萬以上'));
 
-  var sets = {}, notice = '';
+  var sets = {}, notice = '', own = {};
   function press(scope, v, on){ scope.querySelectorAll('.opt').forEach(function(x){ if (x.dataset.v === v) x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
   function single(scope, v){ scope.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.v === v ? 'true' : 'false'); }); }
   document.querySelectorAll('[data-key]').forEach(function(fs){
@@ -192,12 +194,13 @@ details.sub>.opts,#areaRest{padding:0 12px 12px}
         } else {
           sets[key] = v ? [v] : [];
           single(fs, v);
+          if (own[key]) hideOwn(key);
           // 最低不能高過最高：選了衝突的那一排，另一排自動回到不限
           if (key === 'lo' || key === 'hi') {
             var L = sets.lo[0] ? +sets.lo[0] : 0, H = sets.hi[0] ? (sets.hi[0] === 'up' ? Infinity : +sets.hi[0]) : 0;
             if (L && H && (H === Infinity ? L > maxB : L >= H)) {
               var other = key === 'lo' ? 'hi' : 'lo';
-              sets[other] = []; single(document.querySelector('[data-key="'+other+'"]'), '');
+              resetRow(other);
               notice = '最低要比最高少，另一排已改回不限';
             }
           }
@@ -206,6 +209,34 @@ details.sub>.opts,#areaRest{padding:0 12px 12px}
       });
     });
   });
+
+  // 12/05 林津陞「你怎沒有 一個是能讓買方自己打字的 例如2150萬」：預算兩排最後各加「自己輸入」，只收 100～99999 的整數（單位萬）
+  ['lo','hi'].forEach(function(key){
+    var row = document.querySelector('[data-key="'+key+'"]');
+    var b = btn('__own', '自己輸入'); b.setAttribute('aria-pressed', 'false'); row.appendChild(b);
+    var box = document.createElement('div'); box.className = 'other-in';
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.setAttribute('inputmode', 'numeric'); inp.setAttribute('pattern', '[0-9]*'); inp.maxLength = 5;
+    inp.autocomplete = 'off'; inp.placeholder = '例：2150'; inp.setAttribute('aria-label', (key === 'lo' ? '最低' : '最高') + '預算（萬）');
+    var unit = document.createElement('span'); unit.textContent = '萬';  // 12/05 林津陞「可以」（框旁邊加個「萬」）
+    box.appendChild(inp); box.appendChild(unit); row.parentNode.insertBefore(box, row.nextSibling);
+    own[key] = {box: box, inp: inp};
+    b.addEventListener('click', function(){ notice = ''; single(row, '__own'); box.classList.add('on'); applyOwn(key, false); inp.focus(); });
+    inp.addEventListener('input', function(){ var c = inp.value.replace(/\D/g, ''); if (c !== inp.value) inp.value = c; notice = ''; applyOwn(key, false); });
+    inp.addEventListener('change', function(){ notice = ''; applyOwn(key, true); });
+  });
+  function ownVal(key){ var n = parseInt(own[key].inp.value, 10); return (n >= 100 && n <= 99999) ? String(n) : ''; }
+  function clash(Lv, Hv){ var L = Lv ? +Lv : 0, H = Hv ? (Hv === 'up' ? Infinity : +Hv) : 0; return !!(L && H && (H === Infinity ? L > maxB : L >= H)); }
+  // 打字途中最低≥最高先不算進句子；打完（離開輸入框）才照原本規則把另一排改回不限
+  function applyOwn(key, done){
+    var v = ownVal(key), other = key === 'lo' ? 'hi' : 'lo';
+    var bad = v && clash(key === 'lo' ? v : sets.lo[0], key === 'hi' ? v : sets.hi[0]);
+    if (bad && done) { resetRow(other); notice = '最低要比最高少，另一排已改回不限'; }
+    sets[key] = (v && (!bad || done)) ? [v] : [];
+    update();
+  }
+  function hideOwn(key){ own[key].box.classList.remove('on'); own[key].inp.value = ''; }
+  function resetRow(key){ sets[key] = []; single(document.querySelector('[data-key="'+key+'"]'), ''); if (own[key]) hideOwn(key); }
 
   function budgetText(){
     var L = sets.lo[0] ? +sets.lo[0] : 0, Hs = sets.hi[0] || '';
@@ -231,7 +262,11 @@ details.sub>.opts,#areaRest{padding:0 12px 12px}
     var ok = sets.area.length > 0 || sets.type.length > 0;
     var say = document.getElementById('say'), send = document.getElementById('send'), hint = document.getElementById('hint');
     say.innerHTML = s ? '會送出：<b></b>' : '還沒選條件';
-    if (s) say.querySelector('b').textContent = s;
+    // 12/05 雲端：數字和「萬」不要被拆到兩行（例「預算 215」換行「0 萬以內」），只改顯示、不改字
+    if (s) { var bb = say.querySelector('b');
+      s.split(/(\d+(?:～\d+)? 萬(?:以內|以上)?)/).forEach(function(t, i){
+        if (!t) return; if (i % 2) { var sp = document.createElement('span'); sp.style.whiteSpace = 'nowrap'; sp.textContent = t; bb.appendChild(sp); }
+        else bb.appendChild(document.createTextNode(t)); }); }
     send.setAttribute('aria-disabled', ok ? 'false' : 'true');
     send.href = ok ? LINE + encodeURIComponent(s) : '#';
     var n = [sets.area.length, sets.type.length, sets.room.length, (sets.lo.length || sets.hi.length), sets.age.length].filter(Boolean).length;
