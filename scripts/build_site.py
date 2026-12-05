@@ -145,7 +145,7 @@ def build_sitemap(decks, index_changed=False):
     for sub in ("map", "about", "buy", "sell"):  # buy/sell：2026-11-13 板橋買房／賣房指南
         if (ROOT / sub / "index.html").exists():
             pages.append((sub + "/", lastmod(sub)))
-    for hub in ("community", "area"):  # 2026-12-05 社區總覽、區域買房總覽（noindex 跳轉頁不列）
+    for hub in ("community", "area", "price"):  # 2026-12-05 社區總覽、區域買房總覽、板橋房價（noindex 跳轉頁不列）
         f = ROOT / hub / "index.html"
         if f.exists() and '<meta name="robots" content="noindex">' not in f.read_text(encoding="utf-8")[:3000]:
             pages.append((hub + "/", lastmod(hub + "/index.html")))

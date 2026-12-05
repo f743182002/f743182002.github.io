@@ -67,7 +67,7 @@ MAPLINKS_MARK = re.compile(r'<!-- MAPLINKS:START -->.*?<!-- MAPLINKS:END -->\n?'
 GUIDE_MARK = re.compile(r'<!-- GUIDE:START -->.*?<!-- GUIDE:END -->', re.S)
 THEME_MARK = re.compile(r'<!-- THEME:START -->.*?<!-- THEME:END -->\n?', re.S)
 # 2026-11-24 林津陞「這個能不能跟上架中心一樣 有個深色模式開關阿 晚上看了很刺眼」：每頁 <head> 帶 assets/theme.js（預設淺色，按了才深色）
-THEME_TAG = '<!-- THEME:START --><script src="/assets/theme.js?v=2"></script><!-- THEME:END -->\n'
+THEME_TAG = '<!-- THEME:START --><script src="/assets/theme.js?v=3"></script><!-- THEME:END -->\n'
 GUIDE_KEYS = ('buy', 'sell')  # 2026-11-13 板橋買房指南／板橋賣房指南（data/guides.json）
 # 頁尾完整揭露（SOP 3.1 完整版；峯＝U+5CEF）與買方攻略引流兩行（SOP 4.10，2026-10-29）
 FULL_DISCLOSURE = ['全國不動產板橋加盟店', '經紀業｜非凡不動產有限公司',
@@ -2067,7 +2067,14 @@ def area_trend(arts, ctx, label, link):
                      {'html': f'<h3>各社區近一年（{year_ago[0]}/{year_ago[1]:02d} 之後）</h3>'
                               + _table(['社區', '近一年筆數', '近一年單價中位數（萬/坪）', '資料期間總筆數'], crow)},
                      {'html': f'<p class="sa-note">{e(notes)}</p>'},
-                     '每一戶的成交年月和單價，可以點各社區的「看每戶成交實價」查。']}
+                     '每一戶的成交年月和單價，可以點各社區的「看每戶成交實價」查。']
+            + ([{'html': '<p>新埔和江翠重劃區兩區並排看，在<a href="/price/">板橋房價一坪多少</a>。</p>'}] if price_live(ctx) else [])}
+
+
+def price_live(ctx):
+    """/price/ 板橋房價頁已上線（林津陞 2026-12-05「房價頁也上」）：檔案在、不是轉址頁。"""
+    f = ctx['root'] / 'price' / 'index.html'
+    return f.exists() and not redirect_stub(f)
 
 
 def area_guide(name, ctx):
@@ -2837,6 +2844,8 @@ def hub_pages(root, ctx):
             links = '、'.join(f'<a href="/{e(quote("community/" + x), quote=True)}/">{e(x)}</a>' for x in ns)
             body.append(f'<p><b>{e(label)}</b>（{len(ns)}個）：{links}</p>')
     body.append('<p>全部社區看<a href="/community/">社區總覽</a>，位置看<a href="/map/">商圈地圖</a>。</p>')
+    if price_live(ctx):
+        body.append('<p>兩個整區頁的實價登錄並排看：<a href="/price/">板橋房價一坪多少</a>。</p>')
     body.append('<p class="note">實價登錄單價只在整區頁列統計（中位數），不代表個別房屋；資料以內政部最新公布為準。</p>')
     body.append('</main>')
     graph = [{'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': title, 'description': desc,
@@ -2915,7 +2924,8 @@ def llms_txt(ctx, descs):
              f'- [商圈地圖]({SITE}map/): 各社區位置、生活圈、完工年、捷運步行時間',
              f'- [關於林津陞]({SITE}about/): 營業員介紹與聯絡方式',
              *[f'- [{t}]({SITE}{k}/): {d}' for k, t, d in (('community', '社區總覽', '全部社區分析，依生活圈分組'),
-                                                          ('area', '區域買房總覽', '各生活圈整區頁與社區清單'))
+                                                          ('area', '區域買房總覽', '各生活圈整區頁與社區清單'),
+                                                          ('price', '板橋房價一坪多少', '新埔、江翠重劃區實價登錄成交整理與每半年走勢'))
                if (ctx['root'] / k / 'index.html').exists() and not redirect_stub(ctx['root'] / k / 'index.html')],
              *[f'- [{GUIDE_LABEL[k]}]({SITE}{k}/): ' + ctx['guides'][k].get('desc', '') for k in GUIDE_KEYS if k in ctx.get('guides', {})],
              *[f'- [{c.get("label") or n}買房]({page_url("area/" + n)}): ' + (c.get('desc') or '') for n, c in ctx.get('area_pages', {}).items()
