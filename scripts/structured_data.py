@@ -1687,6 +1687,7 @@ def article_html(a):
     line = '<a href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">@banqiao.asheng</a>'
     tel = '<a href="tel:0925635678">0925-635-678</a>'
     guides = a.get('guides') or []
+    out.append(related_html(a.get('related') or []))  # 2026-12-06 推薦閱讀（聯絡區塊前）
     seller = dict(a['facts']).get('完工') != '興建中'
     out.append(f'<h2>想買{e(name)}，還是你是{e(name)}屋主？</h2>' if seller else f'<h2>想看{e(name)}？</h2>')
     out.append(f'<div class="sa-contact"><h3 style="margin-top:0">我想買{e(name)}</h3>'
@@ -1887,6 +1888,9 @@ def guide_html(key, g, ctx):
     if kl and key != 'knowledge':  # 2026-11-23 房屋知識文章：買房／賣房指南與每篇知識文互相連
         out.insert(-1, '<p>' + ('其他房屋知識：' if key.startswith('knowledge/') else '房屋知識：') + compare_links_html(kl)
                    + '；全部文章在<a href="/knowledge/">房屋知識</a>。</p>')
+    rel = related_html(related_items(key, ctx))  # 2026-12-06 推薦閱讀：區域頁、比較頁、知識文章，放在「想聊聊？」前
+    if rel:
+        out.insert(len(out) - 1, rel)
     seller_block = ('<div class="sa-contact"><p>☆賣屋諮詢請聯絡：林津陞 <a href="tel:0925635678">0925-635-678</a><br>'
                     '加官方 LINE <a href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">@banqiao.asheng</a>'
                     ' 輸入「賣房」免費領《賣房不吃虧攻略》</p></div>')
@@ -2614,6 +2618,193 @@ def ensure_knowledge_shells(root, ctx):
     return made
 
 
+# ---------------------------------------------------------------------- 推薦閱讀（2026-12-06 SEO）
+# 社區頁文章、房屋知識各篇、區域頁、比較頁、房價頁的文末（聯絡區塊前）自動列最多 3 個相關頁面。
+# 標題與說明只取既有資料（社區名、生活圈、路名、比較頁 place、各頁 h1 問號後的副標），不另寫新事實；
+# 不放數字、金額、屋齡、禁用詞（related_ok 不過的候選直接跳過）。不放首頁、隱私權、服務條款、404、物件頁 S*。
+# 整篇仍照原本的 article_problems／guide_problems 掃描，另外 related_problems 再掃一次推薦區塊。
+RELATED_MAX = 3
+RELATED_BANNED = ('估價', '保證', '投資', '最便宜', 'CP值', 'cp值', 'ＣＰ值')
+RELATED_NUM = re.compile(r'[0-9０-９]|[一二三四五六七八九十百千兩]+\s*(?:個|年|分鐘|萬|坪|樓|筆|戶|層|成|%|％)')
+RELATED_MARK = re.compile(r'<section class="sa-rel".*?</section>', re.S)
+RELATED_CSS = ('#analysis .sa-rel{margin:34px 0 8px}#analysis .sa-rel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}'
+               '#analysis .sa-rel li{margin:0}'
+               '#analysis .sa-rel a{display:block;min-height:44px;box-sizing:border-box;padding:12px 14px;background:#fff;color:#0F2233;'
+               'border:1px solid #D9CCFA;border-left:4px solid #7C3AED;border-radius:8px;text-decoration:none}'
+               '#analysis .sa-rel a:hover,#analysis .sa-rel a:focus-visible{background:#F3EFFE}'
+               '#analysis .sa-rel .sa-rel-t{display:block;font-weight:700;font-size:17px;line-height:1.5;color:#5B21B6;overflow-wrap:anywhere}'
+               '#analysis .sa-rel .sa-rel-d{display:block;margin-top:2px;font-size:14.5px;line-height:1.6;color:#4F5359}'
+               '@media (min-width:700px){#analysis .sa-rel ul{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}')
+
+
+def related_ok(title, desc):
+    """推薦連結的文字：不寫數字、金額、屋齡、禁用詞（含「估價」「保證」「投資」「最便宜」「CP值」）。"""
+    t = f'{title} {desc}'
+    return not (RELATED_NUM.search(t) or any(w in t for w in RELATED_BANNED) or MONEY.search(t)
+                or GUIDE_MONEY.search(t) or AGE.search(t) or banned_hits(t))
+
+
+def _after_q(h1):
+    """h1「買到漏水屋怎麼辦？賣方要負責多久…」→ 問號後的副標（既有文字）。"""
+    rest = (h1 or '').split('？', 1)
+    return rest[1].strip() if len(rest) == 2 else ''
+
+
+def _rel_exists(ctx, href):
+    from urllib.parse import unquote
+    return (ctx['root'] / unquote(href.strip('/')) / 'index.html').exists()
+
+
+def _rel_community(ctx, c):
+    key = str(c.get('deck') or '').strip('/')
+    if not key:
+        return None
+    area = (ctx['areas'].get(c.get('area')) or {}).get('name') or ''
+    where = '・'.join(x for x in (area, c.get('road') or '') if x)
+    return (f'{c["name"]}社區分析', '/' + quote(key) + '/', (where + '：' if where else '') + '捷運、學區、生活機能與看屋重點')
+
+
+def _rel_area(ctx, n):
+    cfg = ctx.get('area_pages', {}).get(n) or {}
+    return ((cfg.get('label') or n) + '買房', '/' + quote('area/' + n) + '/', '整區社區總表，另附捷運步行時間、生活機能、學區與各社區的看屋重點')
+
+
+def _rel_compare(ctx, slug):
+    cfg = ctx.get('compare_pages', {}).get(slug) or {}
+    return (compare_label(cfg), '/' + quote('compare/' + slug) + '/',
+            (cfg.get('place') + '，' if cfg.get('place') else '') + '把各社區分析頁已查證的資料並排整理')
+
+
+def _rel_guide(ctx, k):
+    g = ctx.get('guides', {}).get(k) or {}
+    return (GUIDE_LABEL[k], f'/{k}/', _after_q(g.get('h1')))
+
+
+def _rel_knowledge(ctx, slug):
+    g = (ctx.get('knowledge', {}).get('articles') or {}).get(slug) or {}
+    return (g.get('short') or g.get('h1') or slug, '/' + quote('knowledge/' + slug) + '/', _after_q(g.get('h1')))
+
+
+def _bigrams(s):
+    s = re.sub(r'[\s\W_]+', '', s or '')
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def _topic_text(g):
+    return ' '.join([g.get('h1') or '', g.get('desc') or ''] + [x.get('q', '') + x.get('lead', '') for x in g.get('sections') or []])
+
+
+def _sim(a, b):
+    return len(a & b) / (len(a | b) or 1)
+
+
+def _area_page_name(ctx, area_id):
+    return next((n for n, cfg in ctx.get('area_pages', {}).items() if area_id in (cfg.get('areas') or [])), None)
+
+
+def related_candidates(key, ctx):
+    """依頁面類型排出候選（標題, 網址, 說明），由 related_items 過濾、去重、取前 3 個。"""
+    out = []
+    if key.startswith('community/'):
+        name = (ctx['decks'].get(key) or {}).get('name') or key[10:]
+        c = ctx['communities'].get(name) or {}
+        # ① 同社區所在的比較頁 → ② 所屬區域頁 → ③ 同生活圈其他社區（依距離；同生活圈不夠再找同區域頁的其他生活圈）→ ④ 買房指南
+        out += [_rel_compare(ctx, slug) for slug, cfg in ctx.get('compare_pages', {}).items() if name in (cfg.get('members') or [])]
+        an = _area_page_name(ctx, c.get('area'))
+        if an:
+            out.append(_rel_area(ctx, an))
+        group = set((ctx.get('area_pages', {}).get(an) or {}).get('areas') or []) if an else set()
+        near = []
+        if c.get('lat') and c.get('lon'):
+            for o in ctx['communities'].values():
+                if o.get('name') == name or not o.get('deck') or not o.get('lat') or not o.get('lon'):
+                    continue
+                if o.get('area') == c.get('area'):
+                    tier = 0
+                elif o.get('area') in group:
+                    tier = 1
+                else:
+                    continue
+                d = math.hypot(float(o['lat']) - float(c['lat']), (float(o['lon']) - float(c['lon'])) * 0.91)
+                near.append((tier, d, o['name'], o))
+        out += [_rel_community(ctx, o) for *_, o in sorted(near, key=lambda x: x[:3])]
+        if 'buy' in ctx.get('guides', {}):
+            out.append(_rel_guide(ctx, 'buy'))
+    elif key.startswith('knowledge/'):
+        arts = ctx.get('knowledge', {}).get('articles') or {}
+        me = _bigrams(_topic_text(arts.get(key[10:]) or {}))
+        ks = sorted((s for s in arts if s != key[10:]), key=lambda s: (-_sim(me, _bigrams(_topic_text(arts[s]))), s))
+        gs = sorted((k for k in GUIDE_KEYS if k in ctx.get('guides', {})),
+                    key=lambda k: (-_sim(me, _bigrams(_topic_text(ctx['guides'][k]))), k))
+        ks_ok = [x for x in (_rel_knowledge(ctx, s) for s in ks) if related_ok(x[0], x[2]) and _rel_exists(ctx, x[1])]
+        # 其他知識文章（主題相近優先）留兩格，第三格給主題較相近的買房／賣房指南；不足時互相補
+        out += ks_ok[:RELATED_MAX - 1] + [_rel_guide(ctx, k) for k in gs] + ks_ok[RELATED_MAX - 1:]
+    elif key.startswith('area/'):
+        n = key[5:]
+        ids = (ctx.get('area_pages', {}).get(n) or {}).get('areas') or []
+        out += [_rel_area(ctx, o) for o in ctx.get('area_pages', {}) if o != n]
+        if 'buy' in ctx.get('guides', {}):
+            out.append(_rel_guide(ctx, 'buy'))
+        out += [_rel_compare(ctx, slug) for slug, cfg in ctx.get('compare_pages', {}).items()
+                if all((ctx['communities'].get(m) or {}).get('area') in ids for m in cfg.get('members') or [])]
+        if 'sell' in ctx.get('guides', {}):
+            out.append(_rel_guide(ctx, 'sell'))
+    elif key.startswith('compare/'):
+        slug = key[8:]
+        ms = (ctx.get('compare_pages', {}).get(slug) or {}).get('members') or []
+        an = _area_page_name(ctx, (ctx['communities'].get(ms[0]) or {}).get('area')) if ms else None
+        ids = ((ctx.get('area_pages', {}).get(an) or {}).get('areas') or []) if an else []
+        if an:
+            out.append(_rel_area(ctx, an))
+        same = [s for s, cfg in ctx.get('compare_pages', {}).items() if s != slug and ids
+                and all((ctx['communities'].get(m) or {}).get('area') in ids for m in cfg.get('members') or [])]
+        out += [_rel_compare(ctx, s) for s in same]
+        if 'buy' in ctx.get('guides', {}):
+            out.append(_rel_guide(ctx, 'buy'))
+        out += [_rel_compare(ctx, s) for s in ctx.get('compare_pages', {}) if s != slug and s not in same]
+    elif key == 'price':  # 房價頁（make_price_draft.py 產生）：兩個區域頁＋買房／賣房指南
+        out += [_rel_area(ctx, n) for n in ctx.get('area_pages', {})]
+        out += [_rel_guide(ctx, k) for k in GUIDE_KEYS if k in ctx.get('guides', {})]
+    return [x for x in out if x]
+
+
+def related_items(key, ctx):
+    self_href = '/' + quote(key) + '/'
+    seen, items = {self_href}, []
+    for t, h, d in related_candidates(key, ctx):
+        if h in seen or not _rel_exists(ctx, h) or not related_ok(t, d):
+            continue
+        seen.add(h)
+        items.append((t, h, d))
+        if len(items) >= RELATED_MAX:
+            break
+    return items
+
+
+def related_html(items):
+    if not items:
+        return ''
+    e = html.escape
+    return ('<section class="sa-rel" aria-label="推薦閱讀"><style>' + RELATED_CSS + '</style><h2>推薦閱讀</h2><ul>'
+            + ''.join(f'<li><a href="{e(h, quote=True)}"><span class="sa-rel-t">{e(t)}</span>'
+                      + (f'<span class="sa-rel-d">{e(d)}</span>' if d else '') + '</a></li>' for t, h, d in items)
+            + '</ul></section>')
+
+
+def related_problems(page):
+    """推薦閱讀區塊再掃一次（額外檢查，不取代 article_problems／guide_problems）：數量、站外連結、數字、金額、屋齡、禁用詞。"""
+    probs = []
+    for m in RELATED_MARK.finditer(page):
+        blk = m[0]
+        if blk.count('<li>') > RELATED_MAX:
+            probs.append('推薦閱讀超過 3 個')
+        probs += [f'推薦閱讀連到站外「{h}」' for h in re.findall(r'href="([^"]+)"', blk) if not h.startswith('/')]
+        t = article_text(blk).replace('推薦閱讀', ' ')
+        if not related_ok(t, ''):
+            probs.append(f'推薦閱讀含數字、金額、屋齡或禁用詞：{" ".join(t.split())[:80]}')
+    return probs
+
+
 # ---------------------------------------------------------------------- 寫進 HTML
 def ld_block(graph):
     doc = {'@context': 'https://schema.org', '@graph': agent_nodes() + graph}
@@ -2684,6 +2875,7 @@ def apply(text, key, graph, summary, ctx):
         art['guides'] = [k for k in GUIDE_KEYS if k in ctx.get('guides', {})]
         art['area_page'] = area_page_of(ctx, art.get('name'))
         art['compare'] = compare_links(ctx, name=art.get('name'))
+        art['related'] = related_items(key, ctx) if key.startswith('community/') else []
     if art:  # 社區頁：標題與摘要換成問句型（與 JSON-LD WebPage、文章 h1 同一套）
         head = set_head_text(head, art['title'], art['desc'])
     if not head.endswith('\n'):
@@ -2994,6 +3186,7 @@ def build_site(root, check=False):
         if gd:
             g = GUIDE_MARK.search(new)
             problems += [f'{key}：指南{p}' for p in (guide_problems(g[0], gd) if g else ['頁面沒有 GUIDE 標記'])]
+        problems += [f'{key or "首頁"}：{p}' for p in related_problems(new)]  # 2026-12-06 推薦閱讀額外檢查
         for s in static_age_problems(new):  # title、meta、og、noscript 等寫死的文字不可有屋齡數字（script 裡即時計算的不算）
             problems.append(f'{key or "首頁"}：靜態文字含屋齡數字「{s}」')
         page = next((n for n in graph if n.get('@id', '').endswith('#webpage')), {})
