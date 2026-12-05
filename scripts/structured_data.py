@@ -1698,7 +1698,8 @@ def article_html(a):
         out.append(f'<div class="sa-contact"><h3 style="margin-top:0">我是{e(name)}屋主，在考慮要不要賣</h3>'
                    f'<p>可以告訴我坪數、樓層和屋況，我把{e(name)}實價登錄的成交紀錄整理給你參考，再一起看稅費和出售方式。'
                    + ('賣房的流程、稅費、文件與委託，可以先看<a href="/sell/">板橋賣房指南</a>。' if 'sell' in guides else '') + '</p>'
-                   f'<p>☆賣屋諮詢請聯絡：林津陞 {tel}<br>加官方 LINE {line} 輸入「賣房」免費領《賣房不吃虧攻略》</p></div>')
+                   f'<p>☆賣屋諮詢請聯絡：林津陞 {tel}<br>加官方 LINE {line} 輸入「賣房」免費領《賣房不吃虧攻略》</p>'
+                   + owner_line_btn(name) + '</div>')
     src = '；'.join(x.rstrip('。') for x in a.get('sources') or [])
     out.append('<div class="sa-disc"><p>' + '<br>'.join(e(x) for x in FULL_DISCLOSURE) + '</p>'
                '<p>' + (f'資料來源：{e(src)}。' if src else '本文資料參考政府公開資料。') +
@@ -1707,6 +1708,17 @@ def article_html(a):
     return ('<!-- ARTICLE:START -->\n<style>' + css + '</style>\n'
             f'<article id="analysis" aria-label="{e(name)}社區分析文字版"><div class="sa-in">\n'
             + '\n'.join(x for x in out if x) + '\n</div></article>\n<!-- ARTICLE:END -->\n')
+
+
+def owner_line_btn(name=''):
+    """2026-12-05 屋主「查自家行情」入口（雲端轉達林津陞「這三個想法都不錯」，交辦 19 第三節）：
+    按了打開官方 LINE、訊息框帶好「行情 社區名」，屋主自己按送出；網站不放表單、不存個資。不用「估價」；看得到的字也不寫「行情」（文章法遵檢查 MONEY 會擋），寫「成交紀錄」，LINE 訊息仍帶「行情 社區名」讓 webhook 認得。
+    官方 LINE 收到「行情」開頭的訊息由 line_webhook 回覆並記進客戶管理中心。"""
+    from urllib.parse import quote as _q
+    url = 'https://line.me/R/oaMessage/%40banqiao.asheng/?' + _q(('行情 ' + name).strip() if name else '行情 ', safe='')
+    return ('<p class="sa-owner"><a class="sa-owner-btn" href="' + html.escape(url, quote=True) + '" target="_blank" rel="noopener" '
+            'style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none">'
+            '我是屋主，幫我整理成交紀錄</a></p>')  # 12/05 15:52 林津陞「小字拿掉，可以上線」
 
 
 def article_text(block):
