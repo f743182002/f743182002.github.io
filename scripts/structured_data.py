@@ -2639,7 +2639,8 @@ RELATED_CSS = ('#analysis .sa-rel{margin:34px 0 8px}#analysis .sa-rel ul{list-st
 
 def related_ok(title, desc):
     """推薦連結的文字：不寫數字、金額、屋齡、禁用詞（含「估價」「保證」「投資」「最便宜」「CP值」）。"""
-    t = f'{title} {desc}'
+    # 2026-12-06 雲端審查：「履約保證」是法定制度名稱，先拿掉這四個字再比對；其他含「保證」照擋
+    t = f'{title} {desc}'.replace('履約保證', ' ')
     return not (RELATED_NUM.search(t) or any(w in t for w in RELATED_BANNED) or MONEY.search(t)
                 or GUIDE_MONEY.search(t) or AGE.search(t) or banned_hits(t))
 
@@ -2724,9 +2725,14 @@ def related_candidates(key, ctx):
                 elif o.get('area') in group:
                     tier = 1
                 else:
+                    tier = 2
+                if not (ctx['root'] / str(o['deck']).strip('/') / 'index.html').exists():
                     continue
                 d = math.hypot(float(o['lat']) - float(c['lat']), (float(o['lon']) - float(c['lon'])) * 0.91)
                 near.append((tier, d, o['name'], o))
+        # 2026-12-06 雲端審查：同生活圈、同區域頁都沒有其他社區頁時，才依距離找最近的其他社區頁（不限生活圈；說明照實寫該社區自己的生活圈與路名）
+        if any(x[0] < 2 for x in near):
+            near = [x for x in near if x[0] < 2]
         out += [_rel_community(ctx, o) for *_, o in sorted(near, key=lambda x: x[:3])]
         if 'buy' in ctx.get('guides', {}):
             out.append(_rel_guide(ctx, 'buy'))
