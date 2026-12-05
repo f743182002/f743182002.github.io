@@ -1718,8 +1718,7 @@ def owner_line_btn(name=''):
     url = 'https://line.me/R/oaMessage/%40banqiao.asheng/?' + _q(('行情 ' + name).strip() if name else '行情 ', safe='')
     return ('<p class="sa-owner"><a class="sa-owner-btn" href="' + html.escape(url, quote=True) + '" target="_blank" rel="noopener" '
             'style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none">'
-            '我是屋主，幫我整理成交紀錄</a><br><small>按了會打開官方 LINE，訊息已經打好，按送出就好；我整理' + (html.escape(name) if name else '你家附近') +
-            '實價登錄的成交紀錄給你參考。網站不留任何資料。</small></p>')
+            '我是屋主，幫我整理成交紀錄</a></p>')  # 12/05 15:52 林津陞「小字拿掉，可以上線」
 
 
 def article_text(block):
