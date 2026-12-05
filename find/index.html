@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>點一點找房｜板橋阿陞聊房</title>
+<meta name="description" content="點一點選區域、類型、房數和預算，用 LINE 送出，收到全國不動產板橋加盟店受委託銷售、符合條件的物件。">
+<meta name="robots" content="noindex">
+<style>
+/* 2026-12-05 找房點選頁（本機草稿，未上線）。顏色照網站 2026-12-01 配色：莓果紫 #7C3AED、暖白底、LINE 綠 */
+:root{--brand:#7C3AED;--brand-ink:#5B21B6;--brand-bg:#EFE9FD;--brand-line:#D9CCFA;--bg:#F8F7FB;--card:#fff;--line:#E4E2EA;
+  --ink:#1B1E22;--title:#0F2233;--muted:#4F5359;--line-green:#06893E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+header a.brand{color:var(--title);font-weight:800;font-size:18px;text-decoration:none}
+.disc-bar{font-size:12px;color:var(--muted);background:#F1EFF6;border-bottom:1px solid var(--line);padding:4px 0;line-height:1.5}
+h1{font-size:24px;line-height:1.35;color:var(--title);margin:20px 0 6px}
+.lead{color:var(--muted);margin:0 0 8px}
+fieldset{border:0;margin:0;padding:16px 0 4px;border-top:1px solid var(--line)}
+fieldset:first-of-type{border-top:0}
+legend{float:left;width:100%;font-weight:800;color:var(--title);font-size:17px;padding:0;margin:0 0 8px}
+.opts{clear:both}
+legend small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  min-height:44px;padding:0 16px;font:inherit;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  -webkit-tap-highlight-color:transparent}
+.opt::before{content:"";width:0;transition:width .1s}
+.opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.opt[aria-pressed="true"]::before{content:"✓";width:auto}
+.opt:focus-visible{outline:3px solid var(--brand-line);outline-offset:2px}
+.other-in{display:none;margin-top:10px}
+.other-in.on{display:block}
+.other-in input{width:100%;min-height:44px;border:1.5px solid var(--brand-line);border-radius:12px;padding:0 12px;font:inherit}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{min-height:48px;display:flex;align-items:center;font-weight:800;color:var(--brand-ink);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;font-size:20px}
+details[open] summary::after{content:"－"}
+details fieldset:first-of-type{border-top:0;padding-top:4px}
+footer{margin-top:24px;padding:20px 0 calc(170px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer b{color:var(--title)}
+footer a{color:var(--title)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--brand-line);
+  box-shadow:0 -4px 16px rgba(15,34,51,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:10}
+.bar .say{font-size:13px;color:var(--muted);margin:0 0 8px;line-height:1.5;word-break:break-all}
+.bar .say b{color:var(--title);font-weight:600}
+.send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;background:var(--line-green);
+  color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+.send[aria-disabled="true"]{background:#B9BDC3;pointer-events:none}
+.hint{font-size:13px;color:var(--brand-ink);margin:6px 0 0;min-height:1.2em}
+details.sub{border-top:0;padding:0;margin-top:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+details.sub>summary{min-height:48px;padding:0 14px;font-weight:700;color:var(--title)}
+details.sub>summary .cnt{color:var(--brand-ink);font-weight:700;margin-left:4px}
+details.sub>.opts,#areaRest{padding:0 12px 12px}
+#areaRest>.opts{padding:0}
+.row-t{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 8px}
+.budget .row-t:first-of-type{margin-top:0}
+.budget .row-t,#mrtLines,#areaTop{clear:both}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://banqiaoasheng.com/">板橋阿陞聊房</a></div></header>
+<div class="disc-bar"><div class="wrap">全國不動產板橋加盟店｜經紀業 非凡不動產有限公司｜經紀人 謝政峯（99）北縣字第002181號｜營業員 林津陞（99）登字第148103號</div></div>
+<main class="wrap">
+  <h1>點一點，30 秒找房</h1>
+  <p class="lead">不用打字。選好按最下面「用 LINE 送出」，會在 LINE 收到符合的物件。</p>
+
+  <fieldset data-key="area" data-multi="1"><legend>區域<small>可複選</small></legend>
+    <div class="opts" id="areaTop"></div>
+    <details class="sub" id="areaMore"><summary>更多區域<span class="cnt"></span></summary><div id="areaRest"></div></details>
+  </fieldset>
+
+  <fieldset data-key="type" data-multi="1"><legend>類型<small>可複選</small></legend><div class="opts">
+    <button type="button" class="opt" data-v="電梯大樓">電梯大樓</button><button type="button" class="opt" data-v="公寓">公寓</button>
+    <button type="button" class="opt" data-v="透天">透天</button><button type="button" class="opt" data-v="套房">套房</button>
+    <button type="button" class="opt" data-v="店面">店面</button>
+  </div></fieldset>
+
+  <fieldset data-key="room"><legend>房數</legend><div class="opts">
+    <button type="button" class="opt" data-v="">不限</button><button type="button" class="opt" data-v="1房">1 房</button>
+    <button type="button" class="opt" data-v="2房">2 房</button><button type="button" class="opt" data-v="3房">3 房</button>
+    <button type="button" class="opt" data-v="4房以上">4 房以上</button>
+  </div></fieldset>
+
+  <fieldset data-key="bath"><legend>衛浴</legend><div class="opts">
+    <button type="button" class="opt" data-v="">不限</button><button type="button" class="opt" data-v="2衛以上">2 衛以上</button>
+  </div></fieldset>
+
+  <fieldset class="budget"><legend>預算<small>上下限都可以不選</small></legend>
+    <div class="row-t">最低</div><div class="opts" id="budLo" data-key="lo"></div>
+    <div class="row-t">最高</div><div class="opts" id="budHi" data-key="hi"></div>
+  </fieldset>
+
+  <fieldset data-key="park"><legend>車位</legend><div class="opts">
+    <button type="button" class="opt" data-v="">不限</button><button type="button" class="opt" data-v="要車位">要車位</button>
+    <button type="button" class="opt" data-v="要平面車位">要平面車位</button>
+  </div></fieldset>
+
+  <fieldset data-key="mrt" data-multi="1" data-max="3"><legend>靠近哪一站<small>最多選 3 站，可跨線</small></legend>
+    <div id="mrtLines"></div>
+  </fieldset>
+
+  <details id="more"><summary>更多條件（屋齡、不要頂樓）</summary>
+    <fieldset data-key="age"><legend>屋齡</legend><div class="opts">
+      <button type="button" class="opt" data-v="">不限</button><button type="button" class="opt" data-v="屋齡 10 年內">10 年內</button>
+      <button type="button" class="opt" data-v="屋齡 20 年內">20 年內</button><button type="button" class="opt" data-v="屋齡 30 年內">30 年內</button>
+    </div></fieldset>
+    <fieldset data-key="flag" data-multi="1"><legend>其他<small>可複選</small></legend><div class="opts">
+      <button type="button" class="opt" data-v="不要頂樓">不要頂樓</button><button type="button" class="opt" data-v="不要機械車位">不要機械車位</button>
+    </div></fieldset>
+  </details>
+
+  <footer>
+    <b>☆預約看屋請聯絡：林津陞 <a href="tel:0925635678">0925-635-678</a></b><br>
+    官方 LINE：<a href="https://line.me/R/ti/p/%40banqiao.asheng" target="_blank" rel="noopener">@banqiao.asheng</a><br>
+    <p>提供的是全國不動產板橋加盟店受委託銷售的物件，實際內容以現場與權狀為準。</p>
+    全國不動產板橋加盟店<br>經紀業｜非凡不動產有限公司<br>經紀人｜謝政峯（99）北縣字第002181號<br>營業員｜林津陞（99）登字第148103號
+  </footer>
+</main>
+
+<div class="bar" role="region" aria-label="送出"><div class="wrap">
+  <p class="say" id="say" aria-live="polite">還沒選條件</p>
+  <a class="send" id="send" href="#" aria-disabled="true" target="_blank" rel="noopener">用 LINE 送出</a>
+  <p class="hint" id="hint">先選區域或類型</p>
+</div></div>
+
+<!-- 選項資料：由 套用選項資料.py 從 選項資料.json（桌機出）轉出。只有區名、站名、排序，不含間數。 -->
+<script type="application/json" id="optData">
+{"_note":"由 套用選項資料.py 從 選項資料.json（2026-12-05 15:40）轉出，請勿手改","areas":[{"city":"新北市","name":"板橋區","rank":0},{"city":"新北市","name":"土城區","rank":1},{"city":"新北市","name":"中和區","rank":2},{"city":"新北市","name":"新莊區","rank":3},{"city":"新北市","name":"三重區","rank":4},{"city":"新北市","name":"樹林區","rank":5},{"city":"桃園市","name":"桃園區","rank":6},{"city":"新北市","name":"淡水區","rank":7},{"city":"新北市","name":"蘆洲區","rank":8},{"city":"台北市","name":"大安區","rank":9},{"city":"新北市","name":"新店區","rank":10},{"city":"台北市","name":"中山區","rank":11},{"city":"台北市","name":"萬華區","rank":12},{"city":"桃園市","name":"龜山區","rank":13},{"city":"新北市","name":"汐止區","rank":14},{"city":"新北市","name":"林口區","rank":15},{"city":"桃園市","name":"八德區","rank":16},{"city":"台北市","name":"大同區","rank":17},{"city":"新北市","name":"三峽區","rank":18},{"city":"桃園市","name":"中壢區","rank":19},{"city":"新北市","name":"泰山區","rank":20},{"city":"新北市","name":"永和區","rank":21},{"city":"台北市","name":"士林區","rank":22},{"city":"台北市","name":"信義區","rank":23},{"city":"桃園市","name":"蘆竹區","rank":24},{"city":"台北市","name":"文山區","rank":25},{"city":"台北市","name":"內湖區","rank":26},{"city":"桃園市","name":"龍潭區","rank":27},{"city":"新北市","name":"五股區","rank":28},{"city":"新北市","name":"鶯歌區","rank":29},{"city":"台北市","name":"中正區","rank":30},{"city":"宜蘭縣","name":"礁溪鄉","rank":31},{"city":"桃園市","name":"觀音區","rank":32},{"city":"台北市","name":"北投區","rank":33},{"city":"桃園市","name":"平鎮區","rank":34},{"city":"桃園市","name":"楊梅區","rank":35},{"city":"桃園市","name":"大溪區","rank":36},{"city":"宜蘭縣","name":"五結鄉","rank":37},{"city":"台北市","name":"松山區","rank":38},{"city":"台中市","name":"大里區","rank":39},{"city":"宜蘭縣","name":"宜蘭市","rank":40},{"city":"台中市","name":"烏日區","rank":41},{"city":"基隆市","name":"暖暖區","rank":42},{"city":"新北市","name":"八里區","rank":43},{"city":"台中市","name":"豐原區","rank":44},{"city":"苗栗縣","name":"頭份市","rank":45},{"city":"台中市","name":"梧棲區","rank":46},{"city":"台中市","name":"新社區","rank":47},{"city":"台南市","name":"仁德區","rank":48},{"city":"花蓮縣","name":"新城鄉","rank":49},{"city":"苗栗縣","name":"造橋鄉","rank":50},{"city":"新北市","name":"深坑區","rank":51},{"city":"新北市","name":"三芝區","rank":52},{"city":"基隆市","name":"安樂區","rank":53},{"city":"嘉義縣","name":"朴子市","rank":54},{"city":"台中市","name":"西屯區","rank":55},{"city":"台北市","name":"南港區","rank":56},{"city":"新竹縣","name":"新埔鎮","rank":57}],"cities":["新北市","台北市","桃園市","宜蘭縣","台中市","基隆市","苗栗縣","台南市","花蓮縣","嘉義縣","新竹縣"],"mrt":[{"line":"板南線","stations":["頂埔","永寧","土城","海山","亞東醫院","府中","板橋","新埔","江子翠","龍山寺","西門","台北車站","善導寺","忠孝新生","忠孝復興","忠孝敦化","國父紀念館"]},{"line":"環狀線","stations":["板橋","景安","頭前庄","大坪林","十四張","秀朗橋","景平","中和","橋和","中原","板新","新埔民生","幸福","新北產業園區"]},{"line":"中和新蘆線","stations":["忠孝新生","南勢角","景安","永安市場","頂溪","古亭","東門","松江南京","行天宮","中山國小","民權西路","大橋頭","台北橋","菜寮","三重","先嗇宮","頭前庄","新莊","輔大","丹鳳","迴龍","三重國小","三和國中","徐匯中學","三民高中","蘆洲"]},{"line":"松山新店線","stations":["西門","古亭","松江南京","大坪林","新店","新店區公所","七張","小碧潭","景美","萬隆","公館","台電大樓","中正紀念堂","小南門","北門","中山","南京復興","台北小巨蛋"]},{"line":"淡水信義線","stations":["台北車站","東門","民權西路","中正紀念堂","中山","台大醫院","大安森林公園","大安","信義安和","雙連","圓山","劍潭","士林"]},{"line":"文湖線","stations":["忠孝復興","南京復興","大安","辛亥","萬芳醫院","麟光","六張犁","科技大樓","中山國中","松山機場","大直","劍南路"]},{"line":"機場捷運","stations":["台北車站","三重","新北產業園區","新莊副都心","泰山","泰山貴和"]},{"line":"安坑輕軌","stations":["十四張","新和國小","陽光運動公園","安康","景文科大","耕莘安康院區","台北小城","玫瑰中國城"]}],"budget":[800,1000,1200,1500,1800,2000,2500,3000,4000,5000],"openLine":"板南線","topAreas":8}
+</script>
+<script>
+(function(){
+  // 條件句要跟桌機找房程式（程式備份/自家查詢台_20261113/line_find.py）對得上：頓號分隔同類、全形分號分隔不同條件，沒選的不出現
+  var D = JSON.parse(document.getElementById('optData').textContent);
+  var LINE = 'https://line.me/R/oaMessage/%40banqiao.asheng/?';
+  var MAXMRT = 3;
+  function btn(v, label){ var b=document.createElement('button'); b.type='button'; b.className='opt'; b.dataset.v=v; b.textContent=label; return b; }
+  function short(n){ return n.replace(/區$/, ''); }
+  // 站名送出的寫法：「站名＋站附近」，跟桌機 tests_picker.py 一樣
+  function stationText(n){ return /車站$/.test(n) ? n + '附近' : n + '站附近'; }
+
+  // 區域：間數最多的幾個攤開，其餘收在「更多區域」照縣市分組；畫面不顯示間數
+  var areas = D.areas.slice().sort(function(a,b){ return a.rank - b.rank; });
+  var topN = D.topAreas || 8, top = areas.slice(0, topN), rest = areas.slice(topN);
+  // 送出只寫區名（桌機 tests_picker.py 也是這樣測；帶「台北市」會被當成整個台北市）
+  var areaVal = function(a){ return a.name; };
+  top.forEach(function(a){ document.getElementById('areaTop').appendChild(btn(areaVal(a), short(a.name))); });
+  var byCity = {}; rest.forEach(function(a){ (byCity[a.city] = byCity[a.city] || []).push(a); });
+  (D.cities || Object.keys(byCity)).filter(function(c){ return byCity[c]; }).forEach(function(c){
+    var h=document.createElement('div'); h.className='row-t'; h.textContent=c; document.getElementById('areaRest').appendChild(h);
+    var box=document.createElement('div'); box.className='opts';
+    byCity[c].forEach(function(a){ box.appendChild(btn(areaVal(a), short(a.name))); });
+    document.getElementById('areaRest').appendChild(box);
+  });
+  if (!rest.length) document.getElementById('areaMore').style.display='none';
+
+  // 捷運站：照路線分組，每條線可收合；轉乘站在兩條線都有，按哪一顆都算同一站
+  D.mrt.forEach(function(L){
+    var d=document.createElement('details'); d.className='sub'; if (L.line === D.openLine) d.open = true;
+    var sm=document.createElement('summary'); sm.innerHTML='<span></span><span class="cnt"></span>'; sm.firstChild.textContent=L.line; d.appendChild(sm);
+    var box=document.createElement('div'); box.className='opts';
+    L.stations.forEach(function(n){ box.appendChild(btn(stationText(n), n)); });
+    d.appendChild(box); document.getElementById('mrtLines').appendChild(d);
+  });
+
+  // 預算：最低、最高兩排，各選一顆或不限；最高多一顆「5000 萬以上」
+  var lo=document.getElementById('budLo'), hi=document.getElementById('budHi');
+  lo.appendChild(btn('', '不限')); hi.appendChild(btn('', '不限'));
+  D.budget.forEach(function(n){ lo.appendChild(btn(String(n), n + ' 萬')); hi.appendChild(btn(String(n), n + ' 萬')); });
+  var maxB = D.budget[D.budget.length-1];
+  hi.appendChild(btn('up', maxB + ' 萬以上'));
+
+  var sets = {}, notice = '';
+  function press(scope, v, on){ scope.querySelectorAll('.opt').forEach(function(x){ if (x.dataset.v === v) x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+  function single(scope, v){ scope.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.v === v ? 'true' : 'false'); }); }
+  document.querySelectorAll('[data-key]').forEach(function(fs){
+    var key = fs.dataset.key, multi = fs.dataset.multi === '1', max = +fs.dataset.max || 0;
+    sets[key] = [];
+    fs.querySelectorAll('.opt').forEach(function(b){
+      b.setAttribute('aria-pressed', (!multi && b.dataset.v === '') ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        var v = b.dataset.v; notice = '';
+        if (multi) {
+          var on = sets[key].indexOf(v) < 0;
+          if (on && max && sets[key].length >= max) { notice = '捷運站最多選 ' + max + ' 站，先取消一站再選'; update(); return; }
+          sets[key] = on ? sets[key].concat([v]) : sets[key].filter(function(x){ return x !== v; });
+          press(fs, v, on);
+        } else {
+          sets[key] = v ? [v] : [];
+          single(fs, v);
+          // 最低不能高過最高：選了衝突的那一排，另一排自動回到不限
+          if (key === 'lo' || key === 'hi') {
+            var L = sets.lo[0] ? +sets.lo[0] : 0, H = sets.hi[0] ? (sets.hi[0] === 'up' ? Infinity : +sets.hi[0]) : 0;
+            if (L && H && (H === Infinity ? L > maxB : L >= H)) {
+              var other = key === 'lo' ? 'hi' : 'lo';
+              sets[other] = []; single(document.querySelector('[data-key="'+other+'"]'), '');
+              notice = '最低要比最高少，另一排已改回不限';
+            }
+          }
+        }
+        update();
+      });
+    });
+  });
+
+  function budgetText(){
+    var L = sets.lo[0] ? +sets.lo[0] : 0, Hs = sets.hi[0] || '';
+    if (Hs === 'up') return '預算 ' + (L || maxB) + ' 萬以上';
+    var H = Hs ? +Hs : 0;
+    if (L && H) return '預算 ' + L + '～' + H + ' 萬';
+    if (H) return '預算 ' + H + ' 萬以內';
+    if (L) return '預算 ' + L + ' 萬以上';
+    return '';
+  }
+  function sentence(){
+    var parts = [];
+    if (sets.area.length) parts.push('區域 ' + sets.area.join('、'));
+    if (sets.type.length) parts.push('類型 ' + sets.type.join('、'));
+    sets.room.concat(sets.bath).forEach(function(x){ parts.push(x); });
+    var bt = budgetText(); if (bt) parts.push(bt);
+    sets.park.concat(sets.mrt, sets.age, sets.flag).forEach(function(x){ parts.push(x); });
+    return parts.length ? '找房：' + parts.join('；') : '';
+  }
+  function countIn(el, key){ var n=0; el.querySelectorAll('.opt[aria-pressed="true"]').forEach(function(){ n++; }); return n; }
+  function update(){
+    var s = sentence();
+    var ok = sets.area.length > 0 || sets.type.length > 0;
+    var say = document.getElementById('say'), send = document.getElementById('send'), hint = document.getElementById('hint');
+    say.innerHTML = s ? '會送出：<b></b>' : '還沒選條件';
+    if (s) say.querySelector('b').textContent = s;
+    send.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    send.href = ok ? LINE + encodeURIComponent(s) : '#';
+    var n = [sets.area.length, sets.type.length, sets.room.length, (sets.lo.length || sets.hi.length), sets.age.length].filter(Boolean).length;
+    hint.textContent = notice || (!ok ? '還缺：區域或類型（至少選一項）' : (n < 2 ? '再選房數或預算，配到的物件會更準' : ''));
+    // 收起來的區塊也看得到選了幾個
+    document.querySelectorAll('details.sub').forEach(function(d){
+      var c = d.querySelector('.opts') ? d.querySelectorAll('.opt[aria-pressed="true"]').length : 0;
+      d.querySelector('.cnt').textContent = c ? '（已選 ' + c + '）' : '';
+    });
+  }
+  document.getElementById('send').addEventListener('click', function(e){
+    if (this.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
+  // 下方條件句完整顯示時 bar 會變高，頁尾留白跟著調，內容不被蓋住
+  var barEl=document.querySelector(".bar"), footEl=document.querySelector("footer");
+  function padFoot(){ if(barEl&&footEl) footEl.style.paddingBottom=(barEl.offsetHeight+24)+"px"; }
+  if(window.ResizeObserver&&barEl) new ResizeObserver(padFoot).observe(barEl);
+  window.addEventListener("resize",padFoot); padFoot();
+  window.__sentence = sentence;  // 截圖與測試用
+  update();
+})();
+</script>
+</body>
+</html>
