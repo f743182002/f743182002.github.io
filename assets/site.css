@@ -101,6 +101,7 @@ html body .disc-bar{background:#F1F0F5;color:#3A3F45;border-bottom-color:#E4E2EA
 .site-foot{border-top-color:#E4E2EA}
 html body .site-foot::before{background:#0F2233;height:2px}
 .site-foot .disc-full,.site-foot .fine,.site-foot .copy{color:#4F5359}
+.site-foot .addr{margin-top:2px;font-size:12px;line-height:1.6;color:#6B7078}  /* 店址小字：Meta 商家驗證用，林津陞 2026-12-05「三項都做」「店址可以做小一點吧」 */
 .dock2{border-top-color:#E4E2EA}
 html body .dock2 .d-tel{color:#0F2233;border-color:#0F2233}
 /* 自動產生的文章頁（買房／賣房指南、區域頁、比較頁、房屋知識）：只換框線與點綴色 */
