@@ -1710,21 +1710,27 @@ def article_html(a):
             + '\n'.join(x for x in out if x) + '\n</div></article>\n<!-- ARTICLE:END -->\n')
 
 
+# 12/06 林津陞「3.好」（回答 Claude 問的第 3 項：網站屋主按鈕要不要放寬「行情」檢查、改回「我是屋主，想知道我家行情」）：
+# 只放行這一句按鈕字，文章其他地方的「行情」照樣由 MONEY 擋（article_text 掃描前先拿掉這句）。
+OWNER_BTN_TEXT = '我是屋主，想知道我家行情'
+
+
 def owner_line_btn(name=''):
     """2026-12-05 屋主「查自家行情」入口（雲端轉達林津陞「這三個想法都不錯」，交辦 19 第三節）：
-    按了打開官方 LINE、訊息框帶好「行情 社區名」，屋主自己按送出；網站不放表單、不存個資。不用「估價」；看得到的字也不寫「行情」（文章法遵檢查 MONEY 會擋），寫「成交紀錄」，LINE 訊息仍帶「行情 社區名」讓 webhook 認得。
+    按了打開官方 LINE、訊息框帶好「行情 社區名」，屋主自己按送出；網站不放表單、不存個資。不用「估價」。LINE 訊息帶「行情 社區名」讓 webhook 認得。
+    按鈕字 12/05 原本寫「幫我整理成交紀錄」避開 MONEY 檢查，12/06 林津陞同意放寬，改回 OWNER_BTN_TEXT。
     官方 LINE 收到「行情」開頭的訊息由 line_webhook 回覆並記進客戶管理中心。"""
     from urllib.parse import quote as _q
     url = 'https://line.me/R/oaMessage/%40banqiao.asheng/?' + _q(('行情 ' + name).strip() if name else '行情 ', safe='')
     return ('<p class="sa-owner"><a class="sa-owner-btn" href="' + html.escape(url, quote=True) + '" target="_blank" rel="noopener" '
             'style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none">'
-            '我是屋主，幫我整理成交紀錄</a></p>')  # 12/05 15:52 林津陞「小字拿掉，可以上線」
+            + html.escape(OWNER_BTN_TEXT) + '</a></p>')  # 12/05 15:52 林津陞「小字拿掉，可以上線」
 
 
 def article_text(block):
     """文章的純文字（法遵掃描用）：去掉 style 與標籤。"""
     s = re.sub(r'<style[^>]*>.*?</style>', ' ', block, flags=re.S)
-    return html.unescape(re.sub(r'<[^>]+>', ' ', s))
+    return html.unescape(re.sub(r'<[^>]+>', ' ', s)).replace(OWNER_BTN_TEXT, ' ')  # 屋主按鈕字放行（12/06）
 
 
 def article_problems(block):
