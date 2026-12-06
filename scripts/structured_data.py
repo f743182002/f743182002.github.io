@@ -1501,6 +1501,10 @@ def finish_article(a, kw, place, where_short, station, town=''):
         a['title'] = str(kw['title']).strip()
     a['h1'] = question_h1(disp, place, labels)
     a['desc'] = question_desc(disp, where_short, station, labels)
+    # 2026-12-06 林津陞「４．好」（雲端轉達，問題：網站三項要不要上線，含 5 頁標題描述選全改或只改標題；未指定→照草稿全改）：
+    # keywords.json 可指定單一社區的 desc，比照 title；照樣過 clean()（禁用詞、金額、屋齡整句刪）
+    if (kw or {}).get('desc'):
+        a['desc'] = clean(str(kw['desc']).strip()) or a['desc']
     a['qa'] = [(s['q'], s['lead']) for s in a['sections']]
     return a
 
