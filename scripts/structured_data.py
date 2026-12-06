@@ -312,6 +312,9 @@ def agent_nodes():
                          'hasCredential': {'@type': 'EducationalOccupationalCredential', 'name': '不動產經紀人證書',
                                            'identifier': '（99）北縣字第002181號'}}},
         'employee': {'@id': PERSON_ID},
+        # 2026-12-07 店址，跟經濟部登記、Meta 商家驗證寫法一致（林津陞 12/07「要店址才能被mate企業認証 先過這關」）；店電話照舊不放
+        'address': {'@type': 'PostalAddress', 'streetAddress': '文化路2段37號', 'addressLocality': '板橋區',
+                    'addressRegion': '新北市', 'postalCode': '220', 'addressCountry': 'TW'},
         'hasMap': GBP_MAP,
         # 看屋請先預約；營業時間與 Google 商家檔案一致（每天 09:00–22:00）
         'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
