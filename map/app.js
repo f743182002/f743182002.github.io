@@ -33,8 +33,8 @@
   var map=L.map('map',{maxZoom:19,scrollWheelZoom:true,dragging:!mobile,tap:false,zoomControl:false}).setView([25.021,121.470],15);
   L.control.zoom({position:'bottomright'}).addTo(map);window._map=map;
   /* 江翠北側重劃區範圍：預設關閉，勾了才載入 */
-  (function(){var layer=null,box=L.control({position:'topright'});
-    box.onAdd=function(){var d=L.DomUtil.create('div','redev');d.innerHTML='<label><input type="checkbox"> 重劃區範圍</label><div class="redev-note" hidden>江翠北側重劃區（江翠綠能水岸特區）<br>資料來源：新北市政府地政局圖層（2026-11-18 取得之轉存檔），以主管機關公告為準</div>';
+  (function(){var layer=null,box=L.control({position:'bottomleft'});
+    box.onAdd=function(){var d=L.DomUtil.create('div','redev');d.innerHTML='<label><input type="checkbox"> 重劃區範圍</label><div class="redev-note" hidden>江翠北側重劃區（江翠綠能水岸特區）<br>資料來源：新北市政府地政局圖層（2026-11-18 取得之轉存檔），以主管機關公告為準<br>單元名稱依地政局公告；本站生活圈分區另有分法</div>';
       L.DomEvent.disableClickPropagation(d);var c=d.querySelector('input'),note=d.querySelector('.redev-note');
       c.onchange=function(){note.hidden=!c.checked;if(!c.checked){if(layer)map.removeLayer(layer);return}
         if(layer){layer.addTo(map);return}c.disabled=true;
