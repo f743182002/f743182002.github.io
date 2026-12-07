@@ -118,4 +118,6 @@ body.sheet-open #sa-theme-btn,body.fs-open #sa-theme-btn{display:none!important}
 .redev{background:#fff;border:1px solid #D9CCFA;border-radius:10px;padding:8px 10px;font-size:14px;max-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .redev label{display:flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
 .redev-note{font-size:11px;line-height:1.5;color:#555;margin-top:4px}
+.redev-note summary{cursor:pointer;min-height:24px;color:#5B21B6}
+@media (min-width:861px){.leaflet-top .leaflet-control.redev{margin-top:60px}}
 .redev-lbl{background:#fff;border:1px solid #7C3AED;color:#5B21B6;font-weight:700;padding:1px 6px}
