@@ -32,6 +32,18 @@
   var mobile=L.Browser.mobile;
   var map=L.map('map',{maxZoom:19,scrollWheelZoom:true,dragging:!mobile,tap:false,zoomControl:false}).setView([25.021,121.470],15);
   L.control.zoom({position:'bottomright'}).addTo(map);window._map=map;
+  /* 江翠北側重劃區範圍：預設關閉，勾了才載入 */
+  (function(){var layer=null,box=L.control({position:'topright'});
+    box.onAdd=function(){var d=L.DomUtil.create('div','redev');d.innerHTML='<label><input type="checkbox"> 重劃區範圍</label><div class="redev-note" hidden>江翠北側重劃區（江翠綠能水岸特區）<br>資料來源：新北市政府地政局圖層（2026-11-18 取得之轉存檔），以主管機關公告為準</div>';
+      L.DomEvent.disableClickPropagation(d);var c=d.querySelector('input'),note=d.querySelector('.redev-note');
+      c.onchange=function(){note.hidden=!c.checked;if(!c.checked){if(layer)map.removeLayer(layer);return}
+        if(layer){layer.addTo(map);return}c.disabled=true;
+        fetch('redev.geojson?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(g){
+          layer=L.geoJSON(g,{interactive:false,style:{color:'#7C3AED',weight:2,fillColor:'#7C3AED',fillOpacity:.1},
+            onEachFeature:function(f,l){l.bindTooltip(f.properties.unit+' 單元',{permanent:true,direction:'center',className:'redev-lbl'})}}).addTo(map);
+          map.fitBounds(layer.getBounds());c.disabled=false
+        }).catch(function(){c.checked=false;c.disabled=false;note.hidden=false;note.textContent='範圍資料載入失敗，請稍後再試'})};
+      return d};box.addTo(map)})();
   if(PLAN===2&&L.maplibreGL){
     // OpenFreeMap Positron（向量底圖，免金鑰、可商用；署名見右下角）。地名改用中文 name 欄位。
     var gl=L.maplibreGL({style:'https://tiles.openfreemap.org/styles/positron',attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> 資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a>'}).addTo(map);
