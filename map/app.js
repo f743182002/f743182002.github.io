@@ -34,11 +34,11 @@
   L.control.zoom({position:'bottomright'}).addTo(map);window._map=map;
   /* 江翠北側重劃區範圍：預設關閉，勾了才載入 */
   (function(){var layer=null,box=L.control({position:narrow()?'topright':'bottomleft'});
-    box.onAdd=function(){var d=L.DomUtil.create('div','redev');d.innerHTML='<label><input type="checkbox"> 重劃區範圍</label><div class="redev-note" hidden>江翠北側重劃區（江翠綠能水岸特區）<br>資料來源：新北市政府地政局圖層（2026-11-18 取得之轉存檔），以主管機關公告為準<br>單元名稱依地政局公告；本站生活圈分區另有分法</div>';
+    box.onAdd=function(){var d=L.DomUtil.create('div','redev');d.innerHTML='<label><input type="checkbox"> 重劃區範圍</label><div class="redev-note" hidden>江翠北側重劃區（江翠綠能水岸特區）<br>資料來源：新北市政府地政局圖層（2026-11-18 取得之轉存檔），以主管機關公告為準<br>單元名稱依新北市細部計畫（發展單元 AB、C、D、E、F、G）</div>';
       L.DomEvent.disableClickPropagation(d);var c=d.querySelector('input'),note=d.querySelector('.redev-note');
       c.onchange=function(){note.hidden=!c.checked;if(!c.checked){if(layer)map.removeLayer(layer);return}
         if(layer){layer.addTo(map);return}c.disabled=true;
-        fetch('redev.geojson?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(g){
+        fetch('redev.geojson?v=2').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(g){
           layer=L.geoJSON(g,{interactive:false,style:{color:'#7C3AED',weight:2,fillColor:'#7C3AED',fillOpacity:.1},
             onEachFeature:function(f,l){l.bindTooltip(f.properties.unit+' 單元',{permanent:true,direction:'center',className:'redev-lbl'})}}).addTo(map);
           map.fitBounds(layer.getBounds());c.disabled=false
