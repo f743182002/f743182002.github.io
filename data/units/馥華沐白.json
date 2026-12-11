@@ -1,14 +1,24 @@
 {
  "source": "政府實價登錄（已排除特殊交易）",
  "period": "108S1～115S4",
- "published_through": "115/12/01",
- "cutoff": "截至 115/12/01 公布",
+ "published_through": "115/12/11",
+ "cutoff": "截至 115/12/11 公布",
  "scope": "新北市板橋區永翠路328～340號（雙號）",
  "floors": 20,
  "door_floors": {
+  "永翠路328號": 20,
   "永翠路330號": 20
  },
  "units": [
+  {
+   "addr": "永翠路328號",
+   "floor": 19,
+   "ym": "115/10",
+   "price": 58.6,
+   "parking": "included",
+   "use": "住家用",
+   "n": 1
+  },
   {
    "addr": "永翠路330號",
    "floor": 2,
