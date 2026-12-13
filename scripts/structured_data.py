@@ -1646,6 +1646,12 @@ def _li(rows):
     return ''.join(f'<li>{html.escape(a)}' + (f'：{html.escape(b)}' if b else '') + '</li>' for a, b in rows if a)
 
 
+def fix_dup_words(t):
+    """2026-12-13 林津陞「全站搜一次其他『捷運捷運』或類似重字，一起修」：社區名本身以「社區」結尾（千禧園社區）
+    再接「社區分析」會變成「千禧園社區社區分析」；寫檔前統一收成一個。"""
+    return t.replace('社區社區', '社區').replace('捷運捷運', '捷運')
+
+
 def article_html(a):
     """社區分析文章（純 HTML，不靠 JS）。a 由 deck_graph／simple_community_graph 準備，每段文字都已過 clean()。"""
     e = html.escape
@@ -1667,7 +1673,7 @@ def article_html(a):
         if x.get('body'):
             out.append(x['body'])
 
-    vids = [v for v in a['videos'] if re.fullmatch(r'[\w-]{11}', str(v.get('id') or ''))]
+    vids =[v for v in a['videos'] if re.fullmatch(r'[\w-]{11}', str(v.get('id') or ''))]
     if vids:
         out.append(f'<h2>{e(name)}社區分析影片</h2>')
         for v in vids:
@@ -3190,7 +3196,7 @@ def build_site(root, check=False):
         new = apply(text, key, graph, summary, ctx)
         if key == 'map':
             new = apply_map_links(new, ctx)
-        new = with_theme(new)
+        new = fix_dup_words(with_theme(new))
         if key.startswith('community/'):
             new = cover_title(new, ctx['decks'].get(key))
         m = ART_MARK.search(new)
@@ -3210,13 +3216,14 @@ def build_site(root, check=False):
             writes.append((f, new))
     for f, new, graph in hub_pages(root, ctx):  # 2026-12-05 社區總表、區域總表
         key = f.parent.name
+        new = fix_dup_words(new)
         problems += [f'{key}總表：{p}' for p in audit(graph, community=True) + audit(static_text(new), community=True)]
         problems += [f'{key}總表：靜態文字含屋齡數字「{s}」' for s in static_age_problems(new)]
         old = f.read_text(encoding='utf-8') if f.exists() else ''
         if new != old:
             changed.append(key + '/')
             writes.append((f, new))
-    llms = llms_txt(ctx, descs)
+    llms = fix_dup_words(llms_txt(ctx, descs))
     # 2026-11-21 社區分析單價放行：llms.txt 裡社區頁、區域頁那幾行照社區規則，其他（指南、物件簡報）照舊全擋
     loose = [ln for ln in llms.splitlines() if '/community/' in ln or '/area/' in ln or '/compare/' in ln]
     strict = [ln for ln in llms.splitlines() if ln not in loose]

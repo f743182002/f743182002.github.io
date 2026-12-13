@@ -94,7 +94,9 @@ def build_index(decks):
     for k in sorted_keys(decks):
         if k.startswith("community/"):
             # 2026-11-11 錨文字帶「社區名＋社區分析」（Google 從首頁連到社區頁時讀得到）
-            groups["community"].append(card(k, decks[k], "看" + esc(decks[k].get("name")) + "社區分析"))
+            # 2026-12-13 社區名本身以「社區」結尾（千禧園社區）時不再疊成「社區社區分析」
+            nm = decks[k].get("name") or ""
+            groups["community"].append(card(k, decks[k], "看" + esc(nm) + ("分析" if nm.endswith("社區") else "社區分析")))
         else:
             groups["listing"].append(card(k, decks[k], "看物件簡報"))
 
