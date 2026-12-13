@@ -717,7 +717,8 @@ def simple_community_graph(key, text, ctx):
     finish_article(art, ctx.get('keywords', {}).get(name), town + road,
                    f'位於{county}{district}{road}' + (f'，{built}' if built and not re.search(r'\d', built)
                                                      else (f'，{built}完工' if built else '')) + '。',
-                   f'捷運{mrt}。' if mrt else '', town=town)
+                   # 2026-12-13 林津陞「修」：舊版頁合併後 mrt 已帶「捷運」，不再重複加（新濠一滙曾出現「捷運捷運江子翠站」）
+                   (('' if mrt.startswith('捷運') else '捷運') + f'{mrt}。') if mrt else '', town=town)
     title, h1, desc = art['title'], art['h1'], art['desc']
     page = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title, 'headline': h1, 'description': desc,
             'inLanguage': 'zh-Hant-TW', 'isPartOf': {'@id': WEBSITE_ID}, 'about': {'@id': place_id},
