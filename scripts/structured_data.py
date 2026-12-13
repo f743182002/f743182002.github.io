@@ -1264,6 +1264,8 @@ def article_sections(a):
         body = ''
         if a['buses']:
             body += '<p>最近的公車站：' + '；'.join(f'{e(n)}{e(t)}' for n, t in a['buses']) + '。</p>'
+        if a.get('walk_measure'):
+            body += f'<p class="sa-note">量法：{e(a["walk_measure"].rstrip("。"))}。</p>'
         body += f'<p class="sa-note">{e(a["walk_note"])}。</p>'
         secs['捷運'] = {'q': f'{name}到捷運站走路多久？', 'lead': clean(lead), 'body': body}
 
@@ -1446,8 +1448,9 @@ def save_keywords(root, name, fetched=None):
     data = json.loads(kf.read_text(encoding='utf-8')) if kf.exists() else {}
     old = data.get(name) or {}
     new = fetched if fetched is not None else fetch_keywords(name, bases=aliases_of(old, name) or None)
-    entry = {**({'alias': old['alias']} if old.get('alias') else {}),
-             **({'typos': old['typos']} if old.get('typos') else {}),
+    # 2026-12-13 重抓時保留人工欄位（title、desc、showing 等）：原本只留 alias／typos，
+    # 龍鳳雙星本機預覽發布時把林津陞的「實際帶看經驗」洗掉；12/06 五頁的標題說明重發布時也會被洗掉
+    entry = {**{k: v for k, v in old.items() if k not in ('queries', 'related', 'excluded', 'checked', 'source')},
              'queries': list(dict.fromkeys((old.get('queries') or []) + new['queries'])),
              'related': old.get('related') or [],
              'excluded': list(dict.fromkeys((old.get('excluded') or []) + new['excluded'])),
@@ -1494,6 +1497,8 @@ def finish_article(a, kw, place, where_short, station, town=''):
     a['keywords'] = [q for q in (kw or {}).get('queries') or [] if not NEGATIVE_WORDS.search(q)]
     a['alias'] = aliases_of(kw, a['name'])
     a['typos'] = [x for x in typos_of(kw, a['name']) if x not in a['alias']]
+    # 2026-12-13 林津陞「用地圖重量新埔民生站到社區大門，寫出量法」：人工重量的步行量法，寫在捷運那段（要在產生章節之前）
+    a['walk_measure'] = clean(str((kw or {}).get('walk_measure') or '').strip())
     a['sections'] = article_sections(a)
     # 標題不放「實價登錄」「完工年」：搜這兩個詞的人多半要看房價，文章不寫價格，放標題會答非所問（章節照留）
     labels = [TOPICS[s['topic']][0] for s in a['sections'] if s['topic'] in TOPICS and s['topic'] not in ('實價', '完工', '棟別')]
@@ -1509,6 +1514,9 @@ def finish_article(a, kw, place, where_short, station, town=''):
     # keywords.json 可指定單一社區的 desc，比照 title；照樣過 clean()（禁用詞、金額、屋齡整句刪）
     if (kw or {}).get('desc'):
         a['desc'] = clean(str(kw['desc']).strip()) or a['desc']
+    # 2026-12-13 林津陞「這個新建的實際帶看經驗 應該是每個社區都要有阿」：keywords.json 單一社區可放 showing
+    # （段落清單，只放他本人說過的帶看觀察）；照樣過 clean()；沒有就不顯示這一段
+    a['showing'] = [t for t in (clean(str(p).strip()) for p in ((kw or {}).get('showing') or [])) if t]
     a['qa'] = [(s['q'], s['lead']) for s in a['sections']]
     return a
 
@@ -1672,6 +1680,10 @@ def article_html(a):
         out.append(f'<p class="sa-lead">{e(x["lead"])}</p>')
         if x.get('body'):
             out.append(x['body'])
+    if a.get('showing'):  # 2026-12-13 實際帶看經驗：林津陞本人帶看時的觀察；沒有內容不顯示
+        out.append(f'<h2 id="showing">{e(name)}實際帶看經驗</h2>')
+        out += [f'<p>{e(p)}</p>' for p in a['showing']]
+        # 2026-12-13 副總：帶看經驗區只放老闆原話，不加提醒句
 
     vids =[v for v in a['videos'] if re.fullmatch(r'[\w-]{11}', str(v.get('id') or ''))]
     if vids:
