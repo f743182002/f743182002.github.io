@@ -12,6 +12,11 @@ User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: Applebot-Extended
+# Meta AI（含 Muse 模型）：2026-12-14 林津陞要求放行
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: meta-webindexer
+User-agent: FacebookBot
 Allow: /
 
 Sitemap: https://banqiaoasheng.com/sitemap.xml
