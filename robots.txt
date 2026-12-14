@@ -17,6 +17,12 @@ User-agent: meta-externalagent
 User-agent: meta-externalfetcher
 User-agent: meta-webindexer
 User-agent: FacebookBot
+# Grok（xAI）與 Bing（Copilot）：2026-12-14 林津陞要求放行
+User-agent: GrokBot
+User-agent: xAI-Bot
+User-agent: Grok-DeepSearch
+User-agent: Bingbot
+User-agent: BingPreview
 Allow: /
 
 Sitemap: https://banqiaoasheng.com/sitemap.xml
