@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "office": {
   "name": "全國不動產板橋加盟店",
   "lat": 25.02497,
@@ -2010,6 +2010,83 @@
    ],
    "deals": 11,
    "deck": "community/龍鳳雙星/"
+  },
+  {
+   "name": "昇陽天廈",
+   "area": "jiangzicui",
+   "road": "莊敬路",
+   "lat": 25.0273048,
+   "lon": 121.4728521,
+   "built": "民國87年4月",
+   "year": 87,
+   "floors": "地上25層／地下5層",
+   "units": "507戶・5棟",
+   "structure": "鋼筋混凝土造",
+   "mrt": "江子翠站 步行約5分鐘",
+   "school": "莒光國小・江翠國中",
+   "pros": [
+    "捷運江子翠站約5分鐘",
+    "買東西很近",
+    "學區國小約6分鐘"
+   ],
+   "cautions": [
+    "1到3樓是商場",
+    "附車位的成交不到一半"
+   ],
+   "deals": 34,
+   "deck": "community/昇陽天廈/",
+   "layouts": {
+    "source": "政府實價登錄（已排除特殊交易與大樓蓋好以前簽約的成交）",
+    "basis": "住宅用途；同一戶多次成交只計一次；依申報的建物現況格局（房數）與主建物面積",
+    "period": "108S1～115S4",
+    "published_through": "115/12/11",
+    "cutoff": "截至 115/12/11 公布",
+    "n": 81,
+    "rows": [
+     {
+      "rooms": 1,
+      "label": "1房",
+      "count": 15,
+      "main_ping": [
+       8.8,
+       17.0
+      ]
+     },
+     {
+      "rooms": 2,
+      "label": "2房",
+      "count": 21,
+      "main_ping": [
+       8.8,
+       19.9
+      ]
+     },
+     {
+      "rooms": 3,
+      "label": "3房",
+      "count": 35,
+      "main_ping": [
+       12.4,
+       25.7
+      ]
+     },
+     {
+      "rooms": "4+",
+      "label": "4房以上",
+      "count": 8,
+      "main_ping": [
+       15.0,
+       40.5
+      ]
+     },
+     {
+      "rooms": null,
+      "label": "其他",
+      "count": 2,
+      "main_ping": null
+     }
+    ]
+   }
   }
  ],
  "links": {
