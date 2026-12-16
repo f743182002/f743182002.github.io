@@ -180,7 +180,7 @@
     var list=document.getElementById('list'),first=true;
     function render(){
       var kw=q.value.trim();
-      var shown=items.filter(function(x){return pass(x)&&(!kw||x.c.name.indexOf(kw)>=0||(x.c.road||'').indexOf(kw)>=0||(x.a.name||'').indexOf(kw)>=0)});
+      var shown=items.filter(function(x){return pass(x)&&(!kw||x.c.name.indexOf(kw)>=0||(x.c.road||'').indexOf(kw)>=0||(x.a.name||'').indexOf(kw)>=0||(x.c.zone||'').indexOf(kw)>=0)});
       closeSheet();closeCard();select(null);
       items.forEach(function(x){x.vis=shown.indexOf(x)>=0});
       cluster.clearLayers();cluster.addLayers(shown.map(function(x){return x.m}));
@@ -207,7 +207,7 @@
         var li=document.createElement('li');li.setAttribute('data-i',x.i);
         var at=ageText(x.c.built),ageB=at?(/^待查/.test(at)?'屋齡待查':'屋齡 '+at):(x.age==='build'?'興建中':'');
         var mb=x.min!=null?'<span class="bd b-'+x.mrt+'">'+esc(mrtStation(x.c.mrt))+' 走 '+x.min+' 分</span>':'<span class="bd b-mna">捷運步行未標示</span>';
-        li.innerHTML='<button type="button" class="row"><span class="r-h"><b>'+esc(x.c.name)+'</b>'+(x.c.deck?'':'<span class="tag">簡報製作中</span>')+'</span><span class="r-s">'+esc(shortArea(x.a.name))+'・'+esc(x.c.road)+'</span><span class="r-b">'+mb+(ageB?'<span class="bd">'+esc(ageB)+'</span>':'')+(x.c.floors?'<span class="bd">'+esc(String(x.c.floors).replace(/／.*/,''))+'</span>':'')+'</span></button>';
+        li.innerHTML='<button type="button" class="row"><span class="r-h"><b>'+esc(x.c.name)+'</b>'+(x.c.deck?'':'<span class="tag">簡報製作中</span>')+'</span><span class="r-s">'+esc(x.c.zone||shortArea(x.a.name))+'・'+esc(x.c.road)+'</span><span class="r-b">'+mb+(ageB?'<span class="bd">'+esc(ageB)+'</span>':'')+(x.c.floors?'<span class="bd">'+esc(String(x.c.floors).replace(/／.*/,''))+'</span>':'')+'</span></button>';
         var row=li.firstChild;
         row.addEventListener('click',function(){
           map.setView(x.m.getLatLng(),Math.max(map.getZoom(),PLAN===1?17:16),{animate:false});
@@ -244,7 +244,7 @@
     }
     function cardHtml(x){
       var c=x.c,a=x.a,at=ageText(c.built),has=window.UNITS&&UNITS.indexOf(c.name)>=0;
-      var h='<div class="pop"><div class="p-k">'+esc(a.name)+'</div><h3>'+esc(c.name)+'</h3><div class="sub">新北市'+(/區/.test(c.road||'')?'':'板橋區')+esc(c.road)+'</div>';
+      var h='<div class="pop"><div class="p-k">'+esc(c.zone||a.name)+'</div><h3>'+esc(c.name)+'</h3><div class="sub">新北市'+(/區/.test(c.road||'')?'':'板橋區')+esc(c.road)+'</div>';
       h+='<div class="kpi">'+
         '<div><span>捷運步行</span><b>'+(x.min!=null?x.min+' <small>分鐘</small>':'—')+'</b><i>'+esc(mrtStation(c.mrt)||'未標示')+'</i></div>'+
         '<div><span>屋齡</span><b>'+(at&&!/^待查/.test(at)?esc(at.replace(' 年',''))+' <small>年</small>':(x.age==='build'?'<small>興建中</small>':'<small>待查證</small>'))+'</b><i>'+esc(c.built||'')+'完工</i></div>'+

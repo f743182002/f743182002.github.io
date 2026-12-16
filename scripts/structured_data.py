@@ -537,6 +537,8 @@ def deck_graph(key, text, ctx):
                       'description': '太陽位置以天文公式計算，周邊建物高度為估計，實際以現場為準'})
 
     area_name = (ctx['areas'].get((comm or {}).get('area')) or {}).get('name')
+    if (comm or {}).get('zone'):  # 2026-12-16 林津陞：重劃區要標到分區（麗寶丹麥琥珀＝江子翠重劃區D區）
+        area_name = comm['zone']
     contained = admin_area(county, district)
     if area_name:
         contained = {'@type': 'Place', 'name': area_name, 'description': '生活圈為板橋區約略分區，僅供參考',
@@ -670,6 +672,8 @@ def simple_community_graph(key, text, ctx):
     county, district, road = split_area(entry.get('area'))
     place_id = url + '#place'
     area_name = (ctx['areas'].get(comm.get('area')) or {}).get('name')
+    if comm.get('zone'):
+        area_name = comm['zone']
     contained = admin_area(county, district)
     if area_name:
         contained = {'@type': 'Place', 'name': area_name, 'description': '生活圈為板橋區約略分區，僅供參考',
