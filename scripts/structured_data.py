@@ -330,7 +330,9 @@ def agent_nodes():
                           'identifier': '（99）登字第148103號'},
         'knowsLanguage': 'zh-TW', 'sameAs': [YOUTUBE_CHANNEL] + SOCIAL,  # 2026-12-05：本人的 FB、IG、TikTok、Threads
     }
-    website = {'@type': 'WebSite', '@id': WEBSITE_ID, 'name': BRAND, 'url': SITE, 'inLanguage': 'zh-Hant-TW',
+    # 2026-12-17：Google 搜尋結果網站名稱仍顯示網域，加 alternateName 給 Google 備選（Google 網站名稱說明建議）
+    website = {'@type': 'WebSite', '@id': WEBSITE_ID, 'name': BRAND, 'alternateName': ['阿陞聊房', '板橋阿陞'],
+               'url': SITE, 'inLanguage': 'zh-Hant-TW',
                'publisher': {'@id': AGENT_ID}}
     return [website, agent, person]
 
