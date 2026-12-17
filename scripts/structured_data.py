@@ -1845,7 +1845,7 @@ def apply_map_links(text, ctx):
 
 
 GUIDE_LABEL = {'buy': '板橋買房指南', 'sell': '板橋賣房指南'}
-GUIDE_LINK = re.compile(r'\[([^\]\[]+)\]\((/[^)\s]*|https://(?:tax|loan)\.banqiaoasheng\.com/[^)\s]*|https://lvr\.land\.moi\.gov\.tw/[^)\s]*|https://law\.moj\.gov\.tw/[^)\s]*)\)')
+GUIDE_LINK = re.compile(r'\[([^\]\[]+)\]\((/[^)\s]*|https://(?:tax|loan)\.banqiaoasheng\.com/[^)\s]*|https://lvr\.land\.moi\.gov\.tw/[^)\s]*|https://law\.moj\.gov\.tw/[^)\s]*|https://www\.land\.ntpc\.gov\.tw/[^)\s]*|https://www\.liquid\.net\.tw/[^)\s]*)\)')  # 12/17 加地政局、土壤液化查詢
 # 指南不寫成交金額：數字＋萬／元／億、每坪、單價、總價、售價（「行情分析」「房價怎麼查」這類說法可以用）
 # 2026-12-17 林津陞「這個在我們的網站解除好了」：「開價」二字不再擋（數字金額照擋）
 GUIDE_MONEY = re.compile(r'\d[\d,.]*\s*(?:萬(?![字人次筆個])|元|億)|[一二三四五六七八九十百千兩]+萬(?![字人次筆個])|萬元|每坪|單價|總價|售價')
@@ -2270,6 +2270,10 @@ def area_guide(name, ctx):
                              '；看屋前先看各社區分析裡的「看屋要確認什麼」，到現場逐項確認。',
                      'body': [{'html': '<ul>' + ''.join(cons) + '</ul>'},
                               '買房的預算、流程和費用，可以先看[板橋買房指南](/buy/)；要賣房，可以看[板橋賣房指南](/sell/)。']})
+    # 2026-12-17 關鍵字：area_pages.json 的 extra_qa（官方出處的題目，例如重劃單元、土壤液化），放在「範圍」那題後面
+    pos = next((i + 1 for i, s in enumerate(secs) if s['q'].endswith('的範圍在哪？')), len(secs))
+    for x in reversed(cfg.get('extra_qa') or []):
+        secs.insert(pos, {'q': x['q'], 'lead': x['lead'], 'body': list(x.get('body') or [])})
     rows = [f'<li>{link(k, c)}' + (f'（{e(c.get("road") or "")}）' if c.get('road') else '') + '</li>' for k, c, _ in arts]
     # 2026-11-26 林津陞同意（樣張二）：標題、h1 可寫「{n}個社區」，數字由實際收錄的社區頁自動算，新增社區不會過時
     n = str(len(arts))
