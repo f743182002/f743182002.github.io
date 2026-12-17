@@ -3178,7 +3178,7 @@ def llms_txt(ctx, descs):
              f'- [關於林津陞]({SITE}about/): 營業員介紹與聯絡方式',
              *[f'- [{t}]({SITE}{k}/): {d}' for k, t, d in (('community', '社區總覽', '全部社區分析，依生活圈分組'),
                                                           ('area', '區域買房總覽', '各生活圈整區頁與社區清單'),
-                                                          ('price', '板橋房價一坪多少', '新埔、江翠重劃區實價登錄成交整理與每半年走勢'))
+                                                          ('price', '板橋房價一坪多少', '新埔、江翠重劃區、府中站周邊實價登錄成交整理與每半年走勢（府中分大樓華廈、公寓）'))
                if (ctx['root'] / k / 'index.html').exists() and not redirect_stub(ctx['root'] / k / 'index.html')],
              *[f'- [{GUIDE_LABEL[k]}]({SITE}{k}/): ' + ctx['guides'][k].get('desc', '') for k in GUIDE_KEYS if k in ctx.get('guides', {})],
              *[f'- [{c.get("label") or n}買房]({page_url("area/" + n)}): ' + (c.get('desc') or '') for n, c in ctx.get('area_pages', {}).items()
