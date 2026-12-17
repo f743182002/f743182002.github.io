@@ -3032,13 +3032,13 @@ def hub_pages(root, ctx):
     total = sum(len(ns) for _, _, ns in groups)
     # /community/
     url = SITE + 'community/'
-    title = f'板橋社區總覽：{total}個社區分析依生活圈整理｜{BRAND}'
+    title = f'板橋社區評價總覽：{total}個大樓社區分析，依生活圈整理｜{BRAND}'  # 2026-12-17 關鍵字：社區評價、大樓
     desc = (f'板橋社區總覽：依新埔、江子翠、江翠北側重劃區等生活圈，列出{total}個板橋（含中和）社區分析，'
-            '每個社區附最近捷運站步行時間、完工年與樓層，點進去看優缺點、車位、學區與看屋重點。')
+            '每個社區附最近捷運站步行時間、完工年與樓層，點進去看新成屋、中古屋大樓的優缺點評價、車位、學區與看屋重點。')
     head, foot = hub_shell(root, title, desc, url)
     body = [f'<main class="wrap hub">',
             '<nav class="note" aria-label="麵包屑"><a href="/">首頁</a> › 社區總覽</nav>',
-            f'<h1>板橋社區總覽：{total}個社區分析，依生活圈整理</h1>',
+            f'<h1>板橋社區評價總覽：{total}個大樓社區分析，依生活圈整理</h1>',
             f'<p class="lead">這裡列出我整理過的{total}個板橋（含中和）社區，依生活圈分組。每個社區頁都有建物資料、3D 日照模擬、'
             '捷運與生活機能步行路線、學區，以及優點和看屋要留意的地方。想看位置可以開<a href="/map/">商圈地圖</a>。</p>']
     toc = []
