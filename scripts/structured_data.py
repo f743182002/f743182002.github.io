@@ -1230,6 +1230,58 @@ def sunfix_html(fix):
     return f'<p class="sa-sunfix">{SUNFIX_TEXT}<a href="{url}" target="_blank" rel="noopener">{url}</a></p>'
 
 
+UNITS_ROOT = [None]  # load_ctx 設定網站根目錄；社區頁實價題讀 data/units/<社區>.json
+
+
+def unit_price_summary(name, ctx=None):
+    """社區頁「實價登錄」題的成交單價（2026-12-18）。
+    資料：data/units/<社區>.json 的 trend（同區域頁口徑：2 樓以上、住宅用途、成交在完工後、排除親友等特殊交易；
+    車位有拆分的已扣除車位坪數與價格，車位未拆分的不列入）。只寫統計（中位數、範圍、筆數），不評論、不估價。
+    林津陞 11/04「社區分析可以寫單價了」：只開放單價，總價／售價照擋。"""
+    root = UNITS_ROOT[0]
+    f = root / 'data' / 'units' / f'{name}.json' if root else None
+    if not f or not f.exists():
+        return None
+    u = json.loads(f.read_text(encoding='utf-8'))
+    tr = [t for t in u.get('trend') or [] if isinstance(t, list) and len(t) == 2]
+    if len(tr) < 3:
+        return None
+    # 明顯異常（不到全體中位數一半、或超過兩倍；例：昇陽文化廳 110 年一筆 7.2 萬/坪）多半是申報或車位拆分錯誤，不列入
+    m0 = _med([v for _, v in tr])
+    odd = [t for t in tr if not (m0 / 2 <= t[1] <= m0 * 2)]
+    tr = [t for t in tr if m0 / 2 <= t[1] <= m0 * 2]
+    if len(tr) < 3:
+        return None
+    e = html.escape
+    ym = lambda s: tuple(int(x) for x in s.split('/'))
+    latest = max(ym(t[0]) for t in tr)
+    year_ago = (latest[0] - 1, latest[1])
+    recent = [v for d, v in tr if ym(d) > year_ago]
+    by_year = collections.defaultdict(list)
+    for d, v in tr:
+        by_year[ym(d)[0]].append(v)
+    rows = [(y, len(vs), _med(vs), min(vs), max(vs)) for y, vs in sorted(by_year.items())]
+    cut = u.get('cutoff') or ''
+    first = f'{tr and min(ym(t[0]) for t in tr)[0]}年'
+    if len(recent) >= 3:
+        head = (f'依內政部實價登錄（{cut}），{name}最近一年（{year_ago[0]}年{year_ago[1]}月之後）2樓以上住家成交{len(recent)}筆，'
+                f'成交單價中位數約{_med(recent)}萬/坪，範圍{min(recent)}～{max(recent)}萬/坪')
+    else:
+        allv = [v for _, v in tr]
+        head = (f'依內政部實價登錄（{cut}），{name}{first}以來2樓以上住家成交{len(tr)}筆，'
+                f'成交單價中位數約{_med(allv)}萬/坪；最近一年只有{len(recent)}筆，筆數少，參考就好')
+    lead = head + '；單價已扣除有拆分的車位，車位未拆分的成交不列入。樓層、面向、屋況不同，單價會差很多。'
+    trows = [[f'{y}年', f'{n} 筆', f'{m}' if n >= 3 else '筆數少不列', f'{lo}～{hi}' if n >= 2 else f'{lo}'] for y, n, m, lo, hi in rows]
+    note = ('資料來源：內政部不動產交易實價查詢服務網' + (f'，{e(cut)}' if cut else '') +
+            '。只計 2 樓以上、住宅用途、大樓蓋好後的成交，已排除親友等特殊交易；單價已扣除有拆分的車位，車位未拆分的不列入'
+            + (f'；另有{len(odd)}筆單價明顯偏離其他成交（可能是申報或車位拆分有誤），不列入' if odd else '')
+            + '。中位數只是統計，不代表個別房屋。')
+    body = (_table(['年度（民國）', '筆數', '單價中位數（萬/坪）', '單價範圍（萬/坪）'], trows)
+            + f'<p class="sa-note">{note}</p>'
+            + f'<p>每一戶的成交年月和單價，可以看<a href="/data/units/view.html?n={quote(name)}">{e(name)}每戶成交實價</a>。</p>')
+    return {'lead': lead, 'body': body}
+
+
 def article_sections(a):
     """文章的問答章節：每節 = {topic, q(h2 問句), lead(直接講結論的第一段，也是 FAQ 答案), body(HTML)}。
     資料只來自 a（頁面已有資料＋使照判讀）；沒資料的主題不產生。順序：結論 → 依關鍵字排的主題 → 優缺點 → 看屋確認。"""
@@ -1384,10 +1436,13 @@ def article_sections(a):
         x = re.sub(r'[；;，,、]$', '。', x)
         if x and not re.match(r'^\s*車位[：:]', x):
             deals.append(x)
-    if deals:
-        lead, rest = _first_sentences(deals[0], 1)
+    up = unit_price_summary(name)  # 2026-12-18 林津陞「網域SEO要持續進行」「好」：實價題補成交單價（11/04「社區分析可以寫單價了」）
+    if deals or up:
+        lead, rest = _first_sentences(deals[0], 1) if deals else ('', '')
         body = ''.join(f'<p>{e(x)}</p>' for x in ([rest] if rest else []) + deals[1:])
-        secs['實價'] = {'q': f'{name}實價登錄有幾筆成交？', 'lead': lead, 'body': body}
+        if up:  # 舊的「共幾筆、截至幾月公布」出自社區簡報，口徑與日期跟上面不同，有新統計就不再並列，免得數字對不起來
+            body, lead = up['body'], up['lead']
+        secs['實價'] = {'q': f'{name}實價登錄單價多少？有幾筆成交？' if up else f'{name}實價登錄有幾筆成交？', 'lead': lead, 'body': body}
 
     out = []
     # 結論（第一節）
@@ -3114,7 +3169,8 @@ def hub_pages(root, ctx):
 
 def load_ctx(root):
     root = Path(root)
-    rd = lambda p, d: json.loads((root / p).read_text(encoding='utf-8')) if (root / p).exists() else d
+    UNITS_ROOT[0] = root
+    rd =lambda p, d: json.loads((root / p).read_text(encoding='utf-8')) if (root / p).exists() else d
     comm = rd('data/communities.json', {})
     return {'root': root, 'decks': rd('decks.json', {}),
             'communities': {c['name']: c for c in comm.get('communities', [])},
